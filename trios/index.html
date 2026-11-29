@@ -166,5 +166,92 @@ footer p{margin:0 0 8px}
     <p>Les années indiquent la version de référence.</p>
   </footer>
 </div>
+<!-- AVIS:DEBUT -->
+<style>
+.av{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+.av-p{display:flex; align-items:center; gap:4px}
+.av-n{font-size:13px; font-weight:600; color:var(--mute); min-width:0; margin-right:2px}
+.av button{font:inherit; font-size:13px; line-height:1; padding:8px 10px; min-height:36px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--mute); cursor:pointer}
+.av button:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.av button[aria-pressed="true"].c{background:#d9480f; border-color:#d9480f; color:#fff}
+.av button[aria-pressed="true"].a{background:#495057; border-color:#495057; color:#fff}
+.av button[disabled]{opacity:.5}
+li.tous .t::after{content:" 🔥 tout le monde est chaud"; font-family:var(--body); font-size:12px; font-weight:700; color:#d9480f; white-space:nowrap}
+.av-err{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:10px; font-size:14px; z-index:99; display:none}
+</style>
+<div class="av-err" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const URL_API = "https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/harmo_avis";
+  const CLE = "sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK";
+  const H = { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json" };
+  const avis = {};               // "chanson\u0001personne" -> "chaud" | "aime_pas"
+  const k = (c, p) => c + "\u0001" + p;
+  const err = document.querySelector(".av-err");
+  const signaler = m => { err.textContent = m; err.style.display = "block"; clearTimeout(signaler.t); signaler.t = setTimeout(() => err.style.display = "none", 3500); };
+
+  const items = [];
+  document.querySelectorAll("section[id]").forEach(sec => {
+    const h2 = sec.querySelector("h2.duo"); if (!h2) return;
+    const membres = h2.textContent.split("+").map(s => s.trim()).filter(Boolean);
+    sec.querySelectorAll("ol > li").forEach(li => {
+      const t = li.querySelector(".t"), m = li.querySelector(".m"); if (!t) return;
+      const chanson = t.textContent.trim() + "|" + (m ? m.textContent.split(" · ")[0].trim() : "");
+      const box = document.createElement("div"); box.className = "av";
+      membres.forEach(p => {
+        const g = document.createElement("span"); g.className = "av-p";
+        g.innerHTML = `<span class="av-n">${p}</span>`;
+        [["chaud", "c", "🔥 Chaud"], ["aime_pas", "a", "👎 J'aime pas"]].forEach(([val, cls, lib]) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = cls;
+          b.textContent = lib; b.dataset.p = p; b.dataset.v = val; b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", `${p} : ${val === "chaud" ? "je suis chaud" : "j'aime pas"} — ${t.textContent.trim()}`);
+          b.addEventListener("click", () => basculer(chanson, p, val));
+          g.appendChild(b);
+        });
+        box.appendChild(g);
+      });
+      (li.querySelector(".yt") || t).parentNode.appendChild(box);
+      items.push({ li, chanson, membres, box });
+    });
+  });
+
+  function peindre() {
+    items.forEach(({ li, chanson, membres, box }) => {
+      box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(avis[k(chanson, b.dataset.p)] === b.dataset.v)));
+      li.classList.toggle("tous", membres.every(p => avis[k(chanson, p)] === "chaud"));
+    });
+  }
+
+  async function basculer(chanson, p, val) {
+    const avant = avis[k(chanson, p)];
+    const apres = avant === val ? undefined : val;
+    if (apres) avis[k(chanson, p)] = apres; else delete avis[k(chanson, p)];
+    peindre();
+    try {
+      const q = `?chanson=eq.${encodeURIComponent(chanson)}&personne=eq.${encodeURIComponent(p)}`;
+      const r = apres
+        ? await fetch(URL_API + "?on_conflict=chanson,personne", { method: "POST", headers: { ...H, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ chanson, personne: p, avis: apres, maj: new Date().toISOString() }) })
+        : await fetch(URL_API + q, { method: "DELETE", headers: H });
+      if (!r.ok) throw new Error(r.status);
+    } catch (e) {
+      if (avant) avis[k(chanson, p)] = avant; else delete avis[k(chanson, p)];
+      peindre(); signaler("Avis non enregistré (connexion ?). Réessaie.");
+    }
+  }
+
+  async function charger() {
+    try {
+      const r = await fetch(URL_API + "?select=chanson,personne,avis", { headers: H });
+      if (!r.ok) throw new Error(r.status);
+      for (const key in avis) delete avis[key];
+      (await r.json()).forEach(a => avis[k(a.chanson, a.personne)] = a.avis);
+      peindre();
+    } catch (e) { signaler("Impossible de charger les avis du groupe."); }
+  }
+  charger();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+})();
+</script>
+<!-- AVIS:FIN -->
 </body>
 </html>
