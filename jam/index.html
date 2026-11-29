@@ -44,20 +44,25 @@ li:first-child{border-top:0}
 .legend li{display:block;padding:3px 0;border:0}
 .empty{padding:14px 0;color:var(--mute);font-size:15px}
 footer{margin-top:40px;font-size:13px;color:var(--mute)}
+.lien{display:inline-block;margin-top:14px;font-weight:700;color:var(--acc);text-decoration:none;padding:6px 0}
+body.mardi .pleine{display:none}body:not(.mardi) .seul{display:none}
 </style>
 </head>
-<body>
+<body class="">
 <div class="wrap">
   <a class="top" href="../">← Carnets de chant</a>
   <div class="e" id="quand">Prochaine jam</div>
-  <h1>La liste de la jam</h1>
+  <h1 class="pleine">La liste de la jam</h1>
+  <h1 class="seul">La proposition de mardi</h1>
   <p class="lede">Se met à jour toute seule avec les 🔥 et 👎 cliqués dans les carnets. Six chansons, de la plus facile à la plus difficile à la guitare.</p>
   <p class="status" id="status" role="status" aria-live="polite">Chargement des avis…</p>
 
-  <h2>La proposition de mardi</h2>
+  <h2 class="pleine">La proposition de mardi</h2>
   <p>Les chansons qui rassemblent le plus de monde, avec au moins une chanson par personne qui a voté.</p>
   <div class="card"><ol id="groupe"></ol></div>
   <button class="btn" id="copier" type="button">Copier pour le groupe</button>
+  <div><a class="lien seul" href="../jam/">Voir les listes par personne et toutes les convergences →</a><a class="lien pleine" href="../mardi/">Page à épingler : la proposition seule →</a></div>
+  <div class="pleine">
 
   <h2>Une liste par personne</h2>
   <p>Six chansons pour lesquelles chacun est chaud, en priorité celles que d'autres aiment aussi.</p>
@@ -68,6 +73,7 @@ footer{margin-top:40px;font-size:13px;color:var(--mute)}
   <p>Au moins deux personnes chaudes et personne contre. 🔥 = tous les chanteurs d'une formation sont chauds.</p>
   <div class="card"><ol id="conv"></ol></div>
 
+  </div>
   <footer>
     <p><strong>Difficulté à la guitare</strong> (estimée pour un guitariste débutant, dans la tonalité d'origine ; un capodastre peut tout changer) :</p>
     <ul class="legend">
