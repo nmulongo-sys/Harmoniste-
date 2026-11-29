@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet de quatuors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : un programme de concert en une colonne, pensé pour le pouce.
+   Une couleur par formation ; la barre collante saute de l'une à l'autre. */
+:root{
+  --bg:#f2f4f3; --card:#ffffff; --ink:#17212b; --mute:#5b6772; --line:#dde2e1;
+  --fp:#8c2d5c; --fj:#0d6a6c; --pj:#8a5a0c; --fb:#b03a28; --pb:#3b579c; --bj:#4a6a1c;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161c; --card:#19212a; --ink:#e9edf0; --mute:#9aa6b1; --line:#2b3540;
+    --fp:#ea8fbb; --fj:#5fd0cf; --pj:#e6b560; --fb:#f49b87; --pb:#9fb7f3; --bj:#b5d37b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161c; --card:#19212a; --ink:#e9edf0; --mute:#9aa6b1; --line:#2b3540;
+  --fp:#ea8fbb; --fj:#5fd0cf; --pj:#e6b560; --fb:#f49b87; --pb:#9fb7f3; --bj:#b5d37b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.45}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px 56px}
+header{padding:28px 0 8px}
+.eyebrow{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+h1{font-family:var(--display); font-weight:650; font-size:38px; line-height:1.05; margin:6px 0 10px; text-wrap:balance}
+.lede{margin:0; color:var(--mute); font-size:16px}
+.autre{display:inline-block; margin-top:12px; font-weight:600; font-size:15px; color:var(--ink)}
+
+.ranges{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 12px; margin:20px 0 4px}
+.ranges h2{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px}
+.r-row{display:grid; grid-template-columns:68px 1fr; align-items:center; gap:8px; height:28px}
+.r-name{font-weight:600; font-size:15px}
+.r-track{position:relative; height:14px; background:
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 33.33% 0/100% 100% no-repeat,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 66.67% 0/100% 100% no-repeat}
+.r-bar{position:absolute; top:0; bottom:0; border-radius:7px; background:var(--ink); opacity:.78}
+.r-bar.ext{opacity:.22}
+.r-axis{position:relative; height:18px; margin-left:76px; font-size:12px; color:var(--mute)}
+.r-axis span{position:absolute; transform:translateX(-50%)}
+.r-axis span:first-child{transform:none} .r-axis span:last-child{transform:translateX(-100%)}
+.r-note{margin:8px 0 0; font-size:13px; color:var(--mute)}
+
+nav{position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin:8px 0 0; display:grid; grid-template-columns:repeat(2,1fr); gap:6px; border-bottom:1px solid var(--line)}
+nav a{display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 6px; border-radius:11px; text-decoration:none; font-weight:700; font-size:13px; line-height:1.15; text-align:center; color:var(--bg); background:var(--a)}
+nav a:focus-visible, .top:focus-visible, .autre:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+
+section{padding-top:28px; scroll-margin-top:118px}
+.duo-head{border-left:5px solid var(--a); padding-left:12px}
+.duo-kicker{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--a)}
+h2.duo{font-family:var(--display); font-weight:650; font-size:27px; line-height:1.1; margin:2px 0 6px; text-wrap:balance}
+.duo-text{margin:0; color:var(--mute); font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0; list-style:none}
+.chips li{font-size:13px; font-weight:600; padding:5px 10px; border-radius:999px; border:1.5px solid var(--a); color:var(--a)}
+h3{display:flex; align-items:baseline; justify-content:space-between; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:22px 0 8px}
+h3 span{font-variant-numeric:tabular-nums; font-weight:600; letter-spacing:0; text-transform:none}
+ol{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+ol li{display:grid; grid-template-columns:30px 1fr; gap:8px; padding:13px 14px 13px 12px}
+ol li + li{border-top:1px solid var(--line)}
+.n{font-size:13px; font-weight:700; color:var(--a); font-variant-numeric:tabular-nums; padding-top:4px; text-align:right}
+.t{font-family:var(--display); font-style:italic; font-weight:500; font-size:19px; line-height:1.2; overflow-wrap:anywhere}
+.m{font-size:13px; color:var(--mute); margin-top:2px}
+.h{font-size:15px; margin-top:6px}
+.yt{display:inline-block; margin-top:8px; padding:6px 0; font-size:14px; font-weight:700; color:var(--a); text-decoration:none}
+.yt:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.top{display:block; margin:18px 0 0; text-align:center; font-size:14px; font-weight:600; color:var(--mute); text-decoration:none; padding:10px}
+footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--mute)}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="haut">
+  <header>
+    <div class="eyebrow">Florence · Pierre · Biagio · Jean</div>
+    <h1>Carnet de quatuors</h1>
+    <p class="lede">48 chansons à chanter tous les quatre, avec une guitare qui fait plus qu'accompagner : elle tisse, elle répond ou elle prend la mélodie. Des classiques et des titres d'après 2000, chacun avec une idée d'arrangement.</p>
+    <a class="autre" href="../trios/">Voir le carnet de trios →</a><br>
+    <a class="autre" href="../duos/">Voir le carnet de duos →</a>
+  </header>
+
+  <div class="ranges" aria-label="Tessitures des quatre voix">
+    <h2>Vos quatre tessitures</h2>
+    <div class="r-row"><div class="r-name">Florence</div><div class="r-track"><div class="r-bar" style="left:61.1%;width:33.3%"></div></div></div>
+    <div class="r-row"><div class="r-name">Pierre</div><div class="r-track"><div class="r-bar" style="left:41.7%;width:36.1%"></div></div></div>
+    <div class="r-row"><div class="r-name">Biagio</div><div class="r-track"><div class="r-bar" style="left:19.4%;width:63.9%"></div></div></div>
+    <div class="r-row"><div class="r-name">Jean</div><div class="r-track"><div class="r-bar ext" style="left:0;width:66.7%"></div><div class="r-bar" style="left:5.6%;width:52.8%"></div></div></div>
+    <div class="r-axis"><span style="left:0">do2</span><span style="left:33.33%">do3</span><span style="left:66.67%">do4</span><span style="left:100%">do5</span></div>
+    <p class="r-note">Florence si♭3–si♭4 · Pierre mi♭3–mi4 · Biagio sol2–fa♯4 · Jean ré2–la3 en confort (do2–do4 en poussant, en clair).</p>
+  </div>
+
+  
+  <div class="ranges">
+    <h2>La recette à quatre</h2>
+    <p class="r-note" style="font-size:15px;color:var(--ink)">Florence en haut, Pierre juste en dessous, Biagio au milieu, Jean à la fondamentale. La mélodie peut passer de l'un à l'autre : celui qui la chante sort de l'accord, les trois autres le tiennent.</p>
+    <p class="r-note">Le guitariste chante aussi : gardez-lui des motifs qu'il connaît par cœur. Si Biagio joue, Jean tient seul le grave ; si Jean joue, sa ligne de basse à la guitare peut remplacer sa voix.</p>
+  </div>
+
+  <nav aria-label="Aller à un rôle de la guitare" style="grid-template-columns:repeat(3,1fr)"><a href="#guitare-tisse" style="--a:var(--fp)">La guitare tisse</a><a href="#guitare-repond" style="--a:var(--fj)">La guitare répond</a><a href="#guitare-chante" style="--a:var(--pj)">La guitare chante le thème</a></nav>
+
+  <main>
+<section id="guitare-tisse" data-membres="Florence + Pierre + Biagio + Jean" style="--a:var(--fp)">
+  <div class="duo-head">
+    <div class="duo-kicker">Picking continu</div>
+    <h2 class="duo">La guitare tisse</h2>
+    <p class="duo-text">La guitare joue des arpèges sans s&#x27;arrêter et porte déjà la moitié de la chanson. Les quatre voix posent leurs accords dessus, sans se disputer la place.</p>
+  </div>
+  <ul class="chips"><li>Un motif de picking que le guitariste joue en chantant</li><li>Les voix en accords tenus ou en « ou »</li><li>Jean double la basse de la guitare, ou se tait</li></ul>
+  <h3>Intemporelles <span>8 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Michelle</div><div class="m">The Beatles · 1965</div><div class="h">Florence et Pierre en « ou » sous la mélodie, Jean suit la basse qui descend à la guitare.</div><a class="yt" href="https://www.youtube.com/results?search_query=Michelle%20The%20Beatles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">Here, There and Everywhere</div><div class="m">The Beatles · 1966</div><div class="h">Pierre à la mélodie, les trois autres en accords « ou » très doux.</div><a class="yt" href="https://www.youtube.com/results?search_query=Here%2C%20There%20and%20Everywhere%20The%20Beatles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Puff, the Magic Dragon</div><div class="m">Peter, Paul &amp; Mary · 1963</div><div class="h">Un couplet chacun, refrain à quatre voix sur le picking.</div><a class="yt" href="https://www.youtube.com/results?search_query=Puff%2C%20the%20Magic%20Dragon%20Peter%2C%20Paul%20%26%20Mary" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">Aline</div><div class="m">Christophe · 1965</div><div class="h">Les trois autres répondent « Aline » en accord tenu, guitare en arpèges ternaires.</div><a class="yt" href="https://www.youtube.com/results?search_query=Aline%20Christophe" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Céline</div><div class="m">Hugues Aufray · 1966</div><div class="h">Mélodie à Biagio, accord tenu à quatre sur « Céline ».</div><a class="yt" href="https://www.youtube.com/results?search_query=C%C3%A9line%20Hugues%20Aufray" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">Fire and Rain</div><div class="m">James Taylor · 1970</div><div class="h">Couplet à une voix, refrain à quatre ; la guitare garde ses basses alternées.</div><a class="yt" href="https://www.youtube.com/results?search_query=Fire%20and%20Rain%20James%20Taylor" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">More Than Words</div><div class="m">Extreme · 1990</div><div class="h">Les deux voix du disque deviennent quatre sur le refrain, picking percussif.</div><a class="yt" href="https://www.youtube.com/results?search_query=More%20Than%20Words%20Extreme" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">8</div><div><div class="t">Tears in Heaven</div><div class="m">Eric Clapton · 1992</div><div class="h">Trois voix bouche fermée sous la mélodie ; la guitare joue l&#x27;intro seule.</div><a class="yt" href="https://www.youtube.com/results?search_query=Tears%20in%20Heaven%20Eric%20Clapton" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <h3>Après 2000 <span>7 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Caravane</div><div class="m">Raphaël · 2005</div><div class="h">Couplet en solo, refrain à quatre qui monte par paliers.</div><a class="yt" href="https://www.youtube.com/results?search_query=Caravane%20Rapha%C3%ABl" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">Hey There Delilah</div><div class="m">Plain White T&#x27;s · 2006</div><div class="h">Mélodie à Pierre, « ou » à trois voix sur le pont.</div><a class="yt" href="https://www.youtube.com/results?search_query=Hey%20There%20Delilah%20Plain%20White%20T%27s" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Flightless Bird, American Mouth</div><div class="m">Iron &amp; Wine · 2007</div><div class="h">Arpèges lents, les quatre voix en accords sur la fin.</div><a class="yt" href="https://www.youtube.com/results?search_query=Flightless%20Bird%2C%20American%20Mouth%20Iron%20%26%20Wine" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">Holocene</div><div class="m">Bon Iver · 2011</div><div class="h">Florence en voix haute « ou », Jean ancre la fondamentale.</div><a class="yt" href="https://www.youtube.com/results?search_query=Holocene%20Bon%20Iver" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Photograph</div><div class="m">Ed Sheeran · 2014</div><div class="h">Mélodie à Biagio, « wait for me to come home » à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Photograph%20Ed%20Sheeran" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">Pas là</div><div class="m">Vianney · 2014</div><div class="h">Picking serré, refrain en accords à quatre voix.</div><a class="yt" href="https://www.youtube.com/results?search_query=Pas%20l%C3%A0%20Vianney" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">The Night We Met</div><div class="m">Lord Huron · 2015</div><div class="h">Les voix entrent une à une sur le picking, toutes ensemble au dernier refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=The%20Night%20We%20Met%20Lord%20Huron" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <a class="top" href="#haut">↑ Retour aux trois rôles de la guitare</a>
+</section>
+<section id="guitare-repond" data-membres="Florence + Pierre + Biagio + Jean" style="--a:var(--fj)">
+  <div class="duo-head">
+    <div class="duo-kicker">Cinquième voix</div>
+    <h2 class="duo">La guitare répond</h2>
+    <p class="duo-text">Entre deux phrases chantées, la guitare glisse un riff ou une petite phrase. Elle dialogue avec vous comme un cinquième chanteur.</p>
+  </div>
+  <ul class="chips"><li>Les voix chantent, la guitare répond dans les silences</li><li>Le riff s&#x27;apprend par cœur, toujours au même tempo</li><li>On ne chante pas par-dessus le riff : on lui laisse la place</li></ul>
+  <h3>Intemporelles <span>10 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Under the Boardwalk</div><div class="m">The Drifters · 1964</div><div class="h">Riff de guitare entre les vers, quatre voix sur « under the boardwalk ».</div><a class="yt" href="https://www.youtube.com/results?search_query=Under%20the%20Boardwalk%20The%20Drifters" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">My Girl</div><div class="m">The Temptations · 1965</div><div class="h">Le riff d&#x27;intro à la guitare, puis trois voix répondent « my girl » à la mélodie de Pierre.</div><a class="yt" href="https://www.youtube.com/results?search_query=My%20Girl%20The%20Temptations" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Norwegian Wood</div><div class="m">The Beatles · 1965</div><div class="h">La guitare reprend le thème entre les couplets ; deux voix à la mélodie, deux en accords.</div><a class="yt" href="https://www.youtube.com/results?search_query=Norwegian%20Wood%20The%20Beatles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">Brown Eyed Girl</div><div class="m">Van Morrison · 1967</div><div class="h">Riff d&#x27;intro, « sha la la » à quatre voix.</div><a class="yt" href="https://www.youtube.com/results?search_query=Brown%20Eyed%20Girl%20Van%20Morrison" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Here Comes the Sun</div><div class="m">The Beatles · 1969</div><div class="h">Riff en picking entre les phrases, « sun, sun, sun » en accords qui montent.</div><a class="yt" href="https://www.youtube.com/results?search_query=Here%20Comes%20the%20Sun%20The%20Beatles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">Knockin&#x27; on Heaven&#x27;s Door</div><div class="m">Bob Dylan · 1973</div><div class="h">La guitare remplit chaque fin de phrase, refrain à quatre façon gospel.</div><a class="yt" href="https://www.youtube.com/results?search_query=Knockin%27%20on%20Heaven%27s%20Door%20Bob%20Dylan" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">Wonderful Tonight</div><div class="m">Eric Clapton · 1977</div><div class="h">La guitare répond à chaque vers ; les voix en « ou » sur les ponts.</div><a class="yt" href="https://www.youtube.com/results?search_query=Wonderful%20Tonight%20Eric%20Clapton" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">8</div><div><div class="t">Losing My Religion</div><div class="m">R.E.M. · 1991</div><div class="h">Le riff de mandoline joué à la guitare, accords à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Losing%20My%20Religion%20R.E.M." target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">9</div><div><div class="t">Le Pouvoir des fleurs</div><div class="m">Laurent Voulzy · 1992</div><div class="h">Petites phrases de guitare entre les vers, refrain à quatre comme la chorale du disque.</div><a class="yt" href="https://www.youtube.com/results?search_query=Le%20Pouvoir%20des%20fleurs%20Laurent%20Voulzy" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">10</div><div><div class="t">L&#x27;Hymne de nos campagnes</div><div class="m">Tryo · 1998</div><div class="h">Un couplet chacun, refrain à quatre ; la guitare marque chaque fin de phrase.</div><a class="yt" href="https://www.youtube.com/results?search_query=L%27Hymne%20de%20nos%20campagnes%20Tryo" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <h3>Après 2000 <span>8 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Yellow</div><div class="m">Coldplay · 2000</div><div class="h">Riff en intro et entre les couplets, « look at the stars » à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Yellow%20Coldplay" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">Island in the Sun</div><div class="m">Weezer · 2001</div><div class="h">Riff tout simple, « hip hip » en chœur à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Island%20in%20the%20Sun%20Weezer" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Banana Pancakes</div><div class="m">Jack Johnson · 2005</div><div class="h">Strumming étouffé qui répond, accords à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Banana%20Pancakes%20Jack%20Johnson" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">Put Your Records On</div><div class="m">Corinne Bailey Rae · 2006</div><div class="h">Florence à la mélodie, la guitare répond, trois voix sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Put%20Your%20Records%20On%20Corinne%20Bailey%20Rae" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Big Jet Plane</div><div class="m">Angus &amp; Julia Stone · 2010</div><div class="h">Riff en boucle, duo Florence et Pierre, les deux graves en accords.</div><a class="yt" href="https://www.youtube.com/results?search_query=Big%20Jet%20Plane%20Angus%20%26%20Julia%20Stone" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">Le Chant des sirènes</div><div class="m">Fréro Delavega · 2014</div><div class="h">La guitare dialogue avec les voix, refrain à quatre voix serrées.</div><a class="yt" href="https://www.youtube.com/results?search_query=Le%20Chant%20des%20sir%C3%A8nes%20Fr%C3%A9ro%20Delavega" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">Andalouse</div><div class="m">Kendji Girac · 2014</div><div class="h">Guitare rumba entre les phrases, chœur à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Andalouse%20Kendji%20Girac" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">8</div><div><div class="t">Shotgun</div><div class="m">George Ezra · 2018</div><div class="h">Riff de guitare, refrain en chœur à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Shotgun%20George%20Ezra" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <a class="top" href="#haut">↑ Retour aux trois rôles de la guitare</a>
+</section>
+<section id="guitare-chante" data-membres="Florence + Pierre + Biagio + Jean" style="--a:var(--pj)">
+  <div class="duo-head">
+    <div class="duo-kicker">Guitare soliste</div>
+    <h2 class="duo">La guitare chante le thème</h2>
+    <p class="duo-text">Ici, c&#x27;est la guitare qui tient la mélodie, au moins un moment : en intro, au milieu ou du début à la fin. Les quatre voix deviennent son orchestre.</p>
+  </div>
+  <ul class="chips"><li>La guitare joue la mélodie, les voix font les accords</li><li>Bouche fermée ou « ou » pendant le solo</li><li>Les voix reprennent le thème après la guitare</li></ul>
+  <h3>Intemporelles <span>8 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Nuages</div><div class="m">Django Reinhardt · 1940</div><div class="h">Le thème à la guitare, quatre voix en accords swing tenus.</div><a class="yt" href="https://www.youtube.com/results?search_query=Nuages%20Django%20Reinhardt" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">Jeux interdits (Romance anonyme)</div><div class="m">Narciso Yepes · 1952</div><div class="h">La guitare seule à la mélodie, quatre voix en « ou » sur les accords.</div><a class="yt" href="https://www.youtube.com/results?search_query=Jeux%20interdits%20%28Romance%20anonyme%29%20Narciso%20Yepes" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Manhã de Carnaval</div><div class="m">Luiz Bonfá · 1959</div><div class="h">La guitare joue le thème, puis Florence le chante sur trois voix bouche fermée.</div><a class="yt" href="https://www.youtube.com/results?search_query=Manh%C3%A3%20de%20Carnaval%20Luiz%20Bonf%C3%A1" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">And I Love Her</div><div class="m">The Beatles · 1964</div><div class="h">Riff d&#x27;intro à la guitare, solo au milieu sous un « ou » à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=And%20I%20Love%20Her%20The%20Beatles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Guantanamera</div><div class="m">The Sandpipers · 1966</div><div class="h">Refrain à quatre, la guitare rejoue le thème entre les couplets.</div><a class="yt" href="https://www.youtube.com/results?search_query=Guantanamera%20The%20Sandpipers" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">Angie</div><div class="m">The Rolling Stones · 1973</div><div class="h">L&#x27;intro de guitare chante seule, accords à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Angie%20The%20Rolling%20Stones" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">Hotel California</div><div class="m">Eagles · 1976</div><div class="h">Intro et fin à la guitare, refrain à quatre voix.</div><a class="yt" href="https://www.youtube.com/results?search_query=Hotel%20California%20Eagles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">8</div><div><div class="t">Fast Car</div><div class="m">Tracy Chapman · 1988</div><div class="h">Le riff en picking porte toute la chanson, accords à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Fast%20Car%20Tracy%20Chapman" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <h3>Après 2000 <span>7 titres</span></h3>
+  <ol><li><div class="n">1</div><div><div class="t">Tout le bonheur du monde</div><div class="m">Sinsemilia · 2004</div><div class="h">Thème à la guitare en intro, couplets tournants, refrain à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Tout%20le%20bonheur%20du%20monde%20Sinsemilia" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">2</div><div><div class="t">Blue Ridge Mountains</div><div class="m">Fleet Foxes · 2008</div><div class="h">Intro de guitare, puis harmonies à quatre comme sur le disque.</div><a class="yt" href="https://www.youtube.com/results?search_query=Blue%20Ridge%20Mountains%20Fleet%20Foxes" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">3</div><div><div class="t">Home</div><div class="m">Edward Sharpe &amp; the Magnetic Zeros · 2009</div><div class="h">La mélodie sifflée passe à la guitare, refrain en chœur.</div><a class="yt" href="https://www.youtube.com/results?search_query=Home%20Edward%20Sharpe%20%26%20the%20Magnetic%20Zeros" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">4</div><div><div class="t">Helplessness Blues</div><div class="m">Fleet Foxes · 2011</div><div class="h">La guitare mène, les quatre voix à l&#x27;unisson puis en accords.</div><a class="yt" href="https://www.youtube.com/results?search_query=Helplessness%20Blues%20Fleet%20Foxes" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">5</div><div><div class="t">Thinking Out Loud</div><div class="m">Ed Sheeran · 2014</div><div class="h">Solo de guitare au milieu sous des « ou », refrain à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=Thinking%20Out%20Loud%20Ed%20Sheeran" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">6</div><div><div class="t">On écrit sur les murs</div><div class="m">Kids United · 2015</div><div class="h">Le thème à la guitare en intro, refrain en chœur à quatre.</div><a class="yt" href="https://www.youtube.com/results?search_query=On%20%C3%A9crit%20sur%20les%20murs%20Kids%20United" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li><li><div class="n">7</div><div><div class="t">Sweet Creature</div><div class="m">Harry Styles · 2017</div><div class="h">Le picking chante la mélodie de l&#x27;intro, harmonies à quatre sur le refrain.</div><a class="yt" href="https://www.youtube.com/results?search_query=Sweet%20Creature%20Harry%20Styles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li></ol>
+  <a class="top" href="#haut">↑ Retour aux trois rôles de la guitare</a>
+</section>
+  </main>
+
+  <footer>
+    <p>Les tonalités d'origine ne conviendront pas toujours. Transposez pour que la mélodie tombe dans la bonne voix, puis répartissez l'accord selon la recette.</p>
+    <p>Les années indiquent la version de référence. Les boutons « Chaud » et « J'aime pas » sont partagés avec les autres carnets.</p>
+  </footer>
+</div>
+<!-- AVIS:DEBUT -->
+<style>
+.av{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+.av-p{display:flex; align-items:center; gap:4px}
+.av-n{font-size:13px; font-weight:600; color:var(--mute); min-width:0; margin-right:2px}
+.av button{font:inherit; font-size:13px; line-height:1; padding:8px 10px; min-height:36px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--mute); cursor:pointer}
+.av button:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.av button[aria-pressed="true"].c{background:#d9480f; border-color:#d9480f; color:#fff}
+.av button[aria-pressed="true"].a{background:#495057; border-color:#495057; color:#fff}
+.av button[disabled]{opacity:.5}
+li.tous .t::after{content:" 🔥 tout le monde est chaud"; font-family:var(--body); font-size:12px; font-weight:700; color:#d9480f; white-space:nowrap}
+.av-err{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:10px; font-size:14px; z-index:99; display:none}
+</style>
+<div class="av-err" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const URL_API = "https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/harmo_avis";
+  const CLE = "sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK";
+  const H = { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json" };
+  const avis = {};               // "chanson\u0001personne" -> "chaud" | "aime_pas"
+  const k = (c, p) => c + "\u0001" + p;
+  const err = document.querySelector(".av-err");
+  const signaler = m => { err.textContent = m; err.style.display = "block"; clearTimeout(signaler.t); signaler.t = setTimeout(() => err.style.display = "none", 3500); };
+
+  const items = [];
+  document.querySelectorAll("section[id]").forEach(sec => {
+    const h2 = sec.querySelector("h2.duo"); if (!h2) return;
+    const membres = (sec.dataset.membres || h2.textContent).split("+").map(s => s.trim()).filter(Boolean);
+    sec.querySelectorAll("ol > li").forEach(li => {
+      const t = li.querySelector(".t"), m = li.querySelector(".m"); if (!t) return;
+      const chanson = t.textContent.trim() + "|" + (m ? m.textContent.split(" · ")[0].trim() : "");
+      const box = document.createElement("div"); box.className = "av";
+      membres.forEach(p => {
+        const g = document.createElement("span"); g.className = "av-p";
+        g.innerHTML = `<span class="av-n">${p}</span>`;
+        [["chaud", "c", "🔥 Chaud"], ["aime_pas", "a", "👎 J'aime pas"]].forEach(([val, cls, lib]) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = cls;
+          b.textContent = lib; b.dataset.p = p; b.dataset.v = val; b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", `${p} : ${val === "chaud" ? "je suis chaud" : "j'aime pas"} — ${t.textContent.trim()}`);
+          b.addEventListener("click", () => basculer(chanson, p, val));
+          g.appendChild(b);
+        });
+        box.appendChild(g);
+      });
+      (li.querySelector(".yt") || t).parentNode.appendChild(box);
+      items.push({ li, chanson, membres, box });
+    });
+  });
+
+  function peindre() {
+    items.forEach(({ li, chanson, membres, box }) => {
+      box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(avis[k(chanson, b.dataset.p)] === b.dataset.v)));
+      li.classList.toggle("tous", membres.every(p => avis[k(chanson, p)] === "chaud"));
+    });
+  }
+
+  async function basculer(chanson, p, val) {
+    const avant = avis[k(chanson, p)];
+    const apres = avant === val ? undefined : val;
+    if (apres) avis[k(chanson, p)] = apres; else delete avis[k(chanson, p)];
+    peindre();
+    try {
+      const q = `?chanson=eq.${encodeURIComponent(chanson)}&personne=eq.${encodeURIComponent(p)}`;
+      const r = apres
+        ? await fetch(URL_API + "?on_conflict=chanson,personne", { method: "POST", headers: { ...H, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ chanson, personne: p, avis: apres, maj: new Date().toISOString() }) })
+        : await fetch(URL_API + q, { method: "DELETE", headers: H });
+      if (!r.ok) throw new Error(r.status);
+    } catch (e) {
+      if (avant) avis[k(chanson, p)] = avant; else delete avis[k(chanson, p)];
+      peindre(); signaler("Avis non enregistré (connexion ?). Réessaie.");
+    }
+  }
+
+  async function charger() {
+    try {
+      const r = await fetch(URL_API + "?select=chanson,personne,avis", { headers: H });
+      if (!r.ok) throw new Error(r.status);
+      for (const key in avis) delete avis[key];
+      (await r.json()).forEach(a => avis[k(a.chanson, a.personne)] = a.avis);
+      peindre();
+    } catch (e) { signaler("Impossible de charger les avis du groupe."); }
+  }
+  charger();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+})();
+</script>
+<!-- AVIS:FIN -->
+</body>
+</html>
