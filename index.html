@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnets de chant</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f3;--ink:#17212b;--mute:#5b6772;--a:#8c2d5c;--b:#0d6a6c}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#10161c;--ink:#e9edf0;--mute:#9aa6b1;--a:#ea8fbb;--b:#5fd0cf}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:16px;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:32px 16px 56px;display:grid;gap:14px}
+.e{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:650;font-size:38px;line-height:1.05;margin:0 0 6px}
+p{margin:0 0 8px;color:var(--mute)}
+a{display:block;padding:20px 18px;border-radius:14px;text-decoration:none;color:var(--bg);font-weight:700;font-size:20px}
+a small{display:block;font-weight:400;font-size:15px;opacity:.9;margin-top:2px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <div class="e">Florence · Pierre · Biagio · Jean</div>
+    <h1>Carnets de chant</h1>
+    <p>Des idées de chansons pour chaque formation du groupe, avec un lien d'écoute pour chaque titre.</p>
+  </div>
+  <a href="duos/" style="background:var(--a)">Carnet de duos<small>6 duos, 141 chansons</small></a>
+  <a href="trios/" style="background:var(--b)">Carnet de trios<small>4 trios, 89 chansons</small></a>
+</main>
+</body>
+</html>
