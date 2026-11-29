@@ -116,8 +116,18 @@ function enrich() {
 function choisir(cands, n, couvrir) {
   const rang = cands.slice().sort((a, b) => b.score - a.score || a.d - b.d || a.t.localeCompare(b.t));
   const quota = [Math.ceil(n / 3), Math.ceil(n / 3), n - 2 * Math.ceil(n / 3)], pris = [], nb = [0, 0, 0];
-  rang.forEach(s => { if (pris.length < n && nb[tier(s.d)] < quota[tier(s.d)]) { pris.push(s); nb[tier(s.d)]++; } });
-  rang.forEach(s => { if (pris.length < n && !pris.includes(s)) pris.push(s); });
+  // Glouton : on pénalise les chansons portées par le même duo/trio que celles déjà prises,
+  // pour que la liste mélange les formations.
+  const cle = s => s.chauds.join("+");
+  const valeur = s => s.score - 3 * pris.filter(x => cle(x) === cle(s)).length;
+  for (const respecterQuota of [true, false]) {
+    while (pris.length < n) {
+      const libres = rang.filter(s => !pris.includes(s) && (!respecterQuota || nb[tier(s.d)] < quota[tier(s.d)]));
+      if (!libres.length) break;
+      const best = libres.reduce((a, b) => valeur(b) > valeur(a) ? b : a);
+      pris.push(best); nb[tier(best.d)]++;
+    }
+  }
   (couvrir || []).forEach(p => {
     if (pris.some(s => s.chauds.includes(p))) return;
     const best = rang.find(s => !pris.includes(s) && s.chauds.includes(p));
