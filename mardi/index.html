@@ -68,7 +68,7 @@ body.mardi .pleine{display:none}body:not(.mardi) .seul{display:none}
   <p class="status" id="status" role="status" aria-live="polite">Chargement des avis…</p>
 
   <h2 class="pleine">La proposition de mardi</h2>
-  <p>Les chansons qui rassemblent le plus de monde, avec au moins une chanson par personne qui a voté.</p>
+  <p>Une chanson par duo ou trio qui converge, la plus facile à la guitare d’abord, pour que chacun chante autant.</p>
   <div class="card"><ol id="groupe"></ol></div>
   <button class="btn" id="copier" type="button">Copier pour le groupe</button>
   <div><a class="lien seul" href="../jam/">Voir les listes par personne et toutes les convergences →</a><a class="lien pleine" href="../mardi/">Page à épingler : la proposition seule →</a></div>
@@ -185,7 +185,21 @@ function ligne(s, i, opts = {}) {
 function listeGroupe() {
   let pool = SONGS.filter(s => s.conv);
   if (pool.length < 6) pool = pool.concat(SONGS.filter(s => !s.conv && s.contre.length === 0 && s.chauds.length === 1));
-  return choisir(pool, 6, voters);
+  // Tour par formation : d'abord une chanson par duo/trio de « chauds » différent
+  // (la plus votée, puis la plus facile à la guitare), puis on recommence si besoin.
+  const rang = pool.slice().sort((a, b) => b.score - a.score || a.d - b.d || a.t.localeCompare(b.t));
+  const cle = s => s.chauds.join("+");
+  const pris = [];
+  for (let tour = 0; pris.length < 6 && tour < 6; tour++) {
+    const vus = new Set();
+    for (const s of rang) {
+      if (pris.length >= 6) break;
+      if (pris.includes(s) || vus.has(cle(s))) continue;
+      if (pris.filter(x => cle(x) === cle(s)).length > tour) continue;
+      vus.add(cle(s)); pris.push(s);
+    }
+  }
+  return pris.sort((a, b) => a.d - b.d || b.score - a.score);
 }
 
 function listePerso(p) {
