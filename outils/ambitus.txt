@@ -1,0 +1,281 @@
+# Ambitus estimé de la mélodie principale (enregistrement d'origine), en demi-tons.
+# Estimations de mémoire, à ±2 demi-tons, NON vérifiées sur partition. Format : titre|artiste|demi-tons|note facultative
+# 0 = pièce instrumentale, pas d'indicateur.
+If I Fell|The Beatles|13
+The Sound of Silence|Simon & Garfunkel|15
+Scarborough Fair / Canticle|Simon & Garfunkel|14
+Something Stupid|Frank & Nancy Sinatra|12
+Blackbird|The Beatles|14
+Dream a Little Dream of Me|Standard de 1931|14
+Moon River|Henry Mancini|13
+Les Feuilles mortes|Kosma & Prévert|14
+Que reste-t-il de nos amours ?|Charles Trenet|14
+La Javanaise|Serge Gainsbourg|12
+Dis, quand reviendras-tu ?|Barbara|15
+Göttingen|Barbara|12
+Both Sides Now|Joni Mitchell|14
+Landslide|Fleetwood Mac|13
+Hallelujah|Leonard Cohen|14
+Fields of Gold|Sting|12
+Le vent nous portera|Noir Désir|10
+Quelqu'un m'a dit|Carla Bruni|12
+Falling Slowly|Glen Hansard & Markéta Irglová|19
+Skinny Love|Bon Iver|17
+Lucky|Jason Mraz & Colbie Caillat|14
+Poison & Wine|The Civil Wars|12
+La Grenade|Clara Luciani|14
+Shallow|Lady Gaga & Bradley Cooper|21
+La Vie en rose|Édith Piaf|14
+Le Tourbillon|Jeanne Moreau|12
+Les Parapluies de Cherbourg|Michel Legrand|17
+I Got You Babe|Sonny & Cher|14
+Ain't No Mountain High Enough|Marvin Gaye & Tammi Terrell|17
+La Chanson d'Hélène|Romy Schneider & Michel Piccoli|10
+You've Got a Friend|Carole King|17
+Love Hurts|Gram Parsons & Emmylou Harris|14
+J'ai encore rêvé d'elle|Il était une fois|17
+Leather and Lace|Stevie Nicks & Don Henley|15
+Time After Time|Cyndi Lauper|14
+Don't Give Up|Peter Gabriel & Kate Bush|17
+Vivo per lei|Andrea Bocelli & Giorgia|17|L'original enchaîne trois tonalités : à chanter dans une seule, calée sur Florence, avec un final sobre.
+Sous le vent|Garou & Céline Dion|19
+Tu trouveras|Natasha St-Pier & Pascal Obispo|17
+Need You Now|Lady Antebellum|15
+Little Talks|Of Monsters and Men|14
+Just Give Me a Reason|P!nk & Nate Ruess|19
+Say Something|A Great Big World & Christina Aguilera|15
+Like I'm Gonna Lose You|Meghan Trainor & John Legend|17
+City of Stars|Ryan Gosling & Emma Stone|14
+Avant toi|Vitaa & Slimane|17
+Summer Wine|Nancy Sinatra & Lee Hazlewood|12
+Some Velvet Morning|Nancy Sinatra & Lee Hazlewood|12
+Bonnie and Clyde|Gainsbourg & Bardot|9
+Paroles, paroles|Dalida & Alain Delon|12
+Un homme et une femme|Nicole Croisille & Pierre Barouh|12
+Dieu fumeur de havanes|Gainsbourg & Deneuve|12
+Fever|Peggy Lee|10
+Cry Me a River|Julie London|17
+Hit the Road Jack|Ray Charles|12
+Cheek to Cheek|Irving Berlin|17
+Let's Call the Whole Thing Off|Gershwin|13
+Summertime|George Gershwin|12
+Jackson|Johnny Cash & June Carter|12
+Suzanne|Leonard Cohen|10
+Dance Me to the End of Love|Leonard Cohen|12
+Where the Wild Roses Grow|Nick Cave & Kylie Minogue|14
+Wicked Game|Chris Isaak|19
+Jardin d'hiver|Henri Salvador|12
+Comme un boomerang|Étienne Daho & Dani|12
+La Seine|Vanessa Paradis & -M-|12
+Somebody That I Used to Know|Gotye & Kimbra|20
+Video Games|Lana Del Rey|15
+Bad Guy|Billie Eilish|10
+Exile|Taylor Swift & Bon Iver|17
+Bye Bye Love|The Everly Brothers|12
+Cathy's Clown|The Everly Brothers|12
+Love Me Do|The Beatles|12
+Baby's in Black|The Beatles|12
+Homeward Bound|Simon & Garfunkel|14
+Mrs. Robinson|Simon & Garfunkel|14
+Wild World|Cat Stevens|14
+Teach Your Children|Crosby, Stills, Nash & Young|12
+A Horse with No Name|America|7
+Mon frère|Maxime Le Forestier|14
+Les Mots bleus|Christophe|15
+Le Sud|Nino Ferrer|14
+Petite Marie|Francis Cabrel|15
+Dust in the Wind|Kansas|12
+La Ballade de Jim|Alain Souchon|14
+J't'emmène au vent|Louise Attaque|10
+Respire|Mickey 3D|12
+Misread|Kings of Convenience|12
+Little Lion Man|Mumford & Sons|14
+Ho Hey|The Lumineers|12
+Let Her Go|Passenger|15
+Je m'en vais|Vianney|17
+Sixteen Tons|Tennessee Ernie Ford|14
+All I Have to Do Is Dream|The Everly Brothers|12
+Let It Be Me|The Everly Brothers|13
+Stand by Me|Ben E. King|12
+Le Plat Pays|Jacques Brel|12
+Les Copains d'abord|Georges Brassens|14
+You've Lost That Lovin' Feelin'|The Righteous Brothers|20
+La Chanson des vieux amants|Jacques Brel|15
+The Weight|The Band|12
+The Boxer|Simon & Garfunkel|14
+Girl from the North Country|Bob Dylan & Johnny Cash|12
+Two of Us|The Beatles|12
+San Francisco|Maxime Le Forestier|12
+Wish You Were Here|Pink Floyd|12
+Je l'aime à mourir|Francis Cabrel|12
+Belle-Île-en-Mer, Marie-Galante|Laurent Voulzy|14
+Foule sentimentale|Alain Souchon|12
+Hurt|Johnny Cash|15
+Heartbeats|José González|12
+White Winter Hymnal|Fleet Foxes|12
+Ton héritage|Benjamin Biolay|12
+Budapest|George Ezra|17
+Take Me to Church|Hozier|20
+Formidable|Stromae|14
+Chanson pour l'Auvergnat|Georges Brassens|12
+I Walk the Line|Johnny Cash|14
+Le Poinçonneur des Lilas|Serge Gainsbourg|12
+Ne me quitte pas|Jacques Brel|15
+Syracuse|Henri Salvador|12
+La Montagne|Jean Ferrat|14
+What a Wonderful World|Louis Armstrong|14
+(Sittin' On) The Dock of the Bay|Otis Redding|12
+Le Métèque|Georges Moustaki|12
+Father and Son|Cat Stevens|19
+Ain't No Sunshine|Bill Withers|12
+Famous Blue Raincoat|Leonard Cohen|12
+Walk on the Wild Side|Lou Reed|7
+Via con me|Paolo Conte|12
+Pancho and Lefty|Willie Nelson & Merle Haggard|12
+Highwayman|The Highwaymen|14
+Les Filles du bord de mer|Arno|12
+La nuit je mens|Alain Bashung|14
+Mad World|Gary Jules|12
+Résidents de la République|Alain Bashung|10
+I Need My Girl|The National|12
+I See Fire|Ed Sheeran|17
+Tennessee Whiskey|Chris Stapleton|15
+Human|Rag'n'Bone Man|17
+Monde nouveau|Feu! Chatterton|15
+L'Eau vive|Guy Béart|12
+500 Miles|Peter, Paul & Mary|9
+Blowin' in the Wind|Peter, Paul & Mary|10
+La Tendresse|Bourvil|12
+Mr. Tambourine Man|The Byrds|12
+California Dreamin'|The Mamas & the Papas|12
+Nowhere Man|The Beatles|12
+Happy Together|The Turtles|14
+Because|The Beatles|14
+Helplessly Hoping|Crosby, Stills & Nash|12
+Leaving on a Jet Plane|Peter, Paul & Mary|12
+Dreams|Fleetwood Mac|10
+Là-bas|Jean-Jacques Goldman & Sirima|17
+Né en 17 à Leidenstadt|Fredericks Goldman Jones|15
+À nos actes manqués|Fredericks Goldman Jones|14
+Vois sur ton chemin|Les Choristes|14
+Fix You|Coldplay|15
+Rivers and Roads|The Head and the Heart|15
+Royals|Lorde|14
+Je vole|Louane|14
+Bruxelles je t'aime|Angèle|12
+Le Temps des cerises|Chant traditionnel|14
+Amazing Grace|Chant traditionnel|12
+Over the Rainbow|Harold Arlen|14
+La Mer|Charles Trenet|16
+L'Hymne à l'amour|Édith Piaf|15
+Mr. Sandman|The Chordettes|14
+Blue Moon|The Marcels|12
+Can't Help Falling in Love|Elvis Presley|14
+I'll Never Find Another You|The Seekers|12
+Oh Happy Day|Edwin Hawkins Singers|12
+L'Aigle noir|Barbara|12
+Bridge Over Troubled Water|Simon & Garfunkel|20
+Imagine|John Lennon|12
+Lean on Me|Bill Withers|12
+Only You|The Flying Pickets|12
+Évidemment|France Gall|14
+Down to the River to Pray|Alison Krauss|12
+Somewhere Only We Know|Keane|15
+Make You Feel My Love|Adele|14
+Je veux|Zaz|14
+Skyfall|Adele|17
+Dernière danse|Indila|17
+All of Me|Standard de jazz|15
+My Funny Valentine|Rodgers & Hart|15
+Bésame mucho|Consuelo Velázquez|14
+Sous le ciel de Paris|Hubert Giraud|17
+My Baby Just Cares for Me|Nina Simone|14
+At Last|Etta James|15
+Crazy|Patsy Cline|17
+Le Temps de l'amour|Françoise Hardy|10
+The Girl from Ipanema|Astrud Gilberto & João Gilberto|14
+Feeling Good|Nina Simone|15
+These Boots Are Made for Walkin'|Nancy Sinatra|12
+Les Eaux de mars|Georges Moustaki|9
+Midnight Train to Georgia|Gladys Knight & the Pips|15
+Killing Me Softly with His Song|Roberta Flack|13
+Jolene|Dolly Parton|12
+Sympathique|Pink Martini|12
+Don't Know Why|Norah Jones|15
+Ta douleur|Camille|12
+Back to Black|Amy Winehouse|12
+New Soul|Yael Naim|14
+Mercy|Duffy|14
+Rolling in the Deep|Adele|17
+L'Amour en solitaire|Juliette Armanet|14
+Swing Low, Sweet Chariot|Negro spiritual traditionnel|12
+Les Trois Cloches|Les Compagnons de la chanson|14
+Sh-Boom|The Chords|12
+Quand on n'a que l'amour|Jacques Brel|17
+Tom Dooley|The Kingston Trio|7
+The Lion Sleeps Tonight|The Tokens|12
+In My Room|The Beach Boys|14
+This Boy|The Beatles|15
+Amsterdam|Jacques Brel|14
+To Love Somebody|Bee Gees|14
+Find the Cost of Freedom|Crosby, Stills, Nash & Young|10
+Take It Easy|Eagles|12
+Ventura Highway|America|12
+Seven Bridges Road|Eagles|12
+The Longest Time|Billy Joel|17
+L'Autre Finistère|Les Innocents|14
+Belle|Garou, Daniel Lavoie & Patrick Fiori|19
+Man of Constant Sorrow|The Soggy Bottom Boys|12
+Les Rois du monde|Roméo et Juliette|15
+Wagon Wheel|Old Crow Medicine Show|12
+Mykonos|Fleet Foxes|14
+Timshel|Mumford & Sons|12
+Wellerman|Nathan Evans|12
+Michelle|The Beatles|14
+Here, There and Everywhere|The Beatles|14
+Puff, the Magic Dragon|Peter, Paul & Mary|12
+Aline|Christophe|15
+Céline|Hugues Aufray|12
+Fire and Rain|James Taylor|14
+More Than Words|Extreme|15
+Tears in Heaven|Eric Clapton|14
+Caravane|Raphaël|12
+Hey There Delilah|Plain White T's|15
+Flightless Bird, American Mouth|Iron & Wine|15
+Holocene|Bon Iver|14
+Photograph|Ed Sheeran|17
+Pas là|Vianney|15
+The Night We Met|Lord Huron|15
+Under the Boardwalk|The Drifters|14
+My Girl|The Temptations|14
+Norwegian Wood|The Beatles|14
+Brown Eyed Girl|Van Morrison|12
+Here Comes the Sun|The Beatles|12
+Knockin' on Heaven's Door|Bob Dylan|9
+Wonderful Tonight|Eric Clapton|12
+Losing My Religion|R.E.M.|10
+Le Pouvoir des fleurs|Laurent Voulzy|14
+L'Hymne de nos campagnes|Tryo|12
+Yellow|Coldplay|17
+Island in the Sun|Weezer|12
+Banana Pancakes|Jack Johnson|12
+Put Your Records On|Corinne Bailey Rae|14
+Big Jet Plane|Angus & Julia Stone|10
+Le Chant des sirènes|Fréro Delavega|14
+Andalouse|Kendji Girac|12
+Shotgun|George Ezra|12
+Nuages|Django Reinhardt|0
+Jeux interdits (Romance anonyme)|Narciso Yepes|0
+Manhã de Carnaval|Luiz Bonfá|15
+And I Love Her|The Beatles|12
+Guantanamera|The Sandpipers|10
+Angie|The Rolling Stones|15
+Hotel California|Eagles|12
+Fast Car|Tracy Chapman|14
+Tout le bonheur du monde|Sinsemilia|12
+Blue Ridge Mountains|Fleet Foxes|15
+Home|Edward Sharpe & the Magnetic Zeros|14
+Helplessness Blues|Fleet Foxes|14
+Thinking Out Loud|Ed Sheeran|17
+On écrit sur les murs|Kids United|12
+Sweet Creature|Harry Styles|14
