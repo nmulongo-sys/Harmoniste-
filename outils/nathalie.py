@@ -96,9 +96,32 @@ CARNET = [
    ("Jolene", "Dolly Parton", 1973, 12, 1, "Nathalie mène, Jean double le prénom du refrain à l'octave en dessous."),
    ("Fields of Gold", "Sting", 1993, 12, 2, "Ballade posée. Jean prend les couplets dans le grave, Nathalie le rejoint sur chaque fin de strophe."),
    ("Killing Me Softly with His Song", "Roberta Flack", 1973, 13, 3, "Refrain à deux a cappella pour commencer, puis Nathalie seule sur les couplets."),
-   ("Make You Feel My Love", "Adele", 2008, 14, 3, "Un couplet chacun, le pont à deux à l'octave. La grille descend toute seule sous les doigts.")]),
+   ("Make You Feel My Love", "Adele", 2008, 14, 3, "Un couplet chacun, le pont à deux à l'octave. La grille descend toute seule sous les doigts."),
+   ("Mad World", "Gary Jules", 2001, 12, 1, "Mélodie répétitive et lente : Nathalie chante l'air, Jean tient des notes longues dans le grave, une par accord."),
+   ("The Sound of Silence", "Simon & Garfunkel", 1964, 15, 2, "Le modèle du duo harmonisé. Les tierces de l'original sont trop serrées pour vous : gardez la ligne du bas, à la sixte."),
+   ("Scarborough Fair / Canticle", "Simon & Garfunkel", 1966, 14, 2, "Nathalie chante l'air, Jean glisse le contre-chant en décalé, comme dans l'original."),
+   ("Wicked Game", "Chris Isaak", 1989, 19, 1, "Trois accords en boucle. Sans les envolées aiguës de l'original, la mélodie retombe à une octave et tout devient possible."),
+   ("Everybody Hurts", "R.E.M.", 1992, 14, 3, "Arpège régulier, mélodie posée : Jean entre à l'octave sur les refrains, puis en sixtes sur le final.")]),
+ ("francais", "Seconde voix grave", "Chanson française",
+  "Nathalie garde la mélodie, Jean construit une vraie seconde ligne en dessous : sixtes, notes communes, mouvements contraires.",
+  ["Sixte en dessous", "Notes tenues sur l'accord", "Tierces seulement dans le grave"],
+  [("Le vent nous portera", "Noir Désir", 2001, 10, 1, "Une boucle de quelques accords : le terrain d'essai idéal pour chercher plusieurs secondes voix sans penser à la guitare."),
+   ("La Tendresse", "Bourvil", 1963, 12, 2, "Intime, sans besoin de puissance. Tierces et sixtes parallèles, phrase après phrase."),
+   ("Le Sud", "Nino Ferrer", 1975, 14, 2, "Tempo tranquille et beaucoup d'espace : Jean double les fins de phrase, puis tout le refrain à la sixte."),
+   ("Si maman si", "France Gall", 1977, 14, 3, "Couplet à Nathalie seule, Jean entre sur le refrain. La partition est déjà dans le projet Harmoniste."),
+   ("Les Passantes", "Georges Brassens", 1972, 12, 3, "Mélodie régulière en valse lente : une strophe chacun, la dernière à deux."),
+   ("Il y a", "Vanessa Paradis", 2011, 12, 2, "Mélodie étroite et murmurée : Jean à l'octave en dessous, presque parlé."),
+   ("La Javanaise", "Serge Gainsbourg", 1963, 12, 4, "Valse jazz : la voix tient facilement, c'est la grille de guitare qui demande du travail."),
+   ("Les Mots bleus", "Christophe", 1974, 15, 2, "Couplets graves pour Jean, refrain à Nathalie : le refrain monte trop pour une seconde voix serrée."),
+   ("Jardin d'hiver", "Henri Salvador", 2000, 12, 5, "Bossa feutrée parfaite pour vos timbres, mais grille de guitare exigeante : à garder pour plus tard.")]),
+ ("bresil", "Douceur et balancement", "Brésil",
+  "Des mélodies chantantes à mi-voix, où la seconde voix peut suivre en sixtes ou répondre en écho.",
+  ["Sixtes parallèles", "Écho en fin de phrase", "Sans forcer"],
+  [("Peixe Vivo", "Traditionnel brésilien", "trad.", 9, 1, "Ronde très simple, trois accords : idéale pour caler tierces et sixtes avant d'attaquer le reste."),
+   ("O Leãozinho", "Caetano Veloso", 1977, 12, 3, "Mélodie douce, guitare en arpèges : la seconde voix peut être très chantante, à la sixte."),
+   ("Cajuína", "Caetano Veloso", 1979, 12, 4, "Baião lent. Nathalie mène, Jean répond sur les reprises ; la grille demande quelques accords enrichis.")]),
 ]
-COULEUR = {"blues": "--pb", "jazz": "--fp", "duos": "--fj", "pop": "--pj"}
+COULEUR = {"blues": "--pb", "jazz": "--fp", "duos": "--fj", "pop": "--pj", "francais": "--fb", "bresil": "--bj"}
 
 def avis(src):
     """Reprend le bloc de votes du carnet de duos et le branche sur la table du duo (duo_avis)."""
@@ -114,6 +137,8 @@ def avis(src):
         bloc = bloc.replace(avant, apres)
     return bloc
 
+NAV = {"jazz": "Jazz", "duos": "Duos écrits", "pop": "Pop et folk", "francais": "Chanson française"}
+
 def pct(m): return round((m - 36) / 48 * 100, 2)
 
 def construire():
@@ -124,7 +149,6 @@ def construire():
   linear-gradient(90deg, var(--line) 1px, transparent 1px) 25% 0/100% 100% no-repeat,
   linear-gradient(90deg, var(--line) 1px, transparent 1px) 50% 0/100% 100% no-repeat,
   linear-gradient(90deg, var(--line) 1px, transparent 1px) 75% 0/100% 100% no-repeat}
-nav{grid-template-columns:repeat(4,1fr)}
 .gt{font-size:13px; color:var(--mute); margin-top:4px}
 .gt span{letter-spacing:1px; color:var(--a)}
 .dots{letter-spacing:1px}
@@ -148,7 +172,7 @@ nav{grid-template-columns:repeat(4,1fr)}
   <header>
     <div class="eyebrow">Nathalie · Jean</div>
     <h1>Duos Nathalie &amp; Jean</h1>
-    <p class="lede">{total} chansons pour une voix de femme grave et une basse : blues, standards de jazz et pop anglophone, faciles à la guitare, chacune avec une idée d'arrangement à deux voix.</p>
+    <p class="lede">{total} chansons pour une voix de femme grave et une basse : blues, jazz, pop anglophone, chanson française et Brésil, le plus souvent faciles à la guitare, chacune avec une idée d'arrangement à deux voix.</p>
   </header>
 
   <div class="ranges" aria-label="Tessitures des deux voix">
@@ -173,7 +197,7 @@ nav{grid-template-columns:repeat(4,1fr)}
   </div>
 
   <nav aria-label="Aller à un répertoire">
-{"".join(f'    <a href="#{c[0]}" style="--a:var({COULEUR[c[0]]})">{e(c[2].split(" ")[0])}</a>' + chr(10) for c in CARNET)}  </nav>
+{"".join(f'    <a href="#{c[0]}" style="--a:var({COULEUR[c[0]]})">{e(NAV.get(c[0], c[2]))}</a>' + chr(10) for c in CARNET)}  </nav>
 
   <main>""")
     n = 0
