@@ -100,6 +100,20 @@ CARNET = [
 ]
 COULEUR = {"blues": "--pb", "jazz": "--fp", "duos": "--fj", "pop": "--pj"}
 
+def avis(src):
+    """Reprend le bloc de votes du carnet de duos et le branche sur la table du duo (duo_avis)."""
+    a = src.index("<!-- AVIS:DEBUT -->"); b = src.index("<!-- AVIS:FIN -->") + len("<!-- AVIS:FIN -->")
+    bloc = src[a:b]
+    for avant, apres in [
+        ("/rest/v1/harmo_avis", "/rest/v1/duo_avis"),
+        ('const membres = h2.textContent.split("+").map(s => s.trim()).filter(Boolean);', 'const membres = ["Nathalie", "Jean"];'),
+        ("tout le monde est chaud", "chauds tous les deux"),
+        ("Impossible de charger les avis du groupe.", "Impossible de charger vos avis."),
+    ]:
+        assert avant in bloc, avant
+        bloc = bloc.replace(avant, apres)
+    return bloc
+
 def pct(m): return round((m - 36) / 48 * 100, 2)
 
 def construire():
@@ -185,9 +199,10 @@ nav{grid-template-columns:repeat(4,1fr)}
 
   <footer>
     <p>Les tonalités d'origine ne conviendront presque jamais telles quelles : transposez (ou posez un capodastre) pour que la mélodie tombe dans la zone indiquée.</p>
-    <p>Les années indiquent la version de référence.</p>
+    <p>Les années indiquent la version de référence. Vos 🔥 et 👎 sont enregistrés pour vous deux seulement, à part de ceux du groupe.</p>
   </footer>
 </div>
+""" + avis(src) + """
 </body>
 </html>
 """)
