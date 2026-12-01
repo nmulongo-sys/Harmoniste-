@@ -139,6 +139,65 @@ def avis(src):
 
 NAV = {"jazz": "Jazz", "duos": "Duos écrits", "pop": "Pop et folk", "francais": "Chanson française"}
 
+# Un conseil de travail par chanson (clé : titre).
+CONSEIL = {
+ "Hit the Road Jack": "Commencez sans guitare, en claquant des doigts : le dialogue doit tenir tout seul.",
+ "Fever": "Jean : apprends d'abord la ligne de basse seule, sur « doum », avant d'ajouter les paroles.",
+ "Sweet Home Chicago": "Calez d'abord la grille de douze mesures à la guitare seule ; la voix se pose ensuite facilement.",
+ "Kansas City": "Même grille que Sweet Home Chicago : travaillez les deux à la suite.",
+ "Stormy Monday": "Très lent : comptez les mesures à voix haute au début pour ne pas presser.",
+ "Ain't No Sunshine": "Le long passage répété du milieu se partage à deux, en alternance, pour reprendre son souffle.",
+ "Summertime": "Jean : ne change de note que quand l'accord change. C'est la meilleure école de la note tenue.",
+ "Dream a Little Dream of Me": "Le pont change de couleur : travaillez-le à part, à la guitare d'abord.",
+ "Blue Moon": "Jean : une syllabe par accord (« boum », « dou ») suffit pour la basse chantée.",
+ "Moon River": "Comptez à trois temps en vous balançant : la valse doit rester souple.",
+ "Fly Me to the Moon": "Apprenez la grille par cœur avant de chanter, et commencez en bossa lente plutôt qu'en swing.",
+ "Les Feuilles mortes": "Même famille de grille que Fly Me to the Moon : à travailler juste après.",
+ "Jackson": "Jouez la comédie : c'est le ton qui fait la chanson, plus que la justesse parfaite.",
+ "Summer Wine": "Jean : reste presque parlé dans le grave, sans chercher à projeter.",
+ "Something Stupid": "Travaillez chacun votre ligne seul avec l'enregistrement avant de les assembler.",
+ "Baby, It's Cold Outside": "Parlez d'abord le texte en rythme à deux ; ne chantez qu'ensuite.",
+ "Where the Wild Roses Grow": "Décidez à l'avance qui prend quel couplet et notez-le sur la feuille de paroles.",
+ "Stand by Me": "Même boucle de quatre accords que Blue Moon : enchaînez les deux.",
+ "Knockin' on Heaven's Door": "Votre morceau d'échauffement : à l'unisson d'abord, puis Jean descend à l'octave.",
+ "Lean on Me": "Chantez le couplet sur les noms des notes pour sentir la tierce, puis remettez les paroles.",
+ "Jolene": "Un capodastre aide à amener la mélodie dans le médium de Nathalie.",
+ "Fields of Gold": "En fin de strophe, visez une note commune tenue plutôt qu'une tierce.",
+ "Killing Me Softly with His Song": "Le refrain a cappella expose tout : travaillez-le au ralenti, note de départ donnée à la guitare.",
+ "Make You Feel My Love": "Guitare en accords plaqués, un par mesure, pour laisser toute la place aux voix.",
+ "Mad World": "Jean : trouve la fondamentale de chaque accord et tiens-la ; n'ajoute des mouvements qu'ensuite.",
+ "The Sound of Silence": "Apprenez la ligne du bas avec l'enregistrement : elle s'y entend bien.",
+ "Scarborough Fair / Canticle": "Commencez sans le contre-chant, à l'octave ; ajoutez-le quand l'air est solide.",
+ "Wicked Game": "Remplacez les sauts aigus par la même phrase à l'octave du bas, et gardez le tempo lent.",
+ "Everybody Hurts": "L'arpège est régulier : travaillez-le au métronome avant de chanter dessus.",
+ "Le vent nous portera": "Enregistrez la boucle de guitare et cherchez chacun une seconde voix par-dessus.",
+ "La Tendresse": "Chantez doucement du début à la fin : dès que l'un force, l'accord des voix se défait.",
+ "Le Sud": "Gardez le refrain pour la fin du travail : c'est lui qui monte le plus.",
+ "Si maman si": "Travaillez le refrain à deux d'abord, c'est là que la seconde voix compte.",
+ "Les Passantes": "Beaucoup de texte : lisez-le à voix haute en rythme avant de le chanter.",
+ "Il y a": "Restez dans le murmure : la chanson ne supporte pas la puissance.",
+ "La Javanaise": "Simplifiez la grille au début (accords de base, sans les 7e), puis enrichissez.",
+ "Les Mots bleus": "Fixez la tonalité sur le refrain de Nathalie, puis vérifiez que les couplets restent chantables pour Jean.",
+ "Jardin d'hiver": "Chantez-la d'abord sur un accompagnement enregistré, le temps que la guitare suive.",
+ "Peixe Vivo": "Apprenez-la d'oreille, phrase par phrase, en vous répondant.",
+ "O Leãozinho": "Travaillez la prononciation du portugais en parlant le texte lentement.",
+ "Cajuína": "Tapez le rythme du baião dans les mains avant de prendre la guitare.",
+}
+
+def niveau_voix(amb):
+    """1 = toutes les formules, 2 = sixtes ou octave, 3 = octave ou voix alternées."""
+    return 1 if amb <= F_TIERCE[1] - F_TIERCE[0] else 2 if amb <= F_SIXTE[1] - F_SIXTE[0] else 3
+
+# Les trois paliers du carnet, d'après guitare (1-5) + voix (1-3).
+PALIERS = [
+ ("commencer", "--bj", "Guitare et voix faciles", "Pour commencer", lambda t: t <= 3,
+  "Peu d'accords et une mélodie qui tient dans une octave : toute l'attention va à l'écoute de l'autre."),
+ ("ensuite", "--pj", "Un cran au-dessus", "Ensuite", lambda t: t == 4,
+  "Soit un barré ou un arpège à la guitare, soit une mélodie plus large qui impose sixtes et octaves."),
+ ("plus-tard", "--fb", "Guitare ou voix exigeante", "Pour plus tard", lambda t: t >= 5,
+  "Grilles riches ou mélodies larges : à garder pour le moment où les premières tournent toutes seules."),
+]
+
 def pct(m): return round((m - 36) / 48 * 100, 2)
 
 def construire():
@@ -172,7 +231,7 @@ def construire():
   <header>
     <div class="eyebrow">Nathalie · Jean</div>
     <h1>Duos Nathalie &amp; Jean</h1>
-    <p class="lede">{total} chansons pour une voix de femme grave et une basse : blues, jazz, pop anglophone, chanson française et Brésil, le plus souvent faciles à la guitare, chacune avec une idée d'arrangement à deux voix.</p>
+    <p class="lede">{total} chansons pour une voix de femme grave et une basse : blues, jazz, pop anglophone, chanson française et Brésil, rangées de la plus simple à la plus difficile pour la guitare et pour la voix. Chacune a sa piste d'arrangement et un conseil de travail.</p>
   </header>
 
   <div class="ranges" aria-label="Tessitures des deux voix">
@@ -193,29 +252,35 @@ def construire():
     <h2>Les deux indicateurs</h2>
     <ul><li>🟢 mélodie d'une octave au plus : toutes les formules marchent</li><li>🟠 mélodie plus large : sixtes ou octave, tierces par endroits</li><li>🔴 trop large : à se partager par sections</li></ul>
     <ul style="margin-top:8px">{"".join(f'<li><span class="dots">{"●" * n}{"○" * (5 - n)}</span> {t}</li>' for n, t in DOTS.items())}</ul>
+    <p>Le classement additionne les deux : points de guitare (1 à 5) et de voix (🟢 1, 🟠 2 ou 3).</p>
     <p>Chaque fiche dit où poser la note la plus grave de la mélodie : c'est elle qui fixe la tonalité. Les ambitus sont des estimations (à 2 demi-tons près), pas des relevés sur partition.</p>
   </div>
 
-  <nav aria-label="Aller à un répertoire">
-{"".join(f'    <a href="#{c[0]}" style="--a:var({COULEUR[c[0]]})">{e(NAV.get(c[0], c[2]))}</a>' + chr(10) for c in CARNET)}  </nav>
+  <nav aria-label="Aller à un palier">
+{"".join(f'    <a href="#{c[0]}" style="--a:var({c[1]})">{e(c[3])}</a>' + chr(10) for c in PALIERS)}  </nav>
 
   <main>""")
-    n = 0
+    tout = []
     for ident, kicker, titre, texte, chips, chansons in CARNET:
-        o.append(f"""<section id="{ident}" style="--a:var({COULEUR[ident]})">
+        for t, art, an, amb, g, idee in chansons:
+            tout.append((g + niveau_voix(amb), g, amb, t, art, an, idee, titre))
+    tout.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    n = 0
+    for ident, coul, kicker, titre, test, texte in PALIERS:
+        lot = [x for x in tout if test(x[0])]
+        o.append(f"""<section id="{ident}" style="--a:var({coul})">
   <div class="duo-head">
     <div class="duo-kicker">{e(kicker)}</div>
     <h2 class="duo">{e(titre)}</h2>
     <p class="duo-text">{e(texte)}</p>
   </div>
-  <ul class="chips">{"".join(f"<li>{e(c)}</li>" for c in chips)}</ul>
-  <h3>{e(titre)} <span>{len(chansons)} titres</span></h3>
+  <h3>Du plus simple au plus difficile <span>{len(lot)} titres</span></h3>
   <ol>""")
-        for t, art, an, amb, g, idee in chansons:
+        for _, g, amb, t, art, an, idee, rep in lot:
             n += 1
             niv, txt = verdict(amb)
             q = quote(f"{t} {art}")
-            o.append(f"""<li><div class="n">{n}</div><div><div class="t">{e(t)}</div><div class="m">{e(art)} · {an}</div><div class="h">{e(idee)}</div><div class="vx {niv}">{PASTILLE[niv]} <b>Voix :</b> {e(txt)}.</div><div class="gt">Guitare <span>{"●" * g}{"○" * (5 - g)}</span> {DOTS[g]}</div><a class="yt" href="https://www.youtube.com/results?search_query={q}" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>""")
+            o.append(f"""<li><div class="n">{n}</div><div><div class="t">{e(t)}</div><div class="m">{e(art)} · {an} · {e(rep)}</div><div class="gt">Guitare <span>{"●" * g}{"○" * (5 - g)}</span> {DOTS[g]}</div><div class="vx {niv}">{PASTILLE[niv]} <b>Voix :</b> {e(txt)}.</div><div class="h"><b>Piste :</b> {e(idee)}</div><div class="h"><b>Conseil :</b> {e(CONSEIL[t])}</div><a class="yt" href="https://www.youtube.com/results?search_query={q}" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>""")
         o.append("""  </ol>
   <a class="top" href="#haut">↑ Retour en haut</a>
 </section>""")
