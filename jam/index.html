@@ -64,11 +64,11 @@ body.mardi .pleine{display:none}body:not(.mardi) .seul{display:none}
   <div class="e" id="quand">Prochaine jam</div>
   <h1 class="pleine">La liste de la jam</h1>
   <h1 class="seul">La proposition de mardi</h1>
-  <p class="lede">Se met à jour toute seule avec les 🔥 et 👎 cliqués dans les carnets. Six chansons, de la plus facile à la plus difficile à la guitare.</p>
+  <p class="lede">Se met à jour toute seule avec les 🔥 et 👎 cliqués dans les carnets. Six chansons, de la plus facile à la plus difficile : d’abord pour la voix, puis pour la guitare.</p>
   <p class="status" id="status" role="status" aria-live="polite">Chargement des avis…</p>
 
   <h2 class="pleine">La proposition de mardi</h2>
-  <p>Une chanson par duo ou trio qui converge, la plus facile à la guitare d’abord, pour que chacun chante autant.</p>
+  <p>Une chanson par duo ou trio qui converge, la plus facile d’abord (voix, puis guitare), pour que chacun chante autant.</p>
   <div class="card"><ol id="groupe"></ol></div>
   <button class="btn" id="copier" type="button">Copier pour le groupe</button>
   <div><a class="lien seul" href="../jam/">Voir les listes par personne et toutes les convergences →</a><a class="lien pleine" href="../mardi/">Page à épingler : la proposition seule →</a></div>
@@ -131,7 +131,7 @@ function enrich() {
 // Choisit n chansons en équilibrant les niveaux (2 faciles, 2 moyennes, 2 plus dures),
 // puis s'assure que chaque personne de `couvrir` a au moins une chanson où elle est chaude.
 function choisir(cands, n, couvrir) {
-  const rang = cands.slice().sort((a, b) => b.score - a.score || a.d - b.d || a.t.localeCompare(b.t));
+  const rang = cands.slice().sort((a, b) => b.score - a.score || facile(a, b) || a.t.localeCompare(b.t));
   const quota = [Math.ceil(n / 3), Math.ceil(n / 3), n - 2 * Math.ceil(n / 3)], pris = [], nb = [0, 0, 0];
   // Glouton : on pénalise les chansons portées par le même duo/trio que celles déjà prises,
   // pour que la liste mélange les formations.
@@ -153,11 +153,20 @@ function choisir(cands, n, couvrir) {
     const cible = (remplacables.filter(s => tier(s.d) === tier(best.d)).pop()) || remplacables.pop();
     if (cible) pris[pris.indexOf(cible)] = best;
   });
-  return pris.sort((a, b) => a.d - b.d || b.score - a.score);
+  return pris.sort((a, b) => facile(a, b) || b.score - a.score);
 }
 
 /* VX:JS */
 const LARG = {"Florence": 12, "Pierre": 13, "Biagio": 23, "Jean": 19};
+// Difficulté vocale : 0 = 🟢, 1 = 🟠 (ou inconnue), 2 = 🔴 — même calcul que l'indicateur.
+function nv(s) {
+  if (!s.a) return 1;
+  const m = s.chauds && s.chauds.length >= 2 ? PEOPLE.filter(p => s.chauds.includes(p)) : s.f[0];
+  const trop = m.filter(p => s.a > LARG[p]).length;
+  return !trop ? 0 : trop < m.length ? 1 : 2;
+}
+// Plus facile d'abord : la voix compte en premier, puis la guitare.
+const facile = (a, b) => nv(a) - nv(b) || a.d - b.d;
 function voix(s) {
   if (!s.a) return "";
   const m = s.chauds.length >= 2 ? PEOPLE.filter(p => s.chauds.includes(p)).sort((x, y) => LARG[x] - LARG[y]) : s.f[0];
@@ -187,7 +196,7 @@ function listeGroupe() {
   if (pool.length < 6) pool = pool.concat(SONGS.filter(s => !s.conv && s.contre.length === 0 && s.chauds.length === 1));
   // Tour par formation : d'abord une chanson par duo/trio de « chauds » différent
   // (la plus votée, puis la plus facile à la guitare), puis on recommence si besoin.
-  const rang = pool.slice().sort((a, b) => b.score - a.score || a.d - b.d || a.t.localeCompare(b.t));
+  const rang = pool.slice().sort((a, b) => b.score - a.score || facile(a, b) || a.t.localeCompare(b.t));
   const cle = s => s.chauds.join("+");
   const pris = [];
   for (let tour = 0; pris.length < 6 && tour < 6; tour++) {
@@ -199,7 +208,7 @@ function listeGroupe() {
       vus.add(cle(s)); pris.push(s);
     }
   }
-  return pris.sort((a, b) => a.d - b.d || b.score - a.score);
+  return pris.sort((a, b) => facile(a, b) || b.score - a.score);
 }
 
 function listePerso(p) {
@@ -208,7 +217,7 @@ function listePerso(p) {
   if (liste.length < 6) {
     const autres = SONGS.filter(s => !siens.includes(s) && s.f.some(f => f.includes(p)) && s.contre.length === 0 && !s.chauds.includes(p) && s.chauds.length > 0);
     liste = liste.concat(choisir(autres, 6 - liste.length).map(s => Object.assign(Object.create(s), { _nouveau: true })));
-    liste.sort((a, b) => a.d - b.d);
+    liste.sort(facile);
   }
   return liste;
 }
@@ -226,7 +235,7 @@ function peindre() {
   $("perso").innerHTML = (lp.length ? lp.map((s, i) => ligne(s, i, { nouveau: s._nouveau })).join("") : '<li class="empty">Rien à proposer pour l\'instant.</li>')
     + (nbChauds < 6 ? `<li class="empty">${esc(current)} n'a encore mis que ${nbChauds} 🔥 : les chansons « à écouter » plaisent aux autres et sont dans ses formations.</li>` : "");
 
-  const conv = SONGS.filter(s => s.conv).sort((a, b) => b.score - a.score || a.d - b.d);
+  const conv = SONGS.filter(s => s.conv).sort((a, b) => b.score - a.score || facile(a, b));
   $("conv").innerHTML = conv.length ? conv.map((s, i) => ligne(s, i)).join("") : '<li class="empty">Aucune convergence pour l\'instant.</li>';
 
   const n = Object.keys(avis).length;
@@ -246,7 +255,7 @@ async function charger() {
 }
 
 $("copier").addEventListener("click", async () => {
-  const txt = `Proposition pour la jam du ${mardiTxt} (de la plus facile à la plus difficile à la guitare) :\n`
+  const txt = `Proposition pour la jam du ${mardiTxt} (de la plus facile à la plus difficile, voix puis guitare) :\n`
     + (window._groupe || []).map((s, i) => `${i + 1}. ${s.t} (${s.m.split(" · ")[0]})${s.chauds.length ? " 🔥 " + s.chauds.join(", ") : ""}`).join("\n")
     + `\n\nLa liste à jour : ${location.href}`;
   try { await navigator.clipboard.writeText(txt); $("copier").textContent = "Copié ✓"; }
