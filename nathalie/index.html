@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duos Nathalie &amp; Jean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : un programme de concert en une colonne, pensé pour le pouce.
+   Une couleur par formation ; la barre collante saute de l'une à l'autre. */
+:root{
+  --bg:#f2f4f3; --card:#ffffff; --ink:#17212b; --mute:#5b6772; --line:#dde2e1;
+  --fp:#8c2d5c; --fj:#0d6a6c; --pj:#8a5a0c; --fb:#b03a28; --pb:#3b579c; --bj:#4a6a1c;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161c; --card:#19212a; --ink:#e9edf0; --mute:#9aa6b1; --line:#2b3540;
+    --fp:#ea8fbb; --fj:#5fd0cf; --pj:#e6b560; --fb:#f49b87; --pb:#9fb7f3; --bj:#b5d37b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161c; --card:#19212a; --ink:#e9edf0; --mute:#9aa6b1; --line:#2b3540;
+  --fp:#ea8fbb; --fj:#5fd0cf; --pj:#e6b560; --fb:#f49b87; --pb:#9fb7f3; --bj:#b5d37b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.45}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px 56px}
+header{padding:28px 0 8px}
+.eyebrow{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+h1{font-family:var(--display); font-weight:650; font-size:38px; line-height:1.05; margin:6px 0 10px; text-wrap:balance}
+.lede{margin:0; color:var(--mute); font-size:16px}
+.autre{display:inline-block; margin-top:12px; font-weight:600; font-size:15px; color:var(--ink)}
+
+.ranges{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 12px; margin:20px 0 4px}
+.ranges h2{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px}
+.r-row{display:grid; grid-template-columns:68px 1fr; align-items:center; gap:8px; height:28px}
+.r-name{font-weight:600; font-size:15px}
+.r-track{position:relative; height:14px; background:
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 33.33% 0/100% 100% no-repeat,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 66.67% 0/100% 100% no-repeat}
+.r-bar{position:absolute; top:0; bottom:0; border-radius:7px; background:var(--ink); opacity:.78}
+.r-bar.ext{opacity:.22}
+.r-axis{position:relative; height:18px; margin-left:76px; font-size:12px; color:var(--mute)}
+.r-axis span{position:absolute; transform:translateX(-50%)}
+.r-axis span:first-child{transform:none} .r-axis span:last-child{transform:translateX(-100%)}
+.r-note{margin:8px 0 0; font-size:13px; color:var(--mute)}
+
+nav{position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin:8px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; border-bottom:1px solid var(--line)}
+nav a{display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 6px; border-radius:11px; text-decoration:none; font-weight:700; font-size:12.5px; line-height:1.15; text-align:center; color:var(--bg); background:var(--a)}
+nav a:focus-visible, .top:focus-visible, .autre:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+
+section{padding-top:28px; scroll-margin-top:118px}
+.duo-head{border-left:5px solid var(--a); padding-left:12px}
+.duo-kicker{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--a)}
+h2.duo{font-family:var(--display); font-weight:650; font-size:27px; line-height:1.1; margin:2px 0 6px; text-wrap:balance}
+.duo-text{margin:0; color:var(--mute); font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0; padding:0; list-style:none}
+.chips li{font-size:13px; font-weight:600; padding:5px 10px; border-radius:999px; border:1.5px solid var(--a); color:var(--a)}
+h3{display:flex; align-items:baseline; justify-content:space-between; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:22px 0 8px}
+h3 span{font-variant-numeric:tabular-nums; font-weight:600; letter-spacing:0; text-transform:none}
+ol{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+ol li{display:grid; grid-template-columns:30px 1fr; gap:8px; padding:13px 14px 13px 12px}
+ol li + li{border-top:1px solid var(--line)}
+.n{font-size:13px; font-weight:700; color:var(--a); font-variant-numeric:tabular-nums; padding-top:4px; text-align:right}
+.t{font-family:var(--display); font-style:italic; font-weight:500; font-size:19px; line-height:1.2; overflow-wrap:anywhere}
+.m{font-size:13px; color:var(--mute); margin-top:2px}
+.h{font-size:15px; margin-top:6px}
+.yt{display:inline-block; margin-top:8px; padding:6px 0; font-size:14px; font-weight:700; color:var(--a); text-decoration:none}
+.yt:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.top{display:block; margin:18px 0 0; text-align:center; font-size:14px; font-weight:600; color:var(--mute); text-decoration:none; padding:10px}
+footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--mute)}
+footer p{margin:0 0 8px}
+
+/* VX:CSS */
+.vx{margin:6px 0 2px; font-size:13.5px; line-height:1.35; padding:6px 9px; border-radius:8px; border-left:4px solid; background:var(--bg)}
+.vx b{font-weight:700}
+.vx.g{border-color:#2f9e44}.vx.o{border-color:#e8890c}.vx.r{border-color:#d6336c}
+.vx-leg{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:12px 0 4px; font-size:14px}
+.vx-leg h2{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 8px}
+.vx-leg p{margin:6px 0 0; color:var(--mute); font-size:13px}
+.vx-leg ul{margin:0; padding:0; list-style:none}
+/* /VX:CSS */
+.r-track{background:
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 25% 0/100% 100% no-repeat,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 50% 0/100% 100% no-repeat,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 75% 0/100% 100% no-repeat}
+.gt{font-size:13px; color:var(--mute); margin-top:4px}
+.gt span{letter-spacing:1px; color:var(--a)}
+.dots{letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap" id="haut">
+  <header>
+    <div class="eyebrow">Nathalie · Jean</div>
+    <h1>Duos Nathalie &amp; Jean</h1>
+    <p class="lede">41 chansons pour une voix de femme grave et une basse : blues, jazz, pop anglophone, chanson française et Brésil, rangées de la plus simple à la plus difficile pour la guitare et pour la voix. Chacune a sa piste d'arrangement et un conseil de travail.</p>
+  </header>
+
+  <div class="ranges" aria-label="Tessitures des deux voix">
+    <h2>Vos deux tessitures</h2>
+    <div class="r-row"><div class="r-name">Nathalie</div><div class="r-track"><div class="r-bar ext" style="left:25.0%;width:68.75%"></div><div class="r-bar" style="left:25.0%;width:56.25%"></div></div></div>
+    <div class="r-row"><div class="r-name">Jean</div><div class="r-track"><div class="r-bar ext" style="left:0.0%;width:50.0%"></div><div class="r-bar" style="left:4.17%;width:39.58%"></div></div></div>
+    <div class="r-axis"><span style="left:0">do2</span><span style="left:25%">do3</span><span style="left:50%">do4</span><span style="left:75%">do5</span><span style="left:100%">do6</span></div>
+    <p class="r-note">Nathalie do3–mi♭5 en voix de poitrine, jusqu'à la5 en voix de tête (bilan vocal, do grave à confirmer) · Jean ré2–la3 en confort (do2–do4 en poussant). Le do4 est le do du milieu du piano.</p>
+  </div>
+
+  <div class="vx-leg">
+    <h2>Comment chanter à deux</h2>
+    <ul><li><b>À l'octave</b> : mélodie de Nathalie entre ré3 et la4, Jean la même une octave plus bas.</li><li><b>En sixtes</b> : mélodie entre do3 et fa4, Jean six notes en dessous.</li><li><b>En tierces</b> : mélodie entre do3 et do4 seulement. Ou l'inverse : Jean chante l'air, Nathalie la tierce au-dessus.</li><li><b>À l'unisson réel</b> : entre do3 et la3, donc presque jamais.</li></ul>
+    <p>Jean reste dans sa zone de confort dans tous ces calculs.</p>
+  </div>
+
+  <div class="vx-leg">
+    <h2>Les deux indicateurs</h2>
+    <ul><li>🟢 mélodie d'une octave au plus : toutes les formules marchent</li><li>🟠 mélodie plus large : sixtes ou octave, tierces par endroits</li><li>🔴 trop large : à se partager par sections</li></ul>
+    <ul style="margin-top:8px"><li><span class="dots">●○○○○</span> 2 ou 3 accords ouverts</li><li><span class="dots">●●○○○</span> accords ouverts courants</li><li><span class="dots">●●●○○</span> un barré, ou du picking simple</li><li><span class="dots">●●●●○</span> plusieurs barrés, accords à 7e</li><li><span class="dots">●●●●●</span> grille jazz ou bossa</li></ul>
+    <p>Le classement additionne les deux : points de guitare (1 à 5) et de voix (🟢 1, 🟠 2 ou 3).</p>
+    <p>Chaque fiche dit où poser la note la plus grave de la mélodie : c'est elle qui fixe la tonalité. Les ambitus sont des estimations (à 2 demi-tons près), pas des relevés sur partition.</p>
+  </div>
+
+  <nav aria-label="Aller à un palier">
+    <a href="#commencer" style="--a:var(--bj)">Pour commencer</a>
+    <a href="#ensuite" style="--a:var(--pj)">Ensuite</a>
+    <a href="#plus-tard" style="--a:var(--fb)">Pour plus tard</a>
+  </nav>
+
+  <main>
+<section id="commencer" style="--a:var(--bj)">
+  <div class="duo-head">
+    <div class="duo-kicker">Guitare et voix faciles</div>
+    <h2 class="duo">Pour commencer</h2>
+    <p class="duo-text">Peu d&#x27;accords et une mélodie qui tient dans une octave : toute l&#x27;attention va à l&#x27;écoute de l&#x27;autre.</p>
+  </div>
+  <h3>Du plus simple au plus difficile <span>20 titres</span></h3>
+  <ol>
+<li><div class="n">1</div><div><div class="t">Knockin&#x27; on Heaven&#x27;s Door</div><div class="m">Bob Dylan · 1973 · Pop et folk anglophones</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 9 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Mélodie de quelques notes : c&#x27;est la seule du carnet où l&#x27;unisson réel tient pour vous deux.</div><div class="h"><b>Conseil :</b> Votre morceau d&#x27;échauffement : à l&#x27;unisson d&#x27;abord, puis Jean descend à l&#x27;octave.</div><a class="yt" href="https://www.youtube.com/results?search_query=Knockin%27%20on%20Heaven%27s%20Door%20Bob%20Dylan" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">2</div><div><div class="t">Peixe Vivo</div><div class="m">Traditionnel brésilien · trad. · Brésil</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 9 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Ronde très simple, trois accords : idéale pour caler tierces et sixtes avant d&#x27;attaquer le reste.</div><div class="h"><b>Conseil :</b> Apprenez-la d&#x27;oreille, phrase par phrase, en vous répondant.</div><a class="yt" href="https://www.youtube.com/results?search_query=Peixe%20Vivo%20Traditionnel%20br%C3%A9silien" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">3</div><div><div class="t">Fever</div><div class="m">Peggy Lee · 1958 · Blues</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 10 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie entre do3 et ré3.</div><div class="h"><b>Piste :</b> Jean chante la ligne de basse, Nathalie pose la mélodie par-dessus. Claquements de doigts, presque pas de guitare.</div><div class="h"><b>Conseil :</b> Jean : apprends d&#x27;abord la ligne de basse seule, sur « doum », avant d&#x27;ajouter les paroles.</div><a class="yt" href="https://www.youtube.com/results?search_query=Fever%20Peggy%20Lee" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">4</div><div><div class="t">Le vent nous portera</div><div class="m">Noir Désir · 2001 · Chanson française</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 10 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie entre do3 et ré3.</div><div class="h"><b>Piste :</b> Une boucle de quelques accords : le terrain d&#x27;essai idéal pour chercher plusieurs secondes voix sans penser à la guitare.</div><div class="h"><b>Conseil :</b> Enregistrez la boucle de guitare et cherchez chacun une seconde voix par-dessus.</div><a class="yt" href="https://www.youtube.com/results?search_query=Le%20vent%20nous%20portera%20Noir%20D%C3%A9sir" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">5</div><div><div class="t">Ain&#x27;t No Sunshine</div><div class="m">Bill Withers · 1971 · Blues</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Mélodie grave et étroite : Jean la chante, Nathalie la tierce au-dessus sur les reprises.</div><div class="h"><b>Conseil :</b> Le long passage répété du milieu se partage à deux, en alternance, pour reprendre son souffle.</div><a class="yt" href="https://www.youtube.com/results?search_query=Ain%27t%20No%20Sunshine%20Bill%20Withers" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">6</div><div><div class="t">Jackson</div><div class="m">Johnny Cash &amp; June Carter · 1967 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Trois accords et une dispute joyeuse : chacun ses répliques, refrain en tierces.</div><div class="h"><b>Conseil :</b> Jouez la comédie : c&#x27;est le ton qui fait la chanson, plus que la justesse parfaite.</div><a class="yt" href="https://www.youtube.com/results?search_query=Jackson%20Johnny%20Cash%20%26%20June%20Carter" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">7</div><div><div class="t">Jolene</div><div class="m">Dolly Parton · 1973 · Pop et folk anglophones</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Nathalie mène, Jean double le prénom du refrain à l&#x27;octave en dessous.</div><div class="h"><b>Conseil :</b> Un capodastre aide à amener la mélodie dans le médium de Nathalie.</div><a class="yt" href="https://www.youtube.com/results?search_query=Jolene%20Dolly%20Parton" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">8</div><div><div class="t">Lean on Me</div><div class="m">Bill Withers · 1972 · Pop et folk anglophones</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> La mélodie monte et descend par degrés : idéale pour apprendre à tenir une tierce parallèle.</div><div class="h"><b>Conseil :</b> Chantez le couplet sur les noms des notes pour sentir la tierce, puis remettez les paroles.</div><a class="yt" href="https://www.youtube.com/results?search_query=Lean%20on%20Me%20Bill%20Withers" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">9</div><div><div class="t">Mad World</div><div class="m">Gary Jules · 2001 · Pop et folk anglophones</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Mélodie répétitive et lente : Nathalie chante l&#x27;air, Jean tient des notes longues dans le grave, une par accord.</div><div class="h"><b>Conseil :</b> Jean : trouve la fondamentale de chaque accord et tiens-la ; n&#x27;ajoute des mouvements qu&#x27;ensuite.</div><a class="yt" href="https://www.youtube.com/results?search_query=Mad%20World%20Gary%20Jules" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">10</div><div><div class="t">Blue Moon</div><div class="m">Rodgers &amp; Hart · 1934 · Standards de jazz</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Quatre accords en boucle. Jean fait la basse chantée à la manière doo-wop, Nathalie la mélodie.</div><div class="h"><b>Conseil :</b> Jean : une syllabe par accord (« boum », « dou ») suffit pour la basse chantée.</div><a class="yt" href="https://www.youtube.com/results?search_query=Blue%20Moon%20Rodgers%20%26%20Hart" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">11</div><div><div class="t">Fields of Gold</div><div class="m">Sting · 1993 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Ballade posée. Jean prend les couplets dans le grave, Nathalie le rejoint sur chaque fin de strophe.</div><div class="h"><b>Conseil :</b> En fin de strophe, visez une note commune tenue plutôt qu&#x27;une tierce.</div><a class="yt" href="https://www.youtube.com/results?search_query=Fields%20of%20Gold%20Sting" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">12</div><div><div class="t">Hit the Road Jack</div><div class="m">Ray Charles · 1961 · Blues</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Le dialogue est déjà écrit : Nathalie congédie, Jean plaide. Quatre accords qui tournent en boucle.</div><div class="h"><b>Conseil :</b> Commencez sans guitare, en claquant des doigts : le dialogue doit tenir tout seul.</div><a class="yt" href="https://www.youtube.com/results?search_query=Hit%20the%20Road%20Jack%20Ray%20Charles" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">13</div><div><div class="t">Il y a</div><div class="m">Vanessa Paradis · 2011 · Chanson française</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Mélodie étroite et murmurée : Jean à l&#x27;octave en dessous, presque parlé.</div><div class="h"><b>Conseil :</b> Restez dans le murmure : la chanson ne supporte pas la puissance.</div><a class="yt" href="https://www.youtube.com/results?search_query=Il%20y%20a%20Vanessa%20Paradis" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">14</div><div><div class="t">Kansas City</div><div class="m">Wilbert Harrison · 1959 · Blues</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Shuffle tranquille. Jean mène, Nathalie répond en fin de phrase puis prend un couplet.</div><div class="h"><b>Conseil :</b> Même grille que Sweet Home Chicago : travaillez les deux à la suite.</div><a class="yt" href="https://www.youtube.com/results?search_query=Kansas%20City%20Wilbert%20Harrison" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">15</div><div><div class="t">La Tendresse</div><div class="m">Bourvil · 1963 · Chanson française</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Intime, sans besoin de puissance. Tierces et sixtes parallèles, phrase après phrase.</div><div class="h"><b>Conseil :</b> Chantez doucement du début à la fin : dès que l&#x27;un force, l&#x27;accord des voix se défait.</div><a class="yt" href="https://www.youtube.com/results?search_query=La%20Tendresse%20Bourvil" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">16</div><div><div class="t">Stand by Me</div><div class="m">Ben E. King · 1961 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Jean chante la ligne de basse célèbre en intro, puis l&#x27;air ; Nathalie entre à la tierce au-dessus.</div><div class="h"><b>Conseil :</b> Même boucle de quatre accords que Blue Moon : enchaînez les deux.</div><a class="yt" href="https://www.youtube.com/results?search_query=Stand%20by%20Me%20Ben%20E.%20King" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">17</div><div><div class="t">Summer Wine</div><div class="m">Nancy Sinatra &amp; Lee Hazlewood · 1967 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Le modèle exact de votre duo : couplets parlés-chantés très graves pour Jean, refrain clair pour Nathalie.</div><div class="h"><b>Conseil :</b> Jean : reste presque parlé dans le grave, sans chercher à projeter.</div><a class="yt" href="https://www.youtube.com/results?search_query=Summer%20Wine%20Nancy%20Sinatra%20%26%20Lee%20Hazlewood" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">18</div><div><div class="t">Summertime</div><div class="m">George Gershwin · 1935 · Standards de jazz</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Berceuse en mineur : Nathalie chante l&#x27;air, Jean tient des notes longues en dessous.</div><div class="h"><b>Conseil :</b> Jean : ne change de note que quand l&#x27;accord change. C&#x27;est la meilleure école de la note tenue.</div><a class="yt" href="https://www.youtube.com/results?search_query=Summertime%20George%20Gershwin" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">19</div><div><div class="t">Sweet Home Chicago</div><div class="m">Robert Johnson · 1936 · Blues</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Le blues en douze mesures type : un couplet chacun, le refrain à deux à l&#x27;octave.</div><div class="h"><b>Conseil :</b> Calez d&#x27;abord la grille de douze mesures à la guitare seule ; la voix se pose ensuite facilement.</div><a class="yt" href="https://www.youtube.com/results?search_query=Sweet%20Home%20Chicago%20Robert%20Johnson" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">20</div><div><div class="t">Where the Wild Roses Grow</div><div class="m">Nick Cave &amp; Kylie Minogue · 1995 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Ballade sombre : lui raconte dans le grave, elle répond, le refrain revient à Nathalie seule.</div><div class="h"><b>Conseil :</b> Décidez à l&#x27;avance qui prend quel couplet et notez-le sur la feuille de paroles.</div><a class="yt" href="https://www.youtube.com/results?search_query=Where%20the%20Wild%20Roses%20Grow%20Nick%20Cave%20%26%20Kylie%20Minogue" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+  </ol>
+  <a class="top" href="#haut">↑ Retour en haut</a>
+</section>
+<section id="ensuite" style="--a:var(--pj)">
+  <div class="duo-head">
+    <div class="duo-kicker">Un cran au-dessus</div>
+    <h2 class="duo">Ensuite</h2>
+    <p class="duo-text">Soit un barré ou un arpège à la guitare, soit une mélodie plus large qui impose sixtes et octaves.</p>
+  </div>
+  <h3>Du plus simple au plus difficile <span>9 titres</span></h3>
+  <ol>
+<li><div class="n">21</div><div><div class="t">Wicked Game</div><div class="m">Chris Isaak · 1989 · Pop et folk anglophones</div><div class="gt">Guitare <span>●○○○○</span> 2 ou 3 accords ouverts</div><div class="vx o">🟠 <b>Voix :</b> ≈ 19 demi-tons. À l&#x27;octave ou en voix alternées : note la plus grave de la mélodie sur ré3.</div><div class="h"><b>Piste :</b> Trois accords en boucle. Sans les envolées aiguës de l&#x27;original, la mélodie retombe à une octave et tout devient possible.</div><div class="h"><b>Conseil :</b> Remplacez les sauts aigus par la même phrase à l&#x27;octave du bas, et gardez le tempo lent.</div><a class="yt" href="https://www.youtube.com/results?search_query=Wicked%20Game%20Chris%20Isaak" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">22</div><div><div class="t">Le Sud</div><div class="m">Nino Ferrer · 1975 · Chanson française</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Tempo tranquille et beaucoup d&#x27;espace : Jean double les fins de phrase, puis tout le refrain à la sixte.</div><div class="h"><b>Conseil :</b> Gardez le refrain pour la fin du travail : c&#x27;est lui qui monte le plus.</div><a class="yt" href="https://www.youtube.com/results?search_query=Le%20Sud%20Nino%20Ferrer" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">23</div><div><div class="t">Scarborough Fair / Canticle</div><div class="m">Simon &amp; Garfunkel · 1966 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Nathalie chante l&#x27;air, Jean glisse le contre-chant en décalé, comme dans l&#x27;original.</div><div class="h"><b>Conseil :</b> Commencez sans le contre-chant, à l&#x27;octave ; ajoutez-le quand l&#x27;air est solide.</div><a class="yt" href="https://www.youtube.com/results?search_query=Scarborough%20Fair%20/%20Canticle%20Simon%20%26%20Garfunkel" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">24</div><div><div class="t">Les Mots bleus</div><div class="m">Christophe · 1974 · Chanson française</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx o">🟠 <b>Voix :</b> ≈ 15 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et ré3.</div><div class="h"><b>Piste :</b> Couplets graves pour Jean, refrain à Nathalie : le refrain monte trop pour une seconde voix serrée.</div><div class="h"><b>Conseil :</b> Fixez la tonalité sur le refrain de Nathalie, puis vérifiez que les couplets restent chantables pour Jean.</div><a class="yt" href="https://www.youtube.com/results?search_query=Les%20Mots%20bleus%20Christophe" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">25</div><div><div class="t">The Sound of Silence</div><div class="m">Simon &amp; Garfunkel · 1964 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●○○○</span> accords ouverts courants</div><div class="vx o">🟠 <b>Voix :</b> ≈ 15 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et ré3.</div><div class="h"><b>Piste :</b> Le modèle du duo harmonisé. Les tierces de l&#x27;original sont trop serrées pour vous : gardez la ligne du bas, à la sixte.</div><div class="h"><b>Conseil :</b> Apprenez la ligne du bas avec l&#x27;enregistrement : elle s&#x27;y entend bien.</div><a class="yt" href="https://www.youtube.com/results?search_query=The%20Sound%20of%20Silence%20Simon%20%26%20Garfunkel" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">26</div><div><div class="t">Les Passantes</div><div class="m">Georges Brassens · 1972 · Chanson française</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Mélodie régulière en valse lente : une strophe chacun, la dernière à deux.</div><div class="h"><b>Conseil :</b> Beaucoup de texte : lisez-le à voix haute en rythme avant de le chanter.</div><a class="yt" href="https://www.youtube.com/results?search_query=Les%20Passantes%20Georges%20Brassens" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">27</div><div><div class="t">O Leãozinho</div><div class="m">Caetano Veloso · 1977 · Brésil</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Mélodie douce, guitare en arpèges : la seconde voix peut être très chantante, à la sixte.</div><div class="h"><b>Conseil :</b> Travaillez la prononciation du portugais en parlant le texte lentement.</div><a class="yt" href="https://www.youtube.com/results?search_query=O%20Le%C3%A3ozinho%20Caetano%20Veloso" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">28</div><div><div class="t">Something Stupid</div><div class="m">Frank &amp; Nancy Sinatra · 1967 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Deux voix parallèles du premier au dernier mot, Jean à la sixte en dessous.</div><div class="h"><b>Conseil :</b> Travaillez chacun votre ligne seul avec l&#x27;enregistrement avant de les assembler.</div><a class="yt" href="https://www.youtube.com/results?search_query=Something%20Stupid%20Frank%20%26%20Nancy%20Sinatra" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">29</div><div><div class="t">Stormy Monday</div><div class="m">T-Bone Walker · 1947 · Blues</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Blues lent : de la place pour respirer, se relayer à chaque couplet et finir ensemble.</div><div class="h"><b>Conseil :</b> Très lent : comptez les mesures à voix haute au début pour ne pas presser.</div><a class="yt" href="https://www.youtube.com/results?search_query=Stormy%20Monday%20T-Bone%20Walker" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+  </ol>
+  <a class="top" href="#haut">↑ Retour en haut</a>
+</section>
+<section id="plus-tard" style="--a:var(--fb)">
+  <div class="duo-head">
+    <div class="duo-kicker">Guitare ou voix exigeante</div>
+    <h2 class="duo">Pour plus tard</h2>
+    <p class="duo-text">Grilles riches ou mélodies larges : à garder pour le moment où les premières tournent toutes seules.</p>
+  </div>
+  <h3>Du plus simple au plus difficile <span>12 titres</span></h3>
+  <ol>
+<li><div class="n">30</div><div><div class="t">Killing Me Softly with His Song</div><div class="m">Roberta Flack · 1973 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 13 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi3.</div><div class="h"><b>Piste :</b> Refrain à deux a cappella pour commencer, puis Nathalie seule sur les couplets.</div><div class="h"><b>Conseil :</b> Le refrain a cappella expose tout : travaillez-le au ralenti, note de départ donnée à la guitare.</div><a class="yt" href="https://www.youtube.com/results?search_query=Killing%20Me%20Softly%20with%20His%20Song%20Roberta%20Flack" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">31</div><div><div class="t">Moon River</div><div class="m">Henry Mancini · 1961 · Standards de jazz</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 13 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi3.</div><div class="h"><b>Piste :</b> Valse lente. Unisson à l&#x27;octave au début, sixtes sur la dernière reprise.</div><div class="h"><b>Conseil :</b> Comptez à trois temps en vous balançant : la valse doit rester souple.</div><a class="yt" href="https://www.youtube.com/results?search_query=Moon%20River%20Henry%20Mancini" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">32</div><div><div class="t">Dream a Little Dream of Me</div><div class="m">Ella Fitzgerald &amp; Louis Armstrong · 1950 · Standards de jazz</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> La version de référence est déjà un duo voix de femme et voix grave : un couplet chacun, le pont à deux.</div><div class="h"><b>Conseil :</b> Le pont change de couleur : travaillez-le à part, à la guitare d&#x27;abord.</div><a class="yt" href="https://www.youtube.com/results?search_query=Dream%20a%20Little%20Dream%20of%20Me%20Ella%20Fitzgerald%20%26%20Louis%20Armstrong" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">33</div><div><div class="t">Everybody Hurts</div><div class="m">R.E.M. · 1992 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Arpège régulier, mélodie posée : Jean entre à l&#x27;octave sur les refrains, puis en sixtes sur le final.</div><div class="h"><b>Conseil :</b> L&#x27;arpège est régulier : travaillez-le au métronome avant de chanter dessus.</div><a class="yt" href="https://www.youtube.com/results?search_query=Everybody%20Hurts%20R.E.M." target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">34</div><div><div class="t">Les Feuilles mortes</div><div class="m">Kosma &amp; Prévert · 1945 · Standards de jazz</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Autumn Leaves : couplet en français pour l&#x27;un, en anglais pour l&#x27;autre, refrain à deux.</div><div class="h"><b>Conseil :</b> Même famille de grille que Fly Me to the Moon : à travailler juste après.</div><a class="yt" href="https://www.youtube.com/results?search_query=Les%20Feuilles%20mortes%20Kosma%20%26%20Pr%C3%A9vert" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">35</div><div><div class="t">Make You Feel My Love</div><div class="m">Adele · 2008 · Pop et folk anglophones</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Un couplet chacun, le pont à deux à l&#x27;octave. La grille descend toute seule sous les doigts.</div><div class="h"><b>Conseil :</b> Guitare en accords plaqués, un par mesure, pour laisser toute la place aux voix.</div><a class="yt" href="https://www.youtube.com/results?search_query=Make%20You%20Feel%20My%20Love%20Adele" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">36</div><div><div class="t">Si maman si</div><div class="m">France Gall · 1977 · Chanson française</div><div class="gt">Guitare <span>●●●○○</span> un barré, ou du picking simple</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Couplet à Nathalie seule, Jean entre sur le refrain. La partition est déjà dans le projet Harmoniste.</div><div class="h"><b>Conseil :</b> Travaillez le refrain à deux d&#x27;abord, c&#x27;est là que la seconde voix compte.</div><a class="yt" href="https://www.youtube.com/results?search_query=Si%20maman%20si%20France%20Gall" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">37</div><div><div class="t">Cajuína</div><div class="m">Caetano Veloso · 1979 · Brésil</div><div class="gt">Guitare <span>●●●●○</span> plusieurs barrés, accords à 7e</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Baião lent. Nathalie mène, Jean répond sur les reprises ; la grille demande quelques accords enrichis.</div><div class="h"><b>Conseil :</b> Tapez le rythme du baião dans les mains avant de prendre la guitare.</div><a class="yt" href="https://www.youtube.com/results?search_query=Caju%C3%ADna%20Caetano%20Veloso" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">38</div><div><div class="t">La Javanaise</div><div class="m">Serge Gainsbourg · 1963 · Chanson française</div><div class="gt">Guitare <span>●●●●○</span> plusieurs barrés, accords à 7e</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Valse jazz : la voix tient facilement, c&#x27;est la grille de guitare qui demande du travail.</div><div class="h"><b>Conseil :</b> Simplifiez la grille au début (accords de base, sans les 7e), puis enrichissez.</div><a class="yt" href="https://www.youtube.com/results?search_query=La%20Javanaise%20Serge%20Gainsbourg" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">39</div><div><div class="t">Baby, It&#x27;s Cold Outside</div><div class="m">Ella Fitzgerald &amp; Louis Jordan · 1949 · Duos voix grave et voix de femme</div><div class="gt">Guitare <span>●●●●○</span> plusieurs barrés, accords à 7e</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Dialogue en phrases qui se chevauchent : beaucoup de jeu, peu de notes tenues.</div><div class="h"><b>Conseil :</b> Parlez d&#x27;abord le texte en rythme à deux ; ne chantez qu&#x27;ensuite.</div><a class="yt" href="https://www.youtube.com/results?search_query=Baby%2C%20It%27s%20Cold%20Outside%20Ella%20Fitzgerald%20%26%20Louis%20Jordan" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">40</div><div><div class="t">Fly Me to the Moon</div><div class="m">Frank Sinatra · 1964 · Standards de jazz</div><div class="gt">Guitare <span>●●●●○</span> plusieurs barrés, accords à 7e</div><div class="vx o">🟠 <b>Voix :</b> ≈ 14 demi-tons. Sixtes ou octave d&#x27;un bout à l&#x27;autre, tierces par endroits : note la plus grave de la mélodie entre do3 et mi♭3.</div><div class="h"><b>Piste :</b> Médium swing : la mélodie descend par marches, facile à doubler à la sixte.</div><div class="h"><b>Conseil :</b> Apprenez la grille par cœur avant de chanter, et commencez en bossa lente plutôt qu&#x27;en swing.</div><a class="yt" href="https://www.youtube.com/results?search_query=Fly%20Me%20to%20the%20Moon%20Frank%20Sinatra" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+<li><div class="n">41</div><div><div class="t">Jardin d&#x27;hiver</div><div class="m">Henri Salvador · 2000 · Chanson française</div><div class="gt">Guitare <span>●●●●●</span> grille jazz ou bossa</div><div class="vx g">🟢 <b>Voix :</b> ≈ 12 demi-tons. Tout est possible, tierces comprises : posez la note la plus grave de la mélodie sur do3.</div><div class="h"><b>Piste :</b> Bossa feutrée parfaite pour vos timbres, mais grille de guitare exigeante : à garder pour plus tard.</div><div class="h"><b>Conseil :</b> Chantez-la d&#x27;abord sur un accompagnement enregistré, le temps que la guitare suive.</div><a class="yt" href="https://www.youtube.com/results?search_query=Jardin%20d%27hiver%20Henri%20Salvador" target="_blank" rel="noopener">▶ Écouter sur YouTube</a></div></li>
+  </ol>
+  <a class="top" href="#haut">↑ Retour en haut</a>
+</section>
+  </main>
+
+  <footer>
+    <p>Les tonalités d'origine ne conviendront presque jamais telles quelles : transposez (ou posez un capodastre) pour que la mélodie tombe dans la zone indiquée.</p>
+    <p>Les années indiquent la version de référence. Vos 🔥 et 👎 sont enregistrés pour vous deux seulement, à part de ceux du groupe.</p>
+  </footer>
+</div>
+<!-- AVIS:DEBUT -->
+<style>
+.av{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+.av-p{display:flex; align-items:center; gap:4px}
+.av-n{font-size:13px; font-weight:600; color:var(--mute); min-width:0; margin-right:2px}
+.av button{font:inherit; font-size:13px; line-height:1; padding:8px 10px; min-height:36px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--mute); cursor:pointer}
+.av button:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.av button[aria-pressed="true"].c{background:#d9480f; border-color:#d9480f; color:#fff}
+.av button[aria-pressed="true"].a{background:#495057; border-color:#495057; color:#fff}
+.av button[disabled]{opacity:.5}
+li.tous .t::after{content:" 🔥 chauds tous les deux"; font-family:var(--body); font-size:12px; font-weight:700; color:#d9480f; white-space:nowrap}
+.av-err{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:10px; font-size:14px; z-index:99; display:none}
+</style>
+<div class="av-err" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const URL_API = "https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/duo_avis";
+  const CLE = "sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK";
+  const H = { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json" };
+  const avis = {};               // "chanson\u0001personne" -> "chaud" | "aime_pas"
+  const k = (c, p) => c + "\u0001" + p;
+  const err = document.querySelector(".av-err");
+  const signaler = m => { err.textContent = m; err.style.display = "block"; clearTimeout(signaler.t); signaler.t = setTimeout(() => err.style.display = "none", 3500); };
+
+  const items = [];
+  document.querySelectorAll("section[id]").forEach(sec => {
+    const h2 = sec.querySelector("h2.duo"); if (!h2) return;
+    const membres = ["Nathalie", "Jean"];
+    sec.querySelectorAll("ol > li").forEach(li => {
+      const t = li.querySelector(".t"), m = li.querySelector(".m"); if (!t) return;
+      const chanson = t.textContent.trim() + "|" + (m ? m.textContent.split(" · ")[0].trim() : "");
+      const box = document.createElement("div"); box.className = "av";
+      membres.forEach(p => {
+        const g = document.createElement("span"); g.className = "av-p";
+        g.innerHTML = `<span class="av-n">${p}</span>`;
+        [["chaud", "c", "🔥 Chaud"], ["aime_pas", "a", "👎 J'aime pas"]].forEach(([val, cls, lib]) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = cls;
+          b.textContent = lib; b.dataset.p = p; b.dataset.v = val; b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", `${p} : ${val === "chaud" ? "je suis chaud" : "j'aime pas"} — ${t.textContent.trim()}`);
+          b.addEventListener("click", () => basculer(chanson, p, val));
+          g.appendChild(b);
+        });
+        box.appendChild(g);
+      });
+      (li.querySelector(".yt") || t).parentNode.appendChild(box);
+      items.push({ li, chanson, membres, box });
+    });
+  });
+
+  function peindre() {
+    items.forEach(({ li, chanson, membres, box }) => {
+      box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(avis[k(chanson, b.dataset.p)] === b.dataset.v)));
+      li.classList.toggle("tous", membres.every(p => avis[k(chanson, p)] === "chaud"));
+    });
+  }
+
+  async function basculer(chanson, p, val) {
+    const avant = avis[k(chanson, p)];
+    const apres = avant === val ? undefined : val;
+    if (apres) avis[k(chanson, p)] = apres; else delete avis[k(chanson, p)];
+    peindre();
+    try {
+      const q = `?chanson=eq.${encodeURIComponent(chanson)}&personne=eq.${encodeURIComponent(p)}`;
+      const r = apres
+        ? await fetch(URL_API + "?on_conflict=chanson,personne", { method: "POST", headers: { ...H, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ chanson, personne: p, avis: apres, maj: new Date().toISOString() }) })
+        : await fetch(URL_API + q, { method: "DELETE", headers: H });
+      if (!r.ok) throw new Error(r.status);
+    } catch (e) {
+      if (avant) avis[k(chanson, p)] = avant; else delete avis[k(chanson, p)];
+      peindre(); signaler("Avis non enregistré (connexion ?). Réessaie.");
+    }
+  }
+
+  async function charger() {
+    try {
+      const r = await fetch(URL_API + "?select=chanson,personne,avis", { headers: H });
+      if (!r.ok) throw new Error(r.status);
+      for (const key in avis) delete avis[key];
+      (await r.json()).forEach(a => avis[k(a.chanson, a.personne)] = a.avis);
+      peindre();
+    } catch (e) { signaler("Impossible de charger vos avis."); }
+  }
+  charger();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+})();
+</script>
+<!-- AVIS:FIN -->
+</body>
+</html>
