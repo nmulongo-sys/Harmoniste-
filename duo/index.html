@@ -163,9 +163,11 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 #tour-carte button.plein{background:#1b1310;border-color:#1b1310;color:var(--ivoire)}
 #tour-carte small{color:#6b5a48}
 @media (prefers-reduced-motion:reduce){#tour-cadre{transition:none}}
-#exo{position:fixed;inset:0;z-index:55;background:radial-gradient(90% 50% at 50% 0%,rgba(59,21,30,.9),transparent 70%),var(--nuit);display:flex;flex-direction:column;overflow:auto}
+#exo{position:fixed;inset:0;z-index:55;overflow-x:hidden;background:radial-gradient(90% 50% at 50% 0%,rgba(59,21,30,.9),transparent 70%),var(--nuit);display:flex;flex-direction:column;overflow-y:auto}
 #exo header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 8px;position:sticky;top:0}
-#exo header h3{font-size:24px;font-style:italic;margin:0}
+#exo header h3{font-size:24px;font-style:italic;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#exo header button{flex:none}
+#exo header{background:rgba(18,11,16,.9);z-index:4}
 #exo-c{flex:1;display:flex;flex-direction:column;gap:14px;padding:6px 18px calc(24px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto}
 #exo-c h2{text-align:center;font-size:34px;margin:0}
 #exo-c p{margin:0}
@@ -207,6 +209,31 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 .fleche{font-size:28px;color:var(--laiton)}
 .lance button{margin-top:4px}
 @media (prefers-reduced-motion:reduce){.anneau .arc,.barre i{transition:none}}
+.f-outils{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:54px;z-index:3;background:rgba(18,11,16,.9);backdrop-filter:blur(8px);padding:8px 0;margin:-6px 0 0}
+.f-outils button{min-height:42px;padding:8px 14px} .f-outils b{font-family:var(--titre);font-size:26px;font-weight:500;min-width:44px;text-align:center}
+#f-mes{display:flex;flex-direction:column;gap:10px}
+.fm{background:rgba(245,232,199,.045);border:1px solid transparent;border-radius:8px;padding:8px 8px 6px;transition:opacity .3s,background .3s,border-color .3s;opacity:.82}
+.fm.passe{opacity:.38} .fm.cours{opacity:1;background:rgba(245,232,199,.085);border-color:var(--trait)} .fm.boucle{border-color:var(--ambre)}
+.fm-t{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-height:30px}
+.fm-t button{min-height:30px;padding:2px 12px;font-size:13.5px}
+.fm-n{font-family:var(--titre);min-width:38px} .fm.boucle .fm-n{background:var(--ambre);color:#1b1310;border-color:var(--ambre)}
+.fm-e{font-size:13.5px;color:var(--ambre);margin-left:auto;text-align:right}
+.fm-e::before{content:"⚑ "}
+.fm-g{position:relative}
+.fm-col{position:absolute;top:0;bottom:0;left:0;background:rgba(240,194,122,.2);border-radius:5px;display:none;pointer-events:none;box-shadow:0 0 18px rgba(240,194,122,.25)}
+.fm.cours .fm-col{display:block}
+.fm-c,.fm-d{display:grid;text-align:center}
+.fm-c span{font-size:12px;color:var(--fumee);opacity:.75} .fm-c .t{color:var(--ivoire);opacity:1;font-weight:600}
+.fm-a{position:relative;height:28px} .fm-a span{position:absolute;top:2px;font-family:var(--titre);font-size:19px;white-space:nowrap;padding-left:2px} .fm-a .nc{font-family:var(--texte);font-size:13px;color:var(--fumee);top:6px}
+.fm-s{position:relative}
+.syl{position:absolute;height:27px;display:flex;align-items:center;padding:0 8px;border-radius:14px;font-size:14.5px;font-weight:500;white-space:nowrap;color:#1b1310;background:var(--ivoire);transition:box-shadow .12s,filter .12s;filter:brightness(.78)}
+.syl::after{content:"";flex:1;min-width:0;height:2px;margin-left:6px;background:currentColor;opacity:.55;border-radius:1px}
+.syl.suite{padding:0;border-radius:0 14px 14px 0;opacity:.6} .syl.suite::after{margin:0 6px 0 0}
+.vN .syl{background:var(--laiton)} .vF .syl{background:var(--rose)} .v2 .syl{background:linear-gradient(180deg,var(--rose) 50%,var(--laiton) 50%)}
+.syl.vif{filter:brightness(1.12);box-shadow:0 0 16px rgba(245,232,199,.55)}
+.vN .fm-v{color:var(--ambre)} .vF .fm-v{color:var(--rose)}
+.vide-m{font-size:13px;color:var(--fumee);position:absolute;top:5px;left:4px}
+.fm-d{margin-top:4px} .fm-d button{border:0;min-height:34px;padding:0;font-size:22px;border-radius:6px;color:var(--ivoire)} .fm-d .v{color:var(--fumee);opacity:.6}
 .wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
 #frappes{width:100%;height:90px;display:block;margin:10px 0}
 @media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
@@ -368,13 +395,13 @@ let mesures = {};   // personne -> {grave, aigu, maj}
 const plage = p => mesures[p] ? [mesures[p].grave, mesures[p].aigu] : TESS[p].confort;
 
 const CHANSONS = [
-  { id: "sunshine", pdf: "1K7pBC2lbvt28zDSu3w6Rs5HH2Y_6OgoK", xml: "1BkukDS3z-alCKeyHbHR6Cf1LfK6LU9n6", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
+  { id: "sunshine", mots: ["sunshine"], pdf: "1K7pBC2lbvt28zDSu3w6Rs5HH2Y_6OgoK", xml: "1BkukDS3z-alCKeyHbHR6Cf1LfK6LU9n6", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
     accords: ["Am", "Em", "G", "Am7", "Em7", "Dm7"], reels: ["Am", "Em", "G", "Am7", "Em7", "Dm7"], amb: [52, 67], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
     grilles: [["Les deux premières phrases (partition officielle)", ["Am Em G", "Am7", "Am Em G", "Am7"]], ["« Ain't no sunshine… and she's always gone too long… »", ["Am7", "Em7", "Dm7", "Am Em G"]]],
     voix: "Noël chante la mélodie dans le grave (mi2 à sol3 : la partition monte au sol sur « leave the young thing alone »). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
     conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare s'y efface : la partition officielle n'y laisse qu'un motif dépouillé après un Am7. Tempo lent.",
     travail: "La descente de « anytime she goes away » : la chanter lentement jusqu'au la, sans laisser tomber la note." },
-  { id: "roses", pdf: "1MdhMX-KftdIwN3ZAY9BGiSM817ZEX-Rq", xml: "1-b6Bf8rnWijn3mO2TcRAkFG0UPJyURKA", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
+  { id: "roses", mots: ["roses"], pdf: "1MdhMX-KftdIwN3ZAY9BGiSM817ZEX-Rq", xml: "1-b6Bf8rnWijn3mO2TcRAkFG0UPJyURKA", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
     accords: ["Em", "Am", "G", "B7", "D"], reels: ["Gm", "Cm", "F", "B♭", "D"], amb: [55, 63], tonique: 7, mineur: true, gamme: [7, 10, 0, 2, 3], depart: { Jean: 43, Nathalie: 55 },
     grilles: [["Refrain (formes au capo 3)", ["Em", "Am  Em", "Em", "G", "B7", "Em", "Am  Em", "Em", "Em  D", "Em"]], ["Couplet, quatre fois", ["Em", "G", "Am", "B7"]]],
     voix: "Lui raconte dans le grave, elle répond. Le refrain revient à Nathalie ; la mélodie tient sur huit demi-tons, de sol à mi♭.",
@@ -456,7 +483,7 @@ function ficheChanson(c, pour) {
     ${pour !== "guitare" ? `<p>${c.voix}</p><p class="dim">${c.conseil}</p>
     <div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi] ?? c.depart.Jean)}</button><button data-depart="${c.id}" data-qui="${autre()}">Celle de ${nom(autre())}</button>${aide("depart")}</div>` : ""}
     ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
-    <div class="ligne" style="margin-top:14px"><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
+    <div class="ligne" style="margin-top:14px"><button class="plein" data-feuille="${c.id}">Feuille</button><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a>
     ${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
 }
@@ -487,6 +514,7 @@ document.addEventListener("click", async e => {
   else if ((b = e.target.closest("[data-suppr-s]"))) { if (!confirm("Retirer cette suggestion ?")) return;
     try { await api(`duo_suggestions?id=eq.${b.dataset.supprS}`, { method: "DELETE" }); suggs = suggs.filter(s => s.id !== b.dataset.supprS); peindreChansons(); } catch { rater(); } }
   else if ((b = e.target.closest("[data-depart]"))) { const c = chanson(b.dataset.depart); jouer(c.depart[b.dataset.qui || moi] ?? c.depart.Jean, 1.6); }
+  else if ((b = e.target.closest("[data-feuille]"))) feuillePour(chanson(b.dataset.feuille));
   else if ((b = e.target.closest("[data-tempo]"))) { const c = chanson(b.dataset.tempo); Metro.regler(c.bpm, c.sig); location.hash = "#atelier/metro"; }
 });
 
@@ -671,7 +699,7 @@ function ouvrirExo(titre, corps) {
   $("#exo-x").addEventListener("click", fermerExo); return $("#exo-c");
 }
 function fermerExo() {
-  if (!Exo.el) return; clearInterval(Exo.h); arreterEcoute(); stopEchauf(); arreterLecture(); Metro.onTic = null; if (Metro.actif) Metro.arreter(); finAttaques(); Micro.off();
+  if (!Exo.el) return; clearInterval(Exo.h); if (F.jeu) fPause(); clearInterval(F.h); F.part = null; arreterEcoute(); stopEchauf(); arreterLecture(); Metro.onTic = null; if (Metro.actif) Metro.arreter(); finAttaques(); Micro.off();
   try { Exo.verrou && Exo.verrou.release(); } catch {} Exo.verrou = null; Exo.el.remove(); Exo.el = null; document.body.style.overflow = "";
 }
 const battre = k => $$("#x-pouls i").forEach((el, j) => el.classList.toggle("vif", j === k));
@@ -853,22 +881,33 @@ function lireXML(txt, nom) {
   const tx = (el, s) => el.querySelector(s)?.textContent;
   let best = null;
   for (const part of doc.querySelectorAll("part")) {
-    let div = 1, fifths = 0, sig = "4/4"; const notes = [], reels = [];
-    for (const me of part.querySelectorAll("measure")) for (const el of me.children) {
-      if (el.tagName === "attributes") { div = +tx(el, "divisions") || div; if (tx(el, "key fifths") != null) fifths = +tx(el, "key fifths"); if (tx(el, "time beats")) sig = tx(el, "time beats") + "/" + tx(el, "time beat-type"); }
-      else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r || /N\.?C/i.test(el.querySelector("kind")?.getAttribute("text") || "")) continue; const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind");
-        const a = r + (al < 0 ? "♭" : al > 0 ? "♯" : "") + (k?.getAttribute("text") ?? (k?.textContent.startsWith("minor") ? "m" : "")); if (!reels.includes(a)) reels.push(a); }
-      else if (el.tagName === "note") { if (el.querySelector("chord") || el.querySelector("grace")) continue; const v = tx(el, "voice"); if (v && v !== "1") continue;
-        const d = (+tx(el, "duration") || 0) / div, p = el.querySelector("pitch"), m = p ? 12 * (+tx(p, "octave") + 1) + STEP[tx(p, "step")] + (+tx(p, "alter") || 0) : null;
-        if (m !== null && el.querySelector('tie[type="stop"]') && notes.length && notes.at(-1)[0] === m) notes.at(-1)[1] += d; else notes.push([m, d]); } }
+    let div = 1, fifths = 0, sig = "4/4", silence = 99, dern = null; const notes = [], reels = [], mes = [];
+    for (const me of part.querySelectorAll("measure")) { let pos = 0, fin = 0; const M = { u: 0, ev: [], acc: [] };
+      for (const el of me.children) {
+        if (el.tagName === "attributes") { div = +tx(el, "divisions") || div; if (tx(el, "key fifths") != null) fifths = +tx(el, "key fifths"); if (tx(el, "time beats")) sig = tx(el, "time beats") + "/" + tx(el, "time beat-type"); }
+        else if (el.tagName === "backup") pos -= +tx(el, "duration") || 0;
+        else if (el.tagName === "forward") { pos += +tx(el, "duration") || 0; fin = Math.max(fin, pos); }
+        else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r) continue; const u = Math.round((pos + (+tx(el, "offset") || 0)) / div * 4);
+          if (/N\.?C/i.test(el.querySelector("kind")?.getAttribute("text") || "")) { M.acc.push([u, "sans accord"]); continue; }
+          const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind"), a = r + (al < 0 ? "♭" : al > 0 ? "♯" : "") + (k?.getAttribute("text") ?? (k?.textContent.startsWith("minor") ? "m" : ""));
+          if (!reels.includes(a)) reels.push(a); M.acc.push([u, a]); }
+        else if (el.tagName === "note") { if (el.querySelector("grace")) continue; const dur = +tx(el, "duration") || 0; if (el.querySelector("chord")) continue;
+          const v = tx(el, "voice"), debut = pos; pos += dur; fin = Math.max(fin, pos); if (v && v !== "1") continue;
+          const d = dur / div, p = el.querySelector("pitch"), m = p ? 12 * (+tx(p, "octave") + 1) + STEP[tx(p, "step")] + (+tx(p, "alter") || 0) : null, lie = !!el.querySelector('tie[type="stop"]');
+          if (m !== null && lie && notes.length && notes.at(-1)[0] === m) notes.at(-1)[1] += d; else notes.push([m, d]);
+          if (m === null) { silence += d * 4; continue; }
+          const ly = el.querySelector("lyric"), x = ly ? (tx(ly, "text") || "").trim() + (/begin|middle/.test(tx(ly, "syllabic") || "") ? "-" : "") : "", e = { s: +(debut / div * 4).toFixed(2), d: +(d * 4).toFixed(2), m };
+          if (lie && dern && !x) { e.c = 1; e.t = 1; dern.ds = +((dern.ds || dern.d) + e.d).toFixed(2); } else { if (!x) e.c = 1; else { e.x = x; if (silence >= 2) e.p = 1; } dern = e; }
+          silence = 0; M.ev.push(e); } }
+      M.u = Math.max(1, Math.round(fin / div * 4)); mes.push(M); }
     const h = notes.filter(n => n[0] !== null); if (!h.length) continue;
     const paroles = part.querySelector("lyric") ? 1 : 0;
     if (!best || paroles > best.paroles) { const maj = ((fifths * 7) % 12 + 12) % 12, fin = h.at(-1)[0] % 12, mineur = fin === (maj + 9) % 12;
-      best = { paroles, titre: nom, notes, reels, sig: SIGS[sig] ? sig : "4/4", tonique: mineur ? (maj + 9) % 12 : maj, mineur, lo: Math.min(...h.map(n => n[0])), hi: Math.max(...h.map(n => n[0])) }; }
+      best = { paroles, titre: nom, notes, reels, mes, sig: SIGS[sig] ? sig : "4/4", tonique: mineur ? (maj + 9) % 12 : maj, mineur, lo: Math.min(...h.map(n => n[0])), hi: Math.max(...h.map(n => n[0])) }; }
     if (paroles) break;
   }
   if (!best) throw new Error("vide");
-  best.bpm = best.sig === "6/8" ? 56 : 80; return best;
+  best.bpm = best.sig === "6/8" ? 56 : 80; best.cle = "f" + best.notes.slice(0, 60).reduce((a, n) => (a * 31 + (n[0] || 7) + Math.round(n[1] * 8)) >>> 0, 17).toString(36); return best;
 }
 function sourceW() { const p = partW(); if (p) return p; const c = chanson(W.src); return { titre: c.titre, lo: c.amb[0], hi: c.amb[1], tonique: c.tonique, mineur: c.mineur, sig: c.sig, bpm: c.bpm, reels: c.reels, notes: null }; }
 const echelle = s => { const M = (s.mineur ? s.tonique + 3 : s.tonique) % 12; return [0, 2, 4, 5, 7, 9, 11].map(x => (x + M) % 12); };
@@ -921,7 +960,7 @@ function peindreWiz() {
     <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
     ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button>${aide("musicxml")}</div>
     <p class="dim" style="margin:8px 0 0">Les fichiers sont dans le <a href="https://drive.google.com/drive/folders/1OkiZoa_T-mktV7_hL3APA01NusK93MGv" target="_blank" rel="noopener">dossier des partitions</a> : télécharge, puis importe ici.</p>
-    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button>` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
+    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button><br><button class="plein" data-w-feuille="1" style="margin-top:8px">Ouvrir la feuille</button>` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
     <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${nom(p)}</button>`).join("")}</div>
     <p class="wpas">3. Quelle harmonie tenter ?${aide("harmonie")}</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
   const ty = TYPES.find(x => x.id === W.type);
@@ -944,6 +983,7 @@ $("#o-harmo").addEventListener("click", e => { const b = e.target.closest("butto
   if (d.wSrc) { W.src = d.wSrc; arreterLecture(); peindreWiz(); } else if (d.wMel) { W.mel = d.wMel; arreterLecture(); peindreWiz(); }
   else if (d.wType) { W.type = d.wType; arreterLecture(); peindreWiz(); $("#w-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (d.wImp) $("#w-fichier").click();
+  else if (d.wFeuille) { const p = partW(); if (p) ouvrirFeuille(p); }
   else if (d.wDel) { if (!partW() || !confirm("Retirer cette partition de cet appareil ?")) return; W.parts.splice(+W.src.slice(3), 1); mem.set("parts", W.parts); W.src = "sunshine"; W.type = null; arreterLecture(); peindreWiz(); }
   else if (d.wPlay === "0") arreterLecture();
   else if (d.wPlay) { const src = sourceW(), ty = TYPES.find(x => x.id === W.type), [a0, bst] = meilleur(src, ty); ecouterDeux(src, ty, a0.total ? bst : a0); } });
@@ -953,6 +993,68 @@ $("#w-fichier").addEventListener("change", async e => { const fs = [...e.target.
       if (i >= 0) W.parts[i] = p; else W.parts.push(p); W.src = "imp" + (i >= 0 ? i : W.parts.length - 1); lus++; } catch { rates++; } }
   if (lus) { mem.set("parts", W.parts); W.type = null; peindreWiz(); }
   dire(lus && !rates ? (lus > 1 ? `${lus} partitions importées sur cet appareil.` : "Partition importée sur cet appareil.") : lus ? `${lus} importée${lus > 1 ? "s" : ""}, ${rates} illisible${rates > 1 ? "s" : ""}.` : "Je n'arrive pas à lire ce fichier. Il me faut du MusicXML non compressé (.xml ou .musicxml) avec une ligne de chant."); });
+
+/* ───────── Feuille vivante : accords, paroles et main droite sur la même grille de temps ───────── */
+const MOTIFS = { 8: ["D.DU.UDU", "D.D.D.D.", "D...D...", "D.DUDUDU", "D..U.UD."], 6: ["D..D..", "D.UD.U", "DUDDUD", "D.DD.D"], 4: ["D.DU", "D.D."] };
+const SIGNE = { D: "↓", U: "↑", X: "×", ".": "·" }, VOIX = { N: "Noël", F: "Nathalie", "2": "Les deux" };
+const F = { part: null, voix: "", main: "", i: 0, t: 0, jeu: false, boucle: null, son: true, bpm: 80, h: null, off: [], mi: -1, sauve: null };
+const fPleine = p => ({ "6/8": 12, "3/4": 12, "2/4": 8 })[p.sig] || 16, fTemps = p => p.sig === "6/8" ? 6 : 4;
+const fUnite = () => 60 / (F.bpm * (F.part.sig === "6/8" ? 1.5 : 1)) / 4;
+function fOu(s, p) { const T = fTemps(p), u = Math.round(s), n = Math.floor(u / T) + 1, r = u % T;
+  if (p.sig === "6/8") return r === 0 ? `sur le temps ${n}` : `sur la croche ${Math.floor(u / 2) + 1}`;
+  return r === 0 ? `sur le ${n}` : r === 2 ? `sur le « et » du ${n}` : r === 1 ? `juste après le ${n}` : `juste avant le ${n + 1 > fPleine(p) / T ? 1 : n + 1}`; }
+function feuillePour(c) { const p = W.parts.find(x => c.mots.some(m => x.titre.toLowerCase().includes(m)));
+  if (p) return ouvrirFeuille(p, c.bpm);
+  dire("Importe d'abord la partition de cette chanson : bouton « Fichier pour l'Harmoniste », puis « Importer une partition »."); location.hash = "#atelier/harmo"; }
+async function ouvrirFeuille(p, bpm) {
+  if (!p.mes) return dire("Cette partition a été importée avant l'arrivée des feuilles : réimporte-la une fois.");
+  const loc = mem.get("f-" + p.cle, {}), n8 = fPleine(p) / 2;
+  Object.assign(F, { part: p, voix: loc.voix || "", main: loc.main || (MOTIFS[n8] || ["D.D."])[0], i: 0, jeu: false, boucle: null, bpm: bpm || p.bpm, mi: -1, off: [] });
+  let o = 0; p.mes.forEach(M => { F.off.push(o); o += M.u; }); F.total = o;
+  ouvrirExo(p.titre, `<div class="f-outils"><button class="plein" id="f-go">Suivre</button><button id="f-moins" aria-label="Plus lent">−</button><b id="f-bpm">${F.bpm}</b><button id="f-plus" aria-label="Plus vite">+</button>
+    <button id="f-son" aria-pressed="true">Mélodie</button><button id="f-motif">Motif</button>${aide("feuille")}</div><div id="f-mes"></div>`);
+  peindreFeuille();
+  $("#f-go").onclick = () => F.jeu ? fPause() : fJouer(); $("#f-moins").onclick = () => fTempo(-4); $("#f-plus").onclick = () => fTempo(4);
+  $("#f-son").onclick = e => { F.son = !F.son; e.currentTarget.setAttribute("aria-pressed", F.son); };
+  $("#f-motif").onclick = () => { const L = MOTIFS[n8] || MOTIFS[4]; F.main = L[(L.indexOf(F.main) + 1) % L.length]; fGarder(); peindreFeuille(); };
+  $("#f-mes").addEventListener("click", e => { const b = e.target.closest("button"), sec = e.target.closest(".fm"); if (!sec) return; const k = +sec.dataset.m;
+    if (b && b.dataset.voix !== undefined) { const v = (F.voix + "2".repeat(F.part.mes.length)).slice(0, F.part.mes.length).split(""); v[k] = { "2": "N", N: "F", F: "2" }[v[k]] || "N"; F.voix = v.join(""); fGarder(); peindreFeuille(); }
+    else if (b && b.dataset.main !== undefined) { const m = F.main.split(""), j = +b.dataset.main % m.length; m[j] = { D: "U", U: "X", X: ".", ".": "D" }[m[j]]; F.main = m.join(""); fGarder(); peindreFeuille(); }
+    else if (b && b.dataset.boucle !== undefined) { F.boucle = F.boucle === k ? null : k; F.i = F.off[k]; $$(".fm").forEach(x => x.classList.toggle("boucle", +x.dataset.m === F.boucle)); if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); }
+    else { F.i = F.off[k]; if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); } });
+  try { const r = await api(`duo_feuilles?cle=eq.${p.cle}`); if (r[0] && Exo.el && F.part === p && (r[0].voix !== F.voix || (r[0].main && r[0].main !== F.main))) { F.voix = r[0].voix || F.voix; F.main = r[0].main || F.main; mem.set("f-" + p.cle, { voix: F.voix, main: F.main }); peindreFeuille(); } } catch {}
+}
+function fGarder() { const p = F.part, l = { voix: F.voix, main: F.main }; mem.set("f-" + p.cle, l); clearTimeout(F.sauve);
+  F.sauve = setTimeout(() => upsert("duo_feuilles", "cle", { cle: p.cle, ...l, maj: new Date().toISOString() }).catch(() => {}), 900); }
+function fTempo(d) { F.bpm = Math.max(30, Math.min(200, F.bpm + d)); $("#f-bpm").textContent = F.bpm; }
+function peindreFeuille() {
+  const p = F.part, T = fTemps(p), largeur = Math.min(620, innerWidth) - 52, haut = $("#exo") ? $("#exo").scrollTop : 0;
+  $("#f-mes").innerHTML = p.mes.map((M, k) => { const u = M.u, fin = M.ev.some(e => Math.round(e.s) % 2) || M.acc.some(a => a[0] % 2), pas = fin ? 1 : 2, v = F.voix[k] || "2";
+    let cpt = ""; for (let x = 0; x < u; x += pas) cpt += `<span class="${x % T ? "" : "t"}">${p.sig === "6/8" ? (x % 2 ? "" : x / 2 + 1) : x % T === 0 ? x / T + 1 : x % T === 2 ? "et" : "·"}</span>`;
+    const acc = M.acc.map(([x, a]) => `<span style="left:${x / u * 100}%" class="${a === "sans accord" ? "nc" : ""}">${esc(a)}</span>`).join("");
+    const lignes = []; const syl = M.ev.map(e => { const txt = e.c ? "" : e.x, w = Math.max(e.d / u * largeur - 3, txt ? txt.length * 8.6 + 18 : 6), g = Math.max(0, Math.min(Math.round(e.s) / u * largeur, largeur - w)); let l = lignes.findIndex(r => g >= r + 2); if (l < 0) { l = lignes.length; lignes.push(0); } lignes[l] = g + w;
+      return `<span class="syl${e.c ? " suite" : ""}" style="left:${g / largeur * 100}%;min-width:${Math.max(1, e.d / u * 100 - 1)}%;top:${l * 32}px">${esc(txt)}</span>`; }).join("");
+    const ent = M.ev.find(e => e.p); let md = ""; for (let x = 0; x < u; x += 2) { const s = F.main[(x / 2) % F.main.length] || "."; md += `<button data-main="${x / 2}" class="${s === "." ? "v" : ""}" aria-label="Main droite">${SIGNE[s]}</button>`; }
+    return `<section class="fm v${v}${F.boucle === k ? " boucle" : ""}" data-m="${k}"><div class="fm-t"><button class="fm-n" data-boucle="${k}" aria-label="Boucler la mesure ${k + 1}">${k + 1}</button>${M.ev.length ? `<button class="fm-v" data-voix="${k}">${VOIX[v]}</button>` : ""}${ent ? `<span class="fm-e">entrée ${fOu(ent.s, p)}</span>` : ""}</div>
+      <div class="fm-g"><i class="fm-col" style="width:${pas / u * 100}%"></i><div class="fm-c" style="grid-template-columns:repeat(${Math.ceil(u / pas)},minmax(0,1fr))">${cpt}</div><div class="fm-a">${acc}</div>
+      <div class="fm-s" style="height:${Math.max(1, lignes.length) * 32}px">${syl || `<span class="vide-m">silence</span>`}</div><div class="fm-d" style="grid-template-columns:repeat(${Math.ceil(u / 2)},minmax(0,1fr))">${md}</div></div></section>`; }).join("");
+  if ($("#exo")) $("#exo").scrollTop = haut; F.mi = -1; const [mi, u] = fPos(F.i); fCurseur(mi, u, true);
+}
+function fPos(i) { let k = F.off.length - 1; while (k > 0 && F.off[k] > i) k--; return [k, i - F.off[k]]; }
+function fCurseur(mi, u, fixe) { if (!Exo.el || !F.part) return; const M = F.part.mes[mi], sec = $(`.fm[data-m="${mi}"]`); if (!sec) return;
+  if (mi !== F.mi) { $$(".fm").forEach(x => { const k = +x.dataset.m; x.classList.toggle("passe", k < mi); x.classList.toggle("cours", k === mi); }); F.mi = mi; if (!fixe) sec.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  const col = $(".fm-col", sec), pas = parseFloat(col.style.width) / 100 * M.u; col.style.left = Math.floor(u / pas) * pas / M.u * 100 + "%";
+  $$(".syl", sec).forEach((s, j) => s.classList.toggle("vif", u >= Math.round(M.ev[j].s) && u < M.ev[j].s + M.ev[j].d)); }
+function fJouer() { const c = AC(); F.jeu = true; F.t = c.currentTime + .15; $("#f-go").textContent = "Pause"; if (F.i >= F.total) F.i = 0; F.h = setInterval(fTic, 25); }
+function fPause() { F.jeu = false; clearInterval(F.h); arreterLecture(); const b = $("#f-go"); if (b) b.textContent = "Suivre"; }
+function fTic() { const c = ctx; if (!Exo.el || !F.part) return fPause();
+  while (F.t < c.currentTime + .12) { const [mi, u] = fPos(F.i), M = F.part.mes[mi], t = F.t, T = fTemps(F.part);
+    if (u % T === 0) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = u ? 880 : 1320; g.gain.setValueAtTime(u ? .12 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .06); }
+    if (F.son) M.ev.forEach(e => { if (!e.t && Math.round(e.s) === u) jouer(e.m, Math.max(.12, (e.ds || e.d) * fUnite() * .95), Math.max(0, t - c.currentTime), .15); });
+    setTimeout(() => F.jeu && fCurseur(mi, u), Math.max(0, (t - c.currentTime) * 1000));
+    F.i++; F.t += fUnite();
+    if (F.boucle !== null && F.i >= F.off[F.boucle] + F.part.mes[F.boucle].u) F.i = F.off[F.boucle];
+    else if (F.i >= F.total) { F.i = 0; setTimeout(fPause, Math.max(0, (F.t - c.currentTime) * 1000)); return; } } }
 
 /* ───────── Infobulles ───────── */
 const AIDES = {
@@ -972,6 +1074,7 @@ const AIDES = {
   latence: ["Calibrer", "Un téléphone met quelques centièmes de seconde à jouer et à écouter. La calibration mesure ce retard pour ne pas te le compter. Pose le téléphone, sans écouteurs, et laisse-le cliquer."],
   musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Télécharge-le depuis le dossier des partitions, puis importe-le : il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
   harmonie: ["Les verdicts", "« Tient tel quel » : les deux lignes restent dans vos tessitures. « Tient en transposant » : il faut changer de ton. « Dépasse » : une des voix sortirait de son confort."],
+  feuille: ["Lire la feuille", "Chaque mesure est une grille de temps : ce qui est aligné tombe ensemble. Une pastille qui s'étire est une syllabe tenue. Le drapeau dit où la phrase entre. Touche le numéro pour boucler la mesure, le nom pour changer qui chante, une flèche pour changer le geste (bas, haut, étouffé, rien)."],
   ton: ["Changer de ton", "Toute la chanson est jouée plus haut ou plus bas pour convenir aux voix. Les accords proposés pour les guitares en tiennent compte."] };
 const aide = k => `<button class="aide" data-aide="${k}" aria-label="Explication : ${AIDES[k][0]}">?</button>`;
 const bulle = document.createElement("div"); bulle.id = "bulle"; bulle.setAttribute("role", "tooltip"); document.body.appendChild(bulle);
