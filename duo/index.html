@@ -261,7 +261,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 
   <div class="outil" id="o-harmo">
     <div id="wiz"></div>
-    <input type="file" id="w-fichier" accept=".xml,.musicxml,text/xml,application/xml" hidden>
+    <input type="file" id="w-fichier" accept=".xml,.musicxml,text/xml,application/xml" multiple hidden>
     <div class="bloc" style="margin-top:22px"><h3>Chanter par-dessus</h3><p>Écoute une version au casque, chante ta ligne, compare les deux pistes et les intervalles.</p><a class="btn" href="../chanter/">Ouvrir</a></div>
   </div>
 </section>
@@ -678,7 +678,8 @@ $("#atelier").addEventListener("change", async e => { const it = e.target.datase
 
 /* ───────── Harmoniste : assistant d'harmonie, idées à deux guitares ───────── */
 const PCS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-const W = { src: "sunshine", mel: "Nathalie", type: null, part: mem.get("part", null) };
+const W = { src: "sunshine", mel: "Nathalie", type: null, parts: mem.get("parts", null) || (mem.get("part", null) ? [mem.get("part", null)] : []) };
+const partW = () => /^imp\d+$/.test(W.src) ? W.parts[+W.src.slice(3)] : null;
 const TYPES = [
   { id: "fins", nom: "Seulement les fins de phrase", iv: [3, 4], deg: 2, court: "L'harmonie n'arrive que sur le dernier mot.",
     son: "Vous chantez seul ou à l'unisson, et la seconde voix ne se sépare que sur la dernière note de chaque phrase. Peu à apprendre, effet immédiat : la meilleure porte d'entrée." },
@@ -723,7 +724,7 @@ function lireXML(txt, nom) {
   if (!best) throw new Error("vide");
   best.bpm = best.sig === "6/8" ? 56 : 80; return best;
 }
-function sourceW() { if (W.src === "import" && W.part) return W.part; const c = chanson(W.src); return { titre: c.titre, lo: c.amb[0], hi: c.amb[1], tonique: c.tonique, mineur: c.mineur, sig: c.sig, bpm: c.bpm, reels: c.reels, notes: null }; }
+function sourceW() { const p = partW(); if (p) return p; const c = chanson(W.src); return { titre: c.titre, lo: c.amb[0], hi: c.amb[1], tonique: c.tonique, mineur: c.mineur, sig: c.sig, bpm: c.bpm, reels: c.reels, notes: null }; }
 const echelle = s => { const M = (s.mineur ? s.tonique + 3 : s.tonique) % 12; return [0, 2, 4, 5, 7, 9, 11].map(x => (x + M) % 12); };
 const dansEch = (m, e) => e.includes(((m % 12) + 12) % 12);
 function degre(m, k, e) { let n = m; while (!dansEch(n, e)) n--; for (let r = Math.abs(k); r;) { n += Math.sign(k); if (dansEch(n, e)) r--; } return n; }
@@ -772,8 +773,8 @@ function peindreWiz() {
   const src = sourceW(), z = $("#wiz"), verd = ty => { const [a0, b] = meilleur(src, ty); return !a0.total ? "ok" : !b.total ? "bof" : "ko"; };
   let h = `<p class="chapo" style="margin-bottom:6px">Trois questions, et je te dis ce que chaque harmonie donnerait avec vos deux voix.</p>
     <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
-    ${W.part ? `<button data-w-src="import" aria-pressed="${W.src === "import"}">${esc(W.part.titre)}</button>` : ""}<button data-w-imp="1">Importer une partition</button></div>
-    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}.` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
+    ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button></div>
+    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button>` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
     <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${p}</button>`).join("")}</div>
     <p class="wpas">3. Quelle harmonie tenter ?</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
   const ty = TYPES.find(x => x.id === W.type);
@@ -796,12 +797,15 @@ $("#o-harmo").addEventListener("click", e => { const b = e.target.closest("butto
   if (d.wSrc) { W.src = d.wSrc; arreterLecture(); peindreWiz(); } else if (d.wMel) { W.mel = d.wMel; arreterLecture(); peindreWiz(); }
   else if (d.wType) { W.type = d.wType; arreterLecture(); peindreWiz(); $("#w-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (d.wImp) $("#w-fichier").click();
+  else if (d.wDel) { if (!partW() || !confirm("Retirer cette partition de cet appareil ?")) return; W.parts.splice(+W.src.slice(3), 1); mem.set("parts", W.parts); W.src = "sunshine"; W.type = null; arreterLecture(); peindreWiz(); }
   else if (d.wPlay === "0") arreterLecture();
   else if (d.wPlay) { const src = sourceW(), ty = TYPES.find(x => x.id === W.type), [a0, bst] = meilleur(src, ty); ecouterDeux(src, ty, a0.total ? bst : a0); } });
-$("#w-fichier").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; e.target.value = "";
-  if (/\.mxl$/i.test(f.name)) return dire("Fichier .mxl compressé : exporte plutôt en MusicXML non compressé (.musicxml ou .xml).");
-  try { W.part = lireXML(await f.text(), f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")); W.src = "import"; mem.set("part", W.part); peindreWiz(); dire("Partition importée sur cet appareil."); }
-  catch { dire("Je n'arrive pas à lire ce fichier. Il me faut du MusicXML avec une ligne de chant."); } });
+$("#w-fichier").addEventListener("change", async e => { const fs = [...e.target.files]; e.target.value = ""; let lus = 0, rates = 0;
+  for (const f of fs) { if (/\.mxl$/i.test(f.name)) { rates++; continue; }
+    try { const p = lireXML(await f.text(), f.name.replace(/\.[^.]+$/, "").replace(/^[0-9a-f]{8}-/i, "").replace(/[-_]+/g, " ").trim()), i = W.parts.findIndex(x => x.titre === p.titre);
+      if (i >= 0) W.parts[i] = p; else W.parts.push(p); W.src = "imp" + (i >= 0 ? i : W.parts.length - 1); lus++; } catch { rates++; } }
+  if (lus) { mem.set("parts", W.parts); W.type = null; peindreWiz(); }
+  dire(lus && !rates ? (lus > 1 ? `${lus} partitions importées sur cet appareil.` : "Partition importée sur cet appareil.") : lus ? `${lus} importée${lus > 1 ? "s" : ""}, ${rates} illisible${rates > 1 ? "s" : ""}.` : "Je n'arrive pas à lire ce fichier. Il me faut du MusicXML non compressé (.xml ou .musicxml) avec une ligne de chant."); });
 
 /* ───────── Navigation ───────── */
 function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreVoix(); }
