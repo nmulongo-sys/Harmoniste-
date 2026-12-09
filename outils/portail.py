@@ -71,7 +71,7 @@ h2{font-size:34px;font-weight:600} h3{font-size:23px;font-weight:600}
 .nef{min-height:90svh;background:radial-gradient(80% 46% at 50% 26%,rgba(241,207,122,.2),transparent 72%),var(--nuit)}
 .nef::before{display:none}
 .nef.photo-ok .vitrail{display:none} .nef .photo{background-position:center 12%}
-.nef::after{background:linear-gradient(180deg,rgba(26,18,12,0) 0%,rgba(26,18,12,0) 58%,rgba(26,18,12,.75) 80%,var(--nuit) 100%)}
+.nef::after{background:linear-gradient(180deg,rgba(26,18,12,0) 0%,rgba(26,18,12,0) 44%,rgba(26,18,12,.82) 66%,var(--nuit) 88%)}
 .vitrail{position:absolute;left:50%;top:4%;width:min(94%,430px);transform:translateX(-50%);filter:drop-shadow(0 0 28px rgba(241,207,122,.3))}
 .vitrail .verre{animation:allume 1.1s ease-out both} .vitrail .v1{animation-delay:.18s} .vitrail .v2{animation-delay:.36s} .vitrail .v3{animation-delay:.54s} .vitrail .v4{animation-delay:.8s}
 .vitrail .motif{stroke:#f4ead2;stroke-width:2;stroke-linecap:round} .vitrail .motif .p{fill:#f4ead2;stroke:none} .vitrail .motif rect{stroke:#150e09;stroke-width:1.2}
