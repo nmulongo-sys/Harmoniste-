@@ -307,10 +307,10 @@ const plage = p => mesures[p] ? [mesures[p].grave, mesures[p].aigu] : TESS[p].co
 
 const CHANSONS = [
   { id: "sunshine", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
-    accords: ["Am", "Em", "G", "Dm"], reels: ["Am", "Em", "G", "Dm"], amb: [52, 64], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
-    grilles: [["Chaque phrase du couplet", ["Am", "Em  G", "Am", "Am"]], ["« Wonder this time… »", ["Em", "Dm", "Am", "Am"]]],
-    voix: "Jean chante la mélodie dans le grave (mi2 à mi3). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
-    conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare peut s'y taire.",
+    accords: ["Am7", "Em", "Em7", "Dm7"], reels: ["Am7", "Em", "Em7", "Dm7"], amb: [52, 67], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
+    grilles: [["Les deux premières phrases", ["Am7  Em", "Am7", "Am7  Em", "Am7"]], ["« And she's always gone too long… »", ["Em7", "Dm7", "Am7  Em", "Am7"]]],
+    voix: "Jean chante la mélodie dans le grave (mi2 à sol3 : la partition monte au sol sur « leave the young thing alone »). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
+    conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare s'y tait : la partition les note sans accord, sur cinq mesures.",
     travail: "La descente de « anytime she goes away » : la chanter lentement jusqu'au la, sans laisser tomber la note." },
   { id: "roses", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
     accords: ["Em", "Am", "G", "B7", "D"], reels: ["Gm", "Cm", "F", "B♭", "D"], amb: [55, 63], tonique: 7, mineur: true, gamme: [7, 10, 0, 2, 3], depart: { Jean: 43, Nathalie: 55 },
@@ -320,7 +320,7 @@ const CHANSONS = [
     travail: "Sentir le 6/8 en deux grands temps : dire le texte en rythme avant de le chanter." }
 ];
 const chanson = id => CHANSONS.find(c => c.id === id) || CHANSONS[0];
-const FORMES = { Am: "x02210", Em: "022000", G: "320003", Dm: "xx0231", D: "xx0232", B7: "x21202", C: "x32010", E: "022100", A: "x02220" };
+const FORMES = { Am7: "x02010", Em7: "022030", Dm7: "xx0211", Am: "x02210", Em: "022000", G: "320003", Dm: "xx0231", D: "xx0232", B7: "x21202", C: "x32010", E: "022100", A: "x02220" };
 
 /* ───────── Dates ───────── */
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -695,9 +695,9 @@ const TYPES = [
   { id: "reponse", nom: "Question et réponse", reponse: true, court: "Chacun sa phrase, chacun son octave.",
     son: "Pas d'harmonie simultanée : l'un chante une phrase, l'autre répond ou la reprend. Chacun reste dans son octave confortable. Parfait pour les chansons qui racontent une histoire à deux personnages." }];
 const RELATION = { octave: { "-24": "deux octaves en dessous", "-12": "une octave en dessous", "12": "une octave au-dessus", "24": "deux octaves au-dessus" },
-  tierce_h: { "-24": "une sixte et une octave en dessous", "-12": "une sixte en dessous (la tierce descendue d'une octave)", "0": "une tierce au-dessus", "12": "une dixième au-dessus (tierce plus octave)" },
-  tierce_b: { "-24": "une tierce et deux octaves en dessous", "-12": "une dixième en dessous (tierce plus octave)", "0": "une tierce en dessous", "12": "une sixte au-dessus (la tierce montée d'une octave)" },
-  sixte_b: { "-24": "une sixte et deux octaves en dessous", "-12": "une sixte et une octave en dessous", "0": "une sixte en dessous", "12": "une tierce au-dessus (la sixte montée d'une octave)" } };
+  tierce_h: { "-24": "une sixte et une octave en dessous", "-12": "une sixte en dessous (la tierce descendue d'une octave)", "0": "une tierce au-dessus", "12": "une dixième au-dessus (tierce plus octave)", "24": "une tierce et deux octaves au-dessus" },
+  tierce_b: { "-24": "une tierce et deux octaves en dessous", "-12": "une dixième en dessous (tierce plus octave)", "0": "une tierce en dessous", "12": "une sixte au-dessus (la tierce montée d'une octave)", "24": "une sixte et une octave au-dessus" },
+  sixte_b: { "-24": "une sixte et deux octaves en dessous", "-12": "une sixte et une octave en dessous", "0": "une sixte en dessous", "12": "une tierce au-dessus (la sixte montée d'une octave)", "24": "une dixième au-dessus (tierce plus octave)" } };
 RELATION.fins = RELATION.tierce_h;
 
 function lireXML(txt, nom) {
@@ -709,7 +709,7 @@ function lireXML(txt, nom) {
     let div = 1, fifths = 0, sig = "4/4"; const notes = [], reels = [];
     for (const me of part.querySelectorAll("measure")) for (const el of me.children) {
       if (el.tagName === "attributes") { div = +tx(el, "divisions") || div; if (tx(el, "key fifths") != null) fifths = +tx(el, "key fifths"); if (tx(el, "time beats")) sig = tx(el, "time beats") + "/" + tx(el, "time beat-type"); }
-      else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r) continue; const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind");
+      else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r || /N\.?C/i.test(el.querySelector("kind")?.getAttribute("text") || "")) continue; const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind");
         const a = r + (al < 0 ? "♭" : al > 0 ? "♯" : "") + (k?.getAttribute("text") ?? (k?.textContent.startsWith("minor") ? "m" : "")); if (!reels.includes(a)) reels.push(a); }
       else if (el.tagName === "note") { if (el.querySelector("chord") || el.querySelector("grace")) continue; const v = tx(el, "voice"); if (v && v !== "1") continue;
         const d = (+tx(el, "duration") || 0) / div, p = el.querySelector("pitch"), m = p ? 12 * (+tx(p, "octave") + 1) + STEP[tx(p, "step")] + (+tx(p, "alter") || 0) : null;
@@ -730,7 +730,7 @@ function degre(m, k, e) { let n = m; while (!dansEch(n, e)) n--; for (let r = Ma
 const dep = (a, b, [lo, hi]) => Math.max(0, lo - a) + Math.max(0, b - hi);
 function caler(a, b, pl, ks) { let best = null; for (const k of ks) { const d = dep(a + k, b + k, pl); if (!best || d < best.d || (d === best.d && Math.abs(k) < Math.abs(best.k))) best = { k, d }; } return best; }
 function analyse(src, type, t) {
-  const S = W.mel, R = S === "Jean" ? "Nathalie" : "Jean", OCT = [-24, -12, 0, 12];
+  const S = W.mel, R = S === "Jean" ? "Nathalie" : "Jean", OCT = [-24, -12, 0, 12, 24];
   const m = caler(src.lo + t, src.hi + t, plage(S), OCT), mlo = src.lo + t + m.k, mhi = src.hi + t + m.k; let h;
   if (type.reponse) { const r = caler(src.lo + t, src.hi + t, plage(R), OCT); h = { lo: src.lo + t + r.k, hi: src.hi + t + r.k, d: r.d, k: r.k - m.k }; }
   else if (type.bourdon) { const [a, b] = plage(R); let n = a + 2; while (((n % 12) + 12) % 12 !== (src.tonique + t + 120) % 12) n++; h = { lo: n, hi: n, d: dep(n, n, [a, b]), k: 0 }; }
