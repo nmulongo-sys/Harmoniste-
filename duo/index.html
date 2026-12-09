@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17111c">
+<meta name="theme-color" content="#120b10">
 <meta name="robots" content="noindex">
 <title>Nathalie & Jean, le duo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 /* Un club de jazz après la fermeture : velours prune, laiton, une seule poursuite allumée.
    La poursuite (le cône de lumière de l'accueil) est le seul effet ; tout le reste se tait. */
 :root{
-  --nuit:#17111c; --velours:#241828; --rideau:#4a1626; --laiton:#c8a45c; --ambre:#f2cf8e;
-  --ivoire:#f1e7d3; --fumee:#a497aa; --trait:rgba(200,164,92,.28); --rose:#e6a3ae; --non:#d9796a;
+  --nuit:#120b10; --velours:#22131a; --rideau:#3b151e; --laiton:#d89a46; --ambre:#f0c27a;
+  --ivoire:#f5e8c7; --fumee:#a497aa; --trait:rgba(216,154,70,.28); --rose:#e6a3ae; --non:#d9796a;
   --titre:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif; --texte:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -35,13 +35,15 @@ section.vue.on{display:block}
 /* Accueil : l'affiche */
 #scene{padding:0}
 .affiche{position:relative;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 26px;overflow:hidden;
-  background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(74,22,38,.35) 45%,transparent 70%),var(--nuit)}
-.affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity .8s}
-.affiche.photo-ok .photo{opacity:.62}
+  background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(59,21,30,.35) 45%,transparent 70%),var(--nuit)}
+.affiche{min-height:88svh}
+.affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:0;transition:opacity 1.2s}
+.affiche.photo-ok .photo{opacity:1}
+.affiche.photo-ok::before{display:none}
 .affiche::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:86%;transform-origin:50% 0;
   clip-path:polygon(47% 0,53% 0,96% 100%,4% 100%);background:linear-gradient(180deg,rgba(242,207,142,.42),rgba(242,207,142,.10) 70%,rgba(242,207,142,0));
   filter:blur(7px);animation:poursuite 1.6s ease-out both;pointer-events:none}
-.affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,28,.25) 0%,rgba(23,17,28,0) 35%,rgba(23,17,28,.88) 82%,var(--nuit) 100%);pointer-events:none}
+.affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,16,0) 0%,rgba(18,11,16,0) 55%,rgba(18,11,16,.8) 84%,var(--nuit) 100%);pointer-events:none}
 @keyframes poursuite{from{opacity:0;transform:rotate(-16deg)}to{opacity:1;transform:rotate(0)}}
 .affiche>*{position:relative;z-index:1}
 .affiche h1{font-size:clamp(58px,19vw,104px);font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:.88}
@@ -81,14 +83,14 @@ label{display:block;font-size:14.5px;color:var(--fumee);margin:10px 0 4px}
   padding:10px 16px;border-radius:8px;font-size:15px;z-index:40;display:none;max-width:88vw}
 
 /* Barre du bas */
-nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(23,17,28,.94);backdrop-filter:blur(10px);border-top:1px solid var(--trait);
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(18,11,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--trait);
   display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav.bas a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;color:var(--fumee);text-decoration:none;font-size:12.5px}
 nav.bas a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 nav.bas a.on{color:var(--ambre)}
 
 /* Qui es-tu */
-#qui{position:fixed;inset:0;z-index:50;background:rgba(23,17,28,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#qui{position:fixed;inset:0;z-index:50;background:rgba(18,11,16,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
 #qui.on{display:flex}
 #qui h2{font-size:40px;margin-bottom:22px}
 #qui button{font-family:var(--titre);font-style:italic;font-size:30px;padding:14px 30px;margin:6px}
@@ -118,7 +120,7 @@ nav.bas a.on{color:var(--ambre)}
 .gros{font-family:var(--titre);font-size:64px;line-height:1;margin:6px 0}
 .aiguille{position:relative;height:46px;margin:10px 0;border-bottom:1px solid var(--trait)}
 .aiguille::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--laiton)}
-.aiguille::after{content:"";position:absolute;left:42%;right:42%;top:0;bottom:0;background:rgba(200,164,92,.14)}
+.aiguille::after{content:"";position:absolute;left:42%;right:42%;top:0;bottom:0;background:rgba(216,154,70,.14)}
 .aiguille i{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ivoire);left:50%;transition:left .08s linear;opacity:.25}
 .aiguille i.ok{background:#9fd39a;opacity:1} .aiguille i.ko{background:var(--non);opacity:1}
 
@@ -378,14 +380,14 @@ document.addEventListener("click", async e => {
 /* ───────── Chansons ───────── */
 function diagramme(nom) {
   const f = FORMES[nom]; if (!f) return "";
-  let s = `<svg viewBox="0 0 62 78" aria-hidden="true"><g stroke="#c8a45c" stroke-width="1" fill="none">`;
+  let s = `<svg viewBox="0 0 62 78" aria-hidden="true"><g stroke="#d89a46" stroke-width="1" fill="none">`;
   for (let i = 0; i < 6; i++) s += `<path d="M${8 + i * 9.2} 16V72"/>`;
   for (let i = 0; i < 5; i++) s += `<path d="M8 ${16 + i * 14}H54" ${i ? "" : 'stroke-width="3"'}/>`;
   s += "</g>";
   [...f].forEach((c, i) => { const x = 8 + i * 9.2;
     if (c === "x") s += `<text x="${x}" y="11" font-size="9" text-anchor="middle" fill="#a497aa">×</text>`;
-    else if (c === "0") s += `<circle cx="${x}" cy="8" r="2.6" fill="none" stroke="#f1e7d3"/>`;
-    else s += `<circle cx="${x}" cy="${16 + (+c - .5) * 14}" r="4" fill="#f2cf8e"/>`; });
+    else if (c === "0") s += `<circle cx="${x}" cy="8" r="2.6" fill="none" stroke="#f5e8c7"/>`;
+    else s += `<circle cx="${x}" cy="${16 + (+c - .5) * 14}" r="4" fill="#f0c27a"/>`; });
   return `<figure>${s}</svg><figcaption>${nom}</figcaption></figure>`;
 }
 function ficheChanson(c, pour) {
@@ -491,12 +493,12 @@ async function micro() { try { await Micro.on(); return true; } catch { dire("Mi
 function peindreVoix() {
   const lo = 36, hi = 84, W = 600, x = m => 10 + (m - lo) / (hi - lo) * (W - 20), blanches = [0, 2, 4, 5, 7, 9, 11];
   let s = "";
-  for (let m = lo; m <= hi; m++) { const w = (W - 20) / (hi - lo); if (blanches.includes(m % 12)) s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="44" fill="#f1e7d3" opacity=".9"/>`; else s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="27" fill="#17111c" stroke="#c8a45c" stroke-width=".5"/>`;
-    if (m % 12 === 0) s += `<text x="${x(m)}" y="180" font-size="13" text-anchor="middle" fill="${m === 60 ? "#f2cf8e" : "#a497aa"}" font-family="Jost,sans-serif">do${m / 12 - 1}</text>`; }
+  for (let m = lo; m <= hi; m++) { const w = (W - 20) / (hi - lo); if (blanches.includes(m % 12)) s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="44" fill="#f5e8c7" opacity=".9"/>`; else s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="27" fill="#120b10" stroke="#d89a46" stroke-width=".5"/>`;
+    if (m % 12 === 0) s += `<text x="${x(m)}" y="180" font-size="13" text-anchor="middle" fill="${m === 60 ? "#f0c27a" : "#a497aa"}" font-family="Jost,sans-serif">do${m / 12 - 1}</text>`; }
   const barre = (p, y, coul) => { const [e1, e2] = TESS[p].extremes, [c1, c2] = plage(p);
     return `<rect x="${x(Math.min(e1, c1))}" y="${y + 9}" width="${x(Math.max(e2, c2)) - x(Math.min(e1, c1))}" height="4" fill="${coul}" opacity=".35"/><rect x="${x(c1)}" y="${y}" width="${x(c2) - x(c1)}" height="22" rx="2" fill="${coul}"/>
       <text x="${x(c1) + 8}" y="${y + 16}" font-size="14" fill="#1b1310" font-family="Jost,sans-serif" font-weight="600">${p}</text>`; };
-  $("#clavier").innerHTML = barre("Nathalie", 22, "#e6a3ae") + barre("Jean", 68, "#c8a45c") + s;
+  $("#clavier").innerHTML = barre("Nathalie", 22, "#e6a3ae") + barre("Jean", 68, "#d89a46") + s;
   $("#tess-texte").innerHTML = ["Nathalie", "Jean"].map(p => { const m = mesures[p], [a, b] = plage(p);
     return `<p><b class="${cl(p)}">${p}</b> : à l'aise de <b>${note(a)}</b> à <b>${note(b)}</b>. <span class="dim">${m ? `Mesuré ${quand(m.maj)}.` : p === "Jean" ? "Extrêmes do2 à do4 ; au-dessus de ré4, voix de tête." : "Voix de poitrine ; en voix de tête jusqu'à la5. Do grave à confirmer."}</span></p>`; }).join("");
   if (!ecoute) peindreTest();
@@ -652,7 +654,7 @@ async function mesurerRythme(qui, calib) {
     mem.set("lat", d[d.length >> 1]); return res.textContent = `Calibré : ${Math.round(d[d.length >> 1] * 1000)} ms de latence sur ce téléphone.`; }
   const ecarts = tics.map(t => { const h = hits.filter(x => Math.abs(x.t - lat - t.t) < demi * .9 && !(Math.abs(x.t - lat - t.t) < .025 && x.n < .06)).sort((a, b) => Math.abs(a.t - lat - t.t) - Math.abs(b.t - lat - t.t))[0]; return h ? (h.t - lat - t.t) * 1000 : null; });
   const ok = ecarts.filter(x => x !== null);
-  $("#frappes").innerHTML = `<path d="M0 45H600" stroke="#c8a45c" stroke-width="1"/><rect x="0" y="33" width="600" height="24" fill="rgba(200,164,92,.12)"/>` + ecarts.map((e, i) => { const x = 20 + i * 560 / Math.max(1, ecarts.length - 1); return e === null ? `<text x="${x}" y="50" font-size="14" text-anchor="middle" fill="#a497aa">·</text>` : `<circle cx="${x}" cy="${Math.max(6, Math.min(84, 45 + e * .4))}" r="6" fill="${Math.abs(e) <= 30 ? "#9fd39a" : "#d9796a"}"/>`; }).join("");
+  $("#frappes").innerHTML = `<path d="M0 45H600" stroke="#d89a46" stroke-width="1"/><rect x="0" y="33" width="600" height="24" fill="rgba(216,154,70,.12)"/>` + ecarts.map((e, i) => { const x = 20 + i * 560 / Math.max(1, ecarts.length - 1); return e === null ? `<text x="${x}" y="50" font-size="14" text-anchor="middle" fill="#a497aa">·</text>` : `<circle cx="${x}" cy="${Math.max(6, Math.min(84, 45 + e * .4))}" r="6" fill="${Math.abs(e) <= 30 ? "#9fd39a" : "#d9796a"}"/>`; }).join("");
   if (ok.length < 4) return res.textContent = "Trop peu d'attaques entendues. Rapproche le micro et marque bien chaque temps.";
   const moy = ok.reduce((a, b) => a + b, 0) / ok.length, disp = Math.sqrt(ok.reduce((a, b) => a + (b - moy) ** 2, 0) / ok.length);
   res.innerHTML = `<b style="color:var(--ivoire)">${Math.abs(moy) < 15 ? "Dans le temps" : moy < 0 ? `En avance de ${Math.round(-moy)} ms` : `En retard de ${Math.round(moy)} ms`}</b>, régularité ± ${Math.round(disp)} ms, ${ok.length} temps sur ${ecarts.length} entendus. <br>Points au-dessus de la ligne : en avance. En dessous : en retard. ${disp < 25 ? "Très régulier." : disp < 45 ? "Correct, vise ± 25 ms." : "Irrégulier : ralentis le tempo."}`;
