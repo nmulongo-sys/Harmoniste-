@@ -38,11 +38,11 @@ section.vue.on{display:block}
   background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(74,22,38,.35) 45%,transparent 70%),var(--nuit)}
 .affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity .8s}
 .affiche.photo-ok .photo{opacity:.62}
-.affiche::before{content:"";position:absolute;left:50%;top:-12%;width:150%;height:92%;transform:translateX(-50%);
-  background:conic-gradient(from 180deg at 50% 0%,transparent 163deg,rgba(242,207,142,.30) 172deg,rgba(242,207,142,.46) 180deg,rgba(242,207,142,.30) 188deg,transparent 197deg);
-  filter:blur(6px);animation:poursuite 1.6s ease-out both;pointer-events:none}
+.affiche::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:86%;transform-origin:50% 0;
+  clip-path:polygon(47% 0,53% 0,96% 100%,4% 100%);background:linear-gradient(180deg,rgba(242,207,142,.42),rgba(242,207,142,.10) 70%,rgba(242,207,142,0));
+  filter:blur(7px);animation:poursuite 1.6s ease-out both;pointer-events:none}
 .affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,28,.25) 0%,rgba(23,17,28,0) 35%,rgba(23,17,28,.88) 82%,var(--nuit) 100%);pointer-events:none}
-@keyframes poursuite{from{opacity:0;transform:translateX(-50%) rotate(-14deg)}to{opacity:1;transform:translateX(-50%) rotate(0)}}
+@keyframes poursuite{from{opacity:0;transform:rotate(-16deg)}to{opacity:1;transform:rotate(0)}}
 .affiche>*{position:relative;z-index:1}
 .affiche h1{font-size:clamp(58px,19vw,104px);font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:.88}
 .affiche h1 span{display:block}
