@@ -234,6 +234,28 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 .vN .fm-v{color:var(--ambre)} .vF .fm-v{color:var(--rose)}
 .vide-m{font-size:13px;color:var(--fumee);position:absolute;top:5px;left:4px}
 .fm-d{margin-top:4px} .fm-d button{border:0;min-height:34px;padding:0;font-size:22px;border-radius:6px;color:var(--ivoire)} .fm-d .v{color:var(--fumee);opacity:.6}
+.f-legende{display:none}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important;color:#000!important;overflow:visible!important;padding:0!important}
+  body>*:not(#exo){display:none!important}
+  #exo{position:static!important;background:#fff!important;overflow:visible!important;display:block}
+  #exo header{position:static;background:none;padding:0 0 2mm} #exo header h3{color:#000;white-space:normal;font-size:20pt} #exo header button,.f-outils{display:none!important}
+  #exo-c{max-width:none;padding:0;display:block}
+  .f-legende{display:block;color:#333;font-size:9.5pt;margin:0 0 4mm!important}
+  .f-legende span{padding:0 5px;border-radius:8px;border:.25mm solid #777} .lN{background:#f1d3a4} .lF{background:#f6cdd3} .l2{background:linear-gradient(180deg,#f6cdd3 50%,#f1d3a4 50%)}
+  #f-mes{display:grid;grid-template-columns:1fr 1fr;gap:4mm 5mm}
+  .fm,.fm.passe,.fm.cours{opacity:1!important;background:#fff!important;border:.25mm solid #999!important;break-inside:avoid;padding:2mm}
+  .fm-col{display:none!important}
+  .fm-t button{border:0;padding:0;min-height:0;color:#000!important;background:none!important;font-size:9pt} .fm-n{font-weight:700;min-width:6mm}
+  .fm-e{color:#000;font-size:9pt}
+  .fm-c span,.fm-c .t{color:#000;opacity:1} .fm-c span:not(.t){color:#777}
+  .fm-a span{color:#000} .fm-a .nc,.vide-m{color:#666}
+  .syl{filter:none!important;box-shadow:none!important;border:.25mm solid #555;print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff}
+  .vN .syl{background:#f1d3a4} .vF .syl{background:#f6cdd3} .v2 .syl{background:linear-gradient(180deg,#f6cdd3 50%,#f1d3a4 50%)}
+  .fm-d button{color:#000;min-height:7mm;font-size:15pt} .fm-d .v{color:#999;opacity:1}
+  #bulle,#toast{display:none!important}
+}
 .wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
 #frappes{width:100%;height:90px;display:block;margin:10px 0}
 @media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
@@ -1012,9 +1034,10 @@ async function ouvrirFeuille(p, bpm) {
   Object.assign(F, { part: p, voix: loc.voix || "", main: loc.main || (MOTIFS[n8] || ["D.D."])[0], i: 0, jeu: false, boucle: null, bpm: bpm || p.bpm, mi: -1, off: [] });
   let o = 0; p.mes.forEach(M => { F.off.push(o); o += M.u; }); F.total = o;
   ouvrirExo(p.titre, `<div class="f-outils"><button class="plein" id="f-go">Suivre</button><button id="f-moins" aria-label="Plus lent">−</button><b id="f-bpm">${F.bpm}</b><button id="f-plus" aria-label="Plus vite">+</button>
-    <button id="f-son" aria-pressed="true">Mélodie</button><button id="f-motif">Motif</button>${aide("feuille")}</div><div id="f-mes"></div>`);
+    <button id="f-son" aria-pressed="true">Mélodie</button><button id="f-motif">Motif</button><button id="f-impr">Imprimer</button>${aide("feuille")}</div><p class="f-legende">Tempo ${F.bpm}. <span class="lN">Noël</span> <span class="lF">Nathalie</span> <span class="l2">les deux</span>. Trait : syllabe tenue. ⚑ : entrée de la phrase. ↓ bas, ↑ haut, × étouffé, · la main passe.</p><div id="f-mes"></div>`);
   peindreFeuille();
   $("#f-go").onclick = () => F.jeu ? fPause() : fJouer(); $("#f-moins").onclick = () => fTempo(-4); $("#f-plus").onclick = () => fTempo(4);
+  $("#f-impr").onclick = () => { if (F.jeu) fPause(); print(); };
   $("#f-son").onclick = e => { F.son = !F.son; e.currentTarget.setAttribute("aria-pressed", F.son); };
   $("#f-motif").onclick = () => { const L = MOTIFS[n8] || MOTIFS[4]; F.main = L[(L.indexOf(F.main) + 1) % L.length]; fGarder(); peindreFeuille(); };
   $("#f-mes").addEventListener("click", e => { const b = e.target.closest("button"), sec = e.target.closest(".fm"); if (!sec) return; const k = +sec.dataset.m;
