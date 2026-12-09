@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17111c">
+<meta name="robots" content="noindex">
+<title>Nathalie & Jean, le duo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Un club de jazz après la fermeture : velours prune, laiton, une seule poursuite allumée.
+   La poursuite (le cône de lumière de l'accueil) est le seul effet ; tout le reste se tait. */
+:root{
+  --nuit:#17111c; --velours:#241828; --rideau:#4a1626; --laiton:#c8a45c; --ambre:#f2cf8e;
+  --ivoire:#f1e7d3; --fumee:#a497aa; --trait:rgba(200,164,92,.28); --rose:#e6a3ae; --non:#d9796a;
+  --titre:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif; --texte:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--ivoire);font-family:var(--texte);font-size:17px;line-height:1.5;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--titre);font-weight:500;margin:0;line-height:1.1}
+h2{font-size:30px;font-style:italic;margin-bottom:4px}
+h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ambre)}
+small,.dim{color:var(--fumee);font-size:14.5px}
+main{max-width:620px;margin:0 auto}
+section.vue{display:none;padding:26px 18px 30px}
+section.vue.on{display:block}
+.chapo{color:var(--fumee);margin-bottom:22px;max-width:34em}
+
+/* Accueil : l'affiche */
+#scene{padding:0}
+.affiche{position:relative;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 26px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(74,22,38,.35) 45%,transparent 70%),var(--nuit)}
+.affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity .8s}
+.affiche.photo-ok .photo{opacity:.62}
+.affiche::before{content:"";position:absolute;left:50%;top:-12%;width:150%;height:92%;transform:translateX(-50%);
+  background:conic-gradient(from 180deg at 50% 0%,transparent 163deg,rgba(242,207,142,.30) 172deg,rgba(242,207,142,.46) 180deg,rgba(242,207,142,.30) 188deg,transparent 197deg);
+  filter:blur(6px);animation:poursuite 1.6s ease-out both;pointer-events:none}
+.affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,28,.25) 0%,rgba(23,17,28,0) 35%,rgba(23,17,28,.88) 82%,var(--nuit) 100%);pointer-events:none}
+@keyframes poursuite{from{opacity:0;transform:translateX(-50%) rotate(-14deg)}to{opacity:1;transform:translateX(-50%) rotate(0)}}
+.affiche>*{position:relative;z-index:1}
+.affiche h1{font-size:clamp(58px,19vw,104px);font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:.88}
+.affiche h1 span{display:block}
+.affiche h1 .et{font-size:.42em;font-style:normal;color:var(--laiton);margin:.08em 0 .02em .12em}
+.affiche h1 .b{padding-left:.5em}
+.bill{margin-top:22px;border-top:1px solid var(--trait);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.bill b{font-family:var(--titre);font-size:22px;font-weight:500}
+.bill span{white-space:nowrap}
+.bill span{color:var(--ambre)}
+.sous{padding:8px 18px 20px}
+.rang{border-top:1px solid var(--trait);padding:16px 0}
+.rang:first-child{border-top:0}
+.rang h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rang h3 a{font-family:var(--texte);font-size:15px;text-decoration:none}
+
+/* Éléments communs */
+button,.btn{font:inherit;font-weight:500;color:var(--ivoire);background:transparent;border:1px solid var(--trait);border-radius:999px;
+  padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.plein,.btn.plein{background:var(--laiton);border-color:var(--laiton);color:#1b1310;font-weight:600}
+button[aria-pressed="true"]{background:var(--laiton);border-color:var(--laiton);color:#1b1310}
+button.non[aria-pressed="true"]{background:var(--non);border-color:var(--non)}
+button.discret{border:0;padding:8px 10px;min-height:40px;color:var(--fumee)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--ambre);outline-offset:3px}
+input,textarea,select{font:inherit;color:var(--ivoire);background:rgba(255,255,255,.05);border:1px solid var(--trait);border-radius:6px;padding:11px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:14.5px;color:var(--fumee);margin:10px 0 4px}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ligne.espace{justify-content:space-between}
+.bloc{background:var(--velours);border-radius:4px;padding:18px 16px;margin:0 0 14px;border-left:2px solid var(--laiton)}
+.bloc.n{border-left-color:var(--rose)}
+.vide{color:var(--fumee);font-style:italic;padding:8px 0}
+.pastille{display:inline-block;font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--trait);color:var(--ambre)}
+.jean{color:var(--ambre)} .nath{color:var(--rose)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ivoire);color:#1b1310;
+  padding:10px 16px;border-radius:8px;font-size:15px;z-index:40;display:none;max-width:88vw}
+
+/* Barre du bas */
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(23,17,28,.94);backdrop-filter:blur(10px);border-top:1px solid var(--trait);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bas a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;color:var(--fumee);text-decoration:none;font-size:12.5px}
+nav.bas a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav.bas a.on{color:var(--ambre)}
+
+/* Qui es-tu */
+#qui{position:fixed;inset:0;z-index:50;background:rgba(23,17,28,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#qui.on{display:flex}
+#qui h2{font-size:40px;margin-bottom:22px}
+#qui button{font-family:var(--titre);font-style:italic;font-size:30px;padding:14px 30px;margin:6px}
+
+/* Chansons */
+.chanson h3{font-size:27px;font-style:italic}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--trait);border:1px solid var(--trait);margin:8px 0 4px;font-family:var(--titre);font-size:19px}
+.grille span{background:var(--velours);padding:9px 4px;text-align:center;min-height:44px}
+.accords{display:flex;gap:10px;overflow-x:auto;padding:6px 0 4px}
+.accords figure{margin:0;text-align:center;flex:none}
+.accords figcaption{font-family:var(--titre);font-size:18px}
+.accords svg{width:62px;height:78px}
+.sugg{border-top:1px solid var(--trait);padding:14px 0}
+.sugg b{font-family:var(--titre);font-size:21px;font-weight:500}
+
+/* Agenda */
+.rdv{display:grid;grid-template-columns:64px 1fr;gap:14px;border-top:1px solid var(--trait);padding:16px 0}
+.rdv .jour{font-family:var(--titre);text-align:center;line-height:1}
+.rdv .jour b{display:block;font-size:38px;font-weight:500;color:var(--ambre)}
+.rdv.annule{opacity:.5}
+.rdv.annule .jour b{text-decoration:line-through}
+.mot{border-top:1px solid var(--trait);padding:12px 0}
+.mot p{white-space:pre-wrap;margin:2px 0 0}
+
+/* Voix */
+#clavier{width:100%;height:auto;display:block;margin:8px 0}
+.gros{font-family:var(--titre);font-size:64px;line-height:1;margin:6px 0}
+.aiguille{position:relative;height:46px;margin:10px 0;border-bottom:1px solid var(--trait)}
+.aiguille::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--laiton)}
+.aiguille::after{content:"";position:absolute;left:42%;right:42%;top:0;bottom:0;background:rgba(200,164,92,.14)}
+.aiguille i{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ivoire);left:50%;transition:left .08s linear;opacity:.25}
+.aiguille i.ok{background:#9fd39a;opacity:1} .aiguille i.ko{background:var(--non);opacity:1}
+
+/* Atelier */
+.onglets{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 18px;padding:0 18px 4px}
+.onglets button{flex:none}
+.outil{display:none} .outil.on{display:block}
+.tempo{display:flex;align-items:baseline;gap:10px;justify-content:center}
+.tempo b{font-family:var(--titre);font-size:88px;font-weight:500;line-height:1}
+.pouls{display:flex;gap:8px;justify-content:center;margin:12px 0 16px}
+.pouls i{width:16px;height:16px;border-radius:50%;border:1px solid var(--laiton)}
+.pouls i.fort{width:22px;height:22px;margin-top:-3px}
+.pouls i.vif{background:var(--ambre);border-color:var(--ambre);box-shadow:0 0 14px var(--ambre)}
+input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;background:transparent}
+.etape{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--trait);color:var(--fumee)}
+.etape b{font-family:var(--titre);font-size:22px;font-weight:500}
+.etape.cours{color:var(--ivoire)} .etape.cours b{color:var(--ambre)}
+.etape.fait{text-decoration:line-through;opacity:.55}
+.coche{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--trait)}
+.coche input{width:24px;height:24px;flex:none;accent-color:var(--laiton)}
+.coche span{flex:1}
+.choix{display:block;width:100%;text-align:left;border-radius:4px;padding:14px 16px;margin:0 0 8px;justify-content:flex-start}
+.choix b{font-family:var(--titre);font-size:21px;font-weight:500;display:block}
+.choix small{display:block}
+.choix[aria-pressed="true"] small{color:#3a2c14}
+.verdict{font-family:var(--titre);font-size:24px;font-style:italic;margin:4px 0 8px}
+.ok{color:#9fd39a} .bof{color:var(--ambre)} .ko{color:var(--non)}
+.wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
+#frappes{width:100%;height:90px;display:block;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="vue on" id="scene">
+  <div class="affiche" id="affiche">
+    <div class="photo"></div>
+    <h1><span>Nathalie</span><span class="et">&amp;</span><span class="b">Jean</span></h1>
+    <div class="bill"><b id="bill-quand">Mardi, 18 h</b><span id="bill-dans"></span></div>
+  </div>
+  <div class="sous">
+    <div class="rang" id="acc-rdv"></div>
+    <div class="rang"><h3>Au programme <a href="#chansons">Tout voir</a></h3><div id="acc-prog"></div></div>
+    <div class="rang"><h3>Aux valves <a href="#agenda">Écrire un mot</a></h3><div id="acc-valve"></div></div>
+    <div class="rang"><h3>Prêts pour mardi ? <a href="#atelier/chant">Préparer</a></h3><div id="acc-prep"></div></div>
+    <p class="dim" style="margin-top:8px">Tu es <b id="moi-nom"></b>. <button class="discret" id="changer">Changer</button></p>
+  </div>
+</section>
+
+<section class="vue" id="chansons">
+  <h2>Les chansons</h2>
+  <p class="chapo">Deux titres en chantier. Le reste du carnet et vos idées attendent plus bas.</p>
+  <div id="encours"></div>
+  <h3 style="margin-top:26px">Vos suggestions</h3>
+  <div id="suggs"></div>
+  <div class="bloc" style="margin-top:14px">
+    <h3>Proposer une chanson</h3>
+    <label for="s-titre">Titre</label><input id="s-titre" maxlength="120" autocomplete="off">
+    <label for="s-art">Artiste</label><input id="s-art" maxlength="120" autocomplete="off">
+    <label for="s-lien">Lien d'écoute (facultatif)</label><input id="s-lien" maxlength="400" inputmode="url" placeholder="https://">
+    <label for="s-mot">Pourquoi celle-ci ? (facultatif)</label><input id="s-mot" maxlength="400">
+    <p style="margin-top:14px"><button class="plein" id="s-ok">Proposer</button></p>
+  </div>
+  <p><a class="btn" href="../nathalie/">Ouvrir le carnet complet du duo</a></p>
+</section>
+
+<section class="vue" id="agenda">
+  <h2>L'agenda</h2>
+  <p class="chapo">Rendez-vous chaque mardi après les cours. Dis si tu viens, change l'heure, ajoute une date.</p>
+  <div id="rdvs"></div>
+  <div class="bloc" style="margin-top:16px">
+    <h3>Ajouter une autre date</h3>
+    <div class="ligne"><input type="date" id="a-jour" style="flex:1 1 150px"><input type="time" id="a-heure" value="18:00" style="flex:1 1 110px"></div>
+    <p style="margin-top:12px"><button id="a-ok">Ajouter</button></p>
+  </div>
+  <h3 style="margin-top:28px">Les valves</h3>
+  <p class="dim">Un mot pour l'autre : une idée, un empêchement, un lien.</p>
+  <textarea id="v-texte" maxlength="800" placeholder="Écris ton mot"></textarea>
+  <p style="margin-top:10px"><button class="plein" id="v-ok">Épingler</button></p>
+  <div id="valve"></div>
+</section>
+
+<section class="vue" id="voix">
+  <h2>Nos voix</h2>
+  <p class="chapo">Où chacun est à l'aise. Le do4 est le do du milieu du piano.</p>
+  <svg id="clavier" viewBox="0 0 600 190" role="img" aria-label="Tessitures de Nathalie et de Jean sur un clavier"></svg>
+  <div id="tess-texte"></div>
+  <div class="bloc" style="margin-top:18px">
+    <h3>Chanter ensemble</h3>
+    <p>À l'octave ou en alternance : la mélodie de Nathalie tient entre <b>ré3 et la4</b>.</p>
+    <p>En sixtes : entre <b>do3 et fa4</b>. En tierces : entre <b>do3 et do4</b>.</p>
+    <p class="dim" style="margin:0">Jean chante en dessous et reste dans son confort (ré2–la3).</p>
+  </div>
+  <div class="bloc" id="test">
+    <h3>Test de tessiture</h3>
+    <div id="test-corps"></div>
+  </div>
+</section>
+
+<section class="vue" id="atelier">
+  <h2>L'atelier</h2>
+  <div class="onglets" role="tablist">
+    <button data-o="metro" aria-pressed="true">Métronome</button>
+    <button data-o="chant" aria-pressed="false">Préparer la voix</button>
+    <button data-o="guitare" aria-pressed="false">Préparer la guitare</button>
+    <button data-o="harmo" aria-pressed="false">Harmoniste</button>
+  </div>
+
+  <div class="outil on" id="o-metro">
+    <div class="tempo"><b id="m-bpm">78</b><span class="dim" id="m-unite">à la noire</span></div>
+    <div class="pouls" id="m-pouls"></div>
+    <input type="range" id="m-range" min="40" max="200" value="78" aria-label="Tempo">
+    <div class="ligne" style="justify-content:center;margin:8px 0 14px">
+      <button id="m-moins" aria-label="Moins un">−</button>
+      <button class="plein" id="m-go" style="min-width:150px">Démarrer</button>
+      <button id="m-plus" aria-label="Plus un">+</button>
+      <button id="m-tap">Taper le tempo</button>
+    </div>
+    <div class="ligne" id="m-sig" style="justify-content:center"></div>
+    <div class="bloc" style="margin-top:18px">
+      <h3>Tempo de nos chansons</h3>
+      <div class="ligne" id="m-presets"></div>
+    </div>
+    <div class="bloc">
+      <h3>Monter en vitesse</h3>
+      <p class="dim">Le tempo grimpe tout seul : tu restes propre, il accélère.</p>
+      <div class="ligne">
+        <span style="flex:1 1 90px"><label for="v-de">De</label><input id="v-de" type="number" inputmode="numeric" value="60"></span>
+        <span style="flex:1 1 90px"><label for="v-a">À</label><input id="v-a" type="number" inputmode="numeric" value="80"></span>
+        <span style="flex:1 1 90px"><label for="v-pas">Pas</label><input id="v-pas" type="number" inputmode="numeric" value="4"></span>
+        <span style="flex:1 1 90px"><label for="v-mes">Toutes les … mesures</label><input id="v-mes" type="number" inputmode="numeric" value="4"></span>
+      </div>
+      <p style="margin-top:12px"><button id="v-go">Lancer la montée</button> <span class="dim" id="v-etat"></span></p>
+    </div>
+  </div>
+
+  <div class="outil" id="o-chant"></div>
+  <div class="outil" id="o-guitare"></div>
+
+  <div class="outil" id="o-harmo">
+    <div id="wiz"></div>
+    <input type="file" id="w-fichier" accept=".xml,.musicxml,text/xml,application/xml" hidden>
+    <div class="bloc" style="margin-top:22px"><h3>Chanter par-dessus</h3><p>Écoute une version au casque, chante ta ligne, compare les deux pistes et les intervalles.</p><a class="btn" href="../chanter/">Ouvrir</a></div>
+  </div>
+</section>
+</main>
+
+<nav class="bas" aria-label="Navigation">
+  <a href="#scene"><svg viewBox="0 0 24 24"><path d="M12 3v4M5 21l7-14 7 14M8 15h8"/></svg>Scène</a>
+  <a href="#chansons"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V5l10-2v12"/></svg>Chansons</a>
+  <a href="#agenda"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+  <a href="#voix"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voix</a>
+  <a href="#atelier"><svg viewBox="0 0 24 24"><path d="M7 21h10L14 3h-4zM12 14l5-8"/></svg>Atelier</a>
+</nav>
+
+<div id="qui" role="dialog" aria-modal="true" aria-labelledby="qui-t"><div><h2 id="qui-t">Qui entre en scène ?</h2><button data-moi="Nathalie">Nathalie</button><button data-moi="Jean">Jean</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ───────── Socle ───────── */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SB = "https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/", CLE = "sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK";
+const H = { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json" };
+async function api(chemin, opt = {}) {
+  const r = await fetch(SB + chemin, { ...opt, headers: { ...H, ...(opt.headers || {}) } });
+  if (!r.ok) throw new Error(r.status);
+  return r.status === 204 || opt.method === "DELETE" || (opt.headers || {}).Prefer?.includes("minimal") ? null : r.json();
+}
+const upsert = (table, cle, ligne) => api(`${table}?on_conflict=${cle}`, { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(ligne) });
+function dire(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(dire.t); dire.t = setTimeout(() => t.style.display = "none", 3400); }
+const rater = () => dire("Pas enregistré. Vérifie ta connexion et réessaie.");
+const mem = { get(k, d) { try { const v = localStorage.getItem("duo-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("duo-" + k, JSON.stringify(v)); } catch {} } };
+let moi = mem.get("moi", null);
+const autre = () => moi === "Jean" ? "Nathalie" : "Jean";
+const cl = p => p === "Jean" ? "jean" : "nath";
+
+const NOMS = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"];
+const note = m => NOMS[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const TESS = { Jean: { confort: [38, 57], extremes: [36, 60] }, Nathalie: { confort: [48, 75], extremes: [48, 81] } };
+let mesures = {};   // personne -> {grave, aigu, maj}
+const plage = p => mesures[p] ? [mesures[p].grave, mesures[p].aigu] : TESS[p].confort;
+
+const CHANSONS = [
+  { id: "sunshine", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
+    accords: ["Am", "Em", "G", "Dm"], reels: ["Am", "Em", "G", "Dm"], amb: [52, 64], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
+    grilles: [["Chaque phrase du couplet", ["Am", "Em  G", "Am", "Am"]], ["« Wonder this time… »", ["Em", "Dm", "Am", "Am"]]],
+    voix: "Jean chante la mélodie dans le grave (mi2 à mi3). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
+    conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare peut s'y taire.",
+    travail: "La descente de « anytime she goes away » : la chanter lentement jusqu'au la, sans laisser tomber la note." },
+  { id: "roses", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
+    accords: ["Em", "Am", "G", "B7", "D"], reels: ["Gm", "Cm", "F", "B♭", "D"], amb: [55, 63], tonique: 7, mineur: true, gamme: [7, 10, 0, 2, 3], depart: { Jean: 43, Nathalie: 55 },
+    grilles: [["Refrain (formes au capo 3)", ["Em", "Am  Em", "Em", "G", "B7", "Em", "Am  Em", "Em", "Em  D", "Em"]], ["Couplet, quatre fois", ["Em", "G", "Am", "B7"]]],
+    voix: "Lui raconte dans le grave, elle répond. Le refrain revient à Nathalie ; la mélodie tient sur huit demi-tons, de sol à mi♭.",
+    conseil: "Décidez à l'avance qui prend quel couplet et notez-le sur la feuille de paroles.",
+    travail: "Sentir le 6/8 en deux grands temps : dire le texte en rythme avant de le chanter." }
+];
+const chanson = id => CHANSONS.find(c => c.id === id) || CHANSONS[0];
+const FORMES = { Am: "x02210", Em: "022000", G: "320003", Dm: "xx0231", D: "xx0232", B7: "x21202", C: "x32010", E: "022100", A: "x02220" };
+
+/* ───────── Dates ───────── */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const deIso = s => { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); };
+const auj = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const heureFr = h => { const [a, b] = (h || "18:00").split(":"); return b && b !== "00" ? `${+a} h ${b}` : `${+a} h`; };
+function mardis(n) { const d = auj(); d.setDate(d.getDate() + ((2 - d.getDay() + 7) % 7)); return Array.from({ length: n }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + 7 * i); return iso(x); }); }
+function dans(j) { const n = Math.round((deIso(j) - auj()) / 864e5); return n === 0 ? "ce soir" : n === 1 ? "demain" : `dans ${n} jours`; }
+
+/* ───────── Données partagées ───────── */
+let agenda = {}, valve = [], suggs = [], avis = {}, prep = [];
+async function charger() {
+  const t = iso(auj());
+  const [a, v, s, av, te, pr] = await Promise.all([
+    api(`duo_agenda?jour=gte.${t}&order=jour`), api("duo_valve?order=cree_le.desc&limit=40"), api("duo_suggestions?order=cree_le.desc"),
+    api("duo_avis?select=chanson,personne,avis"), api("duo_tessitures"), api(`duo_prep?semaine=eq.${mardis(1)[0]}`)]);
+  agenda = Object.fromEntries(a.map(r => [r.jour, r])); valve = v; suggs = s; prep = pr;
+  avis = {}; av.forEach(r => avis[r.chanson + "\u0001" + r.personne] = r.avis);
+  mesures = Object.fromEntries(te.map(r => [r.personne, r]));
+}
+function rdvs() {
+  const jours = new Set([...mardis(6), ...Object.keys(agenda)]);
+  return [...jours].sort().map(j => ({ jour: j, heure: "18:00", annule: false, ...(agenda[j] || {}) }));
+}
+const prochain = () => rdvs().find(r => !r.annule);
+
+/* ───────── Accueil ───────── */
+function peindreAccueil() {
+  const p = prochain(); if (!p) return;
+  const d = deIso(p.jour);
+  $("#bill-quand").textContent = `${JOURS[d.getDay()][0].toUpperCase() + JOURS[d.getDay()].slice(1)} ${d.getDate()} ${MOIS[d.getMonth()]}, ${heureFr(p.heure)}`;
+  $("#bill-dans").textContent = dans(p.jour);
+  const a = p[autre().toLowerCase()];
+  $("#acc-rdv").innerHTML = `<h3>Tu viens ${dans(p.jour) === "ce soir" ? "ce soir" : "mardi"} ?</h3>
+    <div class="ligne">${presence(p)}</div>
+    <p class="dim" style="margin:10px 0 0">${a === "oui" ? `${autre()} a dit oui.` : a === "non" ? `${autre()} ne peut pas.` : `${autre()} n'a pas encore répondu.`}${p.lieu ? " Lieu : " + esc(p.lieu) + "." : ""}</p>`;
+  $("#acc-prog").innerHTML = CHANSONS.map(c => `<p style="margin:6px 0"><a href="#chansons" style="font-family:var(--titre);font-size:22px;font-style:italic;text-decoration:none">${esc(c.titre)}</a><br><small>${esc(c.artiste)}, en ${c.ton}${c.capo ? ", capo " + c.capo : ""}</small></p>`).join("");
+  const m = valve[0];
+  $("#acc-valve").innerHTML = m ? `<p style="margin:0"><span class="${cl(m.auteur)}">${m.auteur}</span> <small>${quand(m.cree_le)}</small><br>${esc(m.texte).slice(0, 220)}</p>` : `<p class="vide">Rien d'épinglé pour l'instant.</p>`;
+  $("#acc-prep").innerHTML = ["Nathalie", "Jean"].map(q => { const n = prep.filter(r => r.personne === q && r.fait).length; return `<span class="pastille ${cl(q)}">${q} ${n}/${ITEMS.length}</span>`; }).join(" ");
+  $("#moi-nom").textContent = moi || "";
+}
+const presence = r => `<button data-pres="oui" data-jour="${r.jour}" aria-pressed="${r[moi?.toLowerCase()] === "oui"}">J'y serai</button><button class="non" data-pres="non" data-jour="${r.jour}" aria-pressed="${r[moi?.toLowerCase()] === "non"}">Pas possible</button>`;
+function quand(t) { const d = new Date(t), n = Math.round((auj() - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return n === 0 ? "aujourd'hui" : n === 1 ? "hier" : `le ${d.getDate()} ${MOIS[d.getMonth()]}`; }
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pres]"); if (!b || !moi) return;
+  const j = b.dataset.jour, col = moi.toLowerCase(), cur = (agenda[j] || {})[col], val = cur === b.dataset.pres ? null : b.dataset.pres;
+  agenda[j] = { jour: j, heure: "18:00", annule: false, ...(agenda[j] || {}), [col]: val }; peindreTout();
+  try { await upsert("duo_agenda", "jour", { jour: j, [col]: val, maj: new Date().toISOString() }); } catch { agenda[j][col] = cur; peindreTout(); rater(); }
+});
+
+/* ───────── Chansons ───────── */
+function diagramme(nom) {
+  const f = FORMES[nom]; if (!f) return "";
+  let s = `<svg viewBox="0 0 62 78" aria-hidden="true"><g stroke="#c8a45c" stroke-width="1" fill="none">`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${8 + i * 9.2} 16V72"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M8 ${16 + i * 14}H54" ${i ? "" : 'stroke-width="3"'}/>`;
+  s += "</g>";
+  [...f].forEach((c, i) => { const x = 8 + i * 9.2;
+    if (c === "x") s += `<text x="${x}" y="11" font-size="9" text-anchor="middle" fill="#a497aa">×</text>`;
+    else if (c === "0") s += `<circle cx="${x}" cy="8" r="2.6" fill="none" stroke="#f1e7d3"/>`;
+    else s += `<circle cx="${x}" cy="${16 + (+c - .5) * 14}" r="4" fill="#f2cf8e"/>`; });
+  return `<figure>${s}</svg><figcaption>${nom}</figcaption></figure>`;
+}
+function ficheChanson(c, pour) {
+  const g = c.grilles.map(([t, m]) => `<p class="dim" style="margin:12px 0 0">${t}</p><div class="grille">${m.map(x => `<span>${x}</span>`).join("")}</div>`).join("");
+  return `<div class="bloc chanson"><h3>${esc(c.titre)}</h3><p class="dim">${esc(c.artiste)}. En ${c.ton}, mesure à ${c.sig}${c.capo ? `, capo ${c.capo}` : ""}.</p>
+    ${pour !== "guitare" ? `<p>${c.voix}</p><p class="dim">${c.conseil}</p>
+    <div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi] ?? c.depart.Jean)}</button><button data-depart="${c.id}" data-qui="${autre()}">Celle de ${autre()}</button></div>` : ""}
+    ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
+    <div class="ligne" style="margin-top:14px"><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a></div></div>`;
+}
+function peindreChansons() {
+  $("#encours").innerHTML = CHANSONS.map(c => ficheChanson(c)).join("");
+  $("#suggs").innerHTML = suggs.length ? suggs.map(s => { const cle = s.titre + "|" + (s.artiste || ""), a = q => avis[cle + "\u0001" + q];
+    const lien = /^https?:\/\//i.test(s.lien || "") ? s.lien : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.titre + " " + (s.artiste || ""));
+    return `<div class="sugg"><b>${esc(s.titre)}</b>${s.artiste ? ` <span class="dim">${esc(s.artiste)}</span>` : ""}
+      <p class="dim" style="margin:2px 0 8px">Proposée par <span class="${cl(s.auteur)}">${s.auteur}</span> ${quand(s.cree_le)}${s.mot ? ` : « ${esc(s.mot)} »` : ""}</p>
+      <div class="ligne"><button data-avis="chaud" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "chaud"}">🔥 Chaud</button><button class="non" data-avis="aime_pas" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "aime_pas"}">Pas pour moi</button>
+      <a class="btn" target="_blank" rel="noopener" href="${esc(lien)}">Écouter</a>${s.auteur === moi ? `<button class="discret" data-suppr-s="${s.id}">Retirer</button>` : ""}</div>
+      <p class="dim" style="margin:8px 0 0">${a(autre()) === "chaud" ? `${autre()} est partant${autre() === "Nathalie" ? "e" : ""}.` : a(autre()) === "aime_pas" ? `${autre()} passe son tour.` : `${autre()} n'a pas encore donné son avis.`}</p></div>`; }).join("")
+    : `<p class="vide">Aucune suggestion. Propose la première ci-dessous.</p>`;
+}
+$("#s-ok").addEventListener("click", async () => {
+  const titre = $("#s-titre").value.trim(); if (!titre) return dire("Donne au moins le titre.");
+  const l = { titre, artiste: $("#s-art").value.trim() || null, lien: $("#s-lien").value.trim() || null, mot: $("#s-mot").value.trim() || null, auteur: moi };
+  try { const r = await api("duo_suggestions", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(l) }); suggs.unshift(r[0]);
+    avis[titre + "|" + (l.artiste || "") + "\u0001" + moi] = "chaud"; upsert("duo_avis", "chanson,personne", { chanson: titre + "|" + (l.artiste || ""), personne: moi, avis: "chaud", maj: new Date().toISOString() }).catch(() => {});
+    ["s-titre", "s-art", "s-lien", "s-mot"].forEach(i => $("#" + i).value = ""); peindreChansons(); dire("Proposée."); } catch { rater(); }
+});
+document.addEventListener("click", async e => {
+  let b;
+  if ((b = e.target.closest("[data-avis]"))) { const k = b.dataset.cle + "\u0001" + moi, cur = avis[k], val = cur === b.dataset.avis ? undefined : b.dataset.avis;
+    if (val) avis[k] = val; else delete avis[k]; peindreChansons();
+    try { val ? await upsert("duo_avis", "chanson,personne", { chanson: b.dataset.cle, personne: moi, avis: val, maj: new Date().toISOString() })
+      : await api(`duo_avis?chanson=eq.${encodeURIComponent(b.dataset.cle)}&personne=eq.${moi}`, { method: "DELETE" }); } catch { if (cur) avis[k] = cur; else delete avis[k]; peindreChansons(); rater(); } }
+  else if ((b = e.target.closest("[data-suppr-s]"))) { if (!confirm("Retirer cette suggestion ?")) return;
+    try { await api(`duo_suggestions?id=eq.${b.dataset.supprS}`, { method: "DELETE" }); suggs = suggs.filter(s => s.id !== b.dataset.supprS); peindreChansons(); } catch { rater(); } }
+  else if ((b = e.target.closest("[data-depart]"))) { const c = chanson(b.dataset.depart); jouer(c.depart[b.dataset.qui || moi] ?? c.depart.Jean, 1.6); }
+  else if ((b = e.target.closest("[data-tempo]"))) { const c = chanson(b.dataset.tempo); Metro.regler(c.bpm, c.sig); location.hash = "#atelier/metro"; }
+});
+
+/* ───────── Agenda et valves ───────── */
+function peindreAgenda() {
+  $("#rdvs").innerHTML = rdvs().map(r => { const d = deIso(r.jour), a = r[autre().toLowerCase()];
+    return `<div class="rdv${r.annule ? " annule" : ""}"><div class="jour"><span class="dim">${JOURS[d.getDay()].slice(0, 3)}.</span><b>${d.getDate()}</b><span class="dim">${MOIS[d.getMonth()].slice(0, 4)}${MOIS[d.getMonth()].length > 4 ? "." : ""}</span></div>
+      <div><div class="ligne espace"><b style="font-family:var(--titre);font-size:22px;font-weight:500">${r.annule ? "Annulé" : heureFr(r.heure)}</b><span class="dim">${dans(r.jour)}</span></div>
+      ${r.lieu ? `<p style="margin:2px 0">${esc(r.lieu)}</p>` : ""}${r.note ? `<p class="dim" style="margin:2px 0">${esc(r.note)}</p>` : ""}
+      ${r.annule ? "" : `<div class="ligne" style="margin:8px 0 4px">${presence(r)}</div><p class="dim" style="margin:0">${a === "oui" ? `${autre()} vient.` : a === "non" ? `${autre()} ne peut pas.` : `${autre()} n'a pas répondu.`}</p>`}
+      <button class="discret" data-edit="${r.jour}" style="padding-left:0">Modifier</button>
+      <div class="edit" id="e-${r.jour}" hidden><label>Heure</label><input type="time" value="${esc(r.heure)}" data-c="heure"><label>Lieu</label><input value="${esc(r.lieu || "")}" maxlength="120" data-c="lieu">
+      <label>Note</label><input value="${esc(r.note || "")}" maxlength="400" data-c="note">
+      <div class="ligne" style="margin-top:10px"><button class="plein" data-save="${r.jour}">Enregistrer</button><button data-annule="${r.jour}">${r.annule ? "Rétablir" : "Annuler ce rendez-vous"}</button></div></div></div></div>`; }).join("");
+  $("#valve").innerHTML = valve.length ? valve.map(m => `<div class="mot"><span class="${cl(m.auteur)}">${m.auteur}</span> <small>${quand(m.cree_le)}</small>${m.auteur === moi ? ` <button class="discret" data-suppr-v="${m.id}">Retirer</button>` : ""}<p>${esc(m.texte)}</p></div>`).join("") : `<p class="vide">Les valves sont vides.</p>`;
+}
+async function majRdv(j, champs) { const avant = agenda[j];
+  agenda[j] = { jour: j, heure: "18:00", annule: false, ...(agenda[j] || {}), ...champs }; peindreTout();
+  try { await upsert("duo_agenda", "jour", { jour: j, ...champs, maj: new Date().toISOString() }); dire("Enregistré."); } catch { if (avant) agenda[j] = avant; else delete agenda[j]; peindreTout(); rater(); } }
+document.addEventListener("click", async e => {
+  let b;
+  if ((b = e.target.closest("[data-edit]"))) { const z = document.getElementById("e-" + b.dataset.edit); z.hidden = !z.hidden; }
+  else if ((b = e.target.closest("[data-save]"))) { const z = document.getElementById("e-" + b.dataset.save), v = c => $(`[data-c=${c}]`, z).value.trim();
+    majRdv(b.dataset.save, { heure: v("heure") || "18:00", lieu: v("lieu") || null, note: v("note") || null }); }
+  else if ((b = e.target.closest("[data-annule]"))) majRdv(b.dataset.annule, { annule: !(agenda[b.dataset.annule] || {}).annule });
+  else if ((b = e.target.closest("[data-suppr-v]"))) { try { await api(`duo_valve?id=eq.${b.dataset.supprV}`, { method: "DELETE" }); valve = valve.filter(m => m.id !== b.dataset.supprV); peindreTout(); } catch { rater(); } }
+});
+$("#a-ok").addEventListener("click", () => { const j = $("#a-jour").value; if (!j) return dire("Choisis une date."); if (j < iso(auj())) return dire("Cette date est passée."); majRdv(j, { heure: $("#a-heure").value || "18:00", annule: false }); $("#a-jour").value = ""; });
+$("#v-ok").addEventListener("click", async () => { const texte = $("#v-texte").value.trim(); if (!texte) return;
+  try { const r = await api("duo_valve", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ auteur: moi, texte }) }); valve.unshift(r[0]); $("#v-texte").value = ""; peindreTout(); dire("Épinglé."); } catch { rater(); } });
+
+/* ───────── Son : synthé, micro, hauteur ───────── */
+let ctx; const sons = [];
+function AC() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; }
+function jouer(m, dur = 1, quand = 0, vol = .22) {
+  const c = AC(), t = c.currentTime + quand, g = c.createGain(); g.connect(c.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + dur - .08); g.gain.linearRampToValueAtTime(0, t + dur);
+  [["triangle", 1, 1], ["sine", 2, .35]].forEach(([type, k, v]) => { const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = hz(m) * k; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + dur + .02); sons.push(o); if (sons.length > 600) sons.splice(0, 200); });
+}
+const Micro = { an: null, flux: null, src: null,
+  async on() { if (this.an) return; const c = AC();
+    this.flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    this.src = c.createMediaStreamSource(this.flux); this.an = c.createAnalyser(); this.an.fftSize = 4096; this.buf = new Float32Array(4096); this.src.connect(this.an); },
+  off() { if (this.flux) this.flux.getTracks().forEach(t => t.stop()); try { this.src && this.src.disconnect(); } catch {} this.an = this.flux = this.src = null; },
+  hauteur() { if (!this.an) return null; this.an.getFloatTimeDomainData(this.buf); return detecter(this.buf, ctx.sampleRate); } };
+/* YIN sur le signal sous-échantillonné par deux : assez pour un ré2, léger pour un téléphone. */
+function detecter(buf, sr) {
+  const n = buf.length >> 1, x = new Float32Array(n); let e = 0;
+  for (let i = 0; i < n; i++) { x[i] = (buf[2 * i] + buf[2 * i + 1]) / 2; e += x[i] * x[i]; }
+  if (Math.sqrt(e / n) < .008) return null;
+  const r = sr / 2, W = n >> 1, tmin = Math.floor(r / 1100), tmax = Math.min(W - 1, Math.ceil(r / 58)), d = new Float32Array(tmax + 2);
+  let somme = 0, tau = -1;
+  for (let t = 1; t <= tmax + 1; t++) { let s = 0; for (let i = 0; i < W; i++) { const v = x[i] - x[i + t]; s += v * v; } somme += s; d[t] = s * t / (somme || 1); }
+  for (let t = Math.max(2, tmin); t <= tmax; t++) if (d[t] < .14 && d[t] <= d[t + 1]) { tau = t; break; }
+  if (tau < 0) return null;
+  const a = d[tau - 1], b = d[tau], c2 = d[tau + 1], p = tau + ((a - c2) / (2 * (a - 2 * b + c2)) || 0), f = r / p;
+  return f > 55 && f < 1150 ? 69 + 12 * Math.log2(f / 440) : null;
+}
+let ecoute = null;   // boucle d'écoute en cours
+function ecouter(fn) { arreterEcoute(); ecoute = setInterval(() => fn(Micro.hauteur()), 60); }
+function arreterEcoute() { clearInterval(ecoute); ecoute = null; }
+async function micro() { try { await Micro.on(); return true; } catch { dire("Micro refusé. Autorise-le dans le navigateur pour ce test."); return false; } }
+
+/* ───────── Voix : clavier, test de tessiture ───────── */
+function peindreVoix() {
+  const lo = 36, hi = 84, W = 600, x = m => 10 + (m - lo) / (hi - lo) * (W - 20), blanches = [0, 2, 4, 5, 7, 9, 11];
+  let s = "";
+  for (let m = lo; m <= hi; m++) { const w = (W - 20) / (hi - lo); if (blanches.includes(m % 12)) s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="44" fill="#f1e7d3" opacity=".9"/>`; else s += `<rect x="${x(m) - w / 2}" y="118" width="${w - .6}" height="27" fill="#17111c" stroke="#c8a45c" stroke-width=".5"/>`;
+    if (m % 12 === 0) s += `<text x="${x(m)}" y="180" font-size="13" text-anchor="middle" fill="${m === 60 ? "#f2cf8e" : "#a497aa"}" font-family="Jost,sans-serif">do${m / 12 - 1}</text>`; }
+  const barre = (p, y, coul) => { const [e1, e2] = TESS[p].extremes, [c1, c2] = plage(p);
+    return `<rect x="${x(Math.min(e1, c1))}" y="${y + 9}" width="${x(Math.max(e2, c2)) - x(Math.min(e1, c1))}" height="4" fill="${coul}" opacity=".35"/><rect x="${x(c1)}" y="${y}" width="${x(c2) - x(c1)}" height="22" rx="2" fill="${coul}"/>
+      <text x="${x(c1) + 8}" y="${y + 16}" font-size="14" fill="#1b1310" font-family="Jost,sans-serif" font-weight="600">${p}</text>`; };
+  $("#clavier").innerHTML = barre("Nathalie", 22, "#e6a3ae") + barre("Jean", 68, "#c8a45c") + s;
+  $("#tess-texte").innerHTML = ["Nathalie", "Jean"].map(p => { const m = mesures[p], [a, b] = plage(p);
+    return `<p><b class="${cl(p)}">${p}</b> : à l'aise de <b>${note(a)}</b> à <b>${note(b)}</b>. <span class="dim">${m ? `Mesuré ${quand(m.maj)}.` : p === "Jean" ? "Extrêmes do2 à do4 ; au-dessus de ré4, voix de tête." : "Voix de poitrine ; en voix de tête jusqu'à la5. Do grave à confirmer."}</span></p>`; }).join("");
+  if (!ecoute) peindreTest();
+}
+const T = { etape: 0, grave: null, aigu: null, cur: null, tenue: 0 };
+function peindreTest() {
+  const z = $("#test-corps"), m = mesures[moi];
+  if (T.etape === 0) z.innerHTML = `<p>Deux notes à chanter au micro : ta plus grave confortable, puis ta plus aiguë. Une minute, dans une pièce calme.</p>
+    <p class="dim">Confortable veut dire une note que tu peux tenir sans forcer, pas un record.</p><button class="plein" id="t-go">Commencer le test</button>`;
+  else if (T.etape < 3) { const g = T.etape === 1; z.innerHTML = `<p><b>${g ? "1. Ta note la plus grave" : "2. Ta note la plus aiguë"}</b><br><span class="dim">Chante « ah », ${g ? "descends" : "monte"} doucement et tiens la dernière note confortable.</span></p>
+    <div class="gros" id="t-note">…</div><p class="dim" id="t-ret">${g ? "Plus grave tenue" : "Plus aiguë tenue"} : <b id="t-best">aucune</b></p>
+    <div class="ligne"><button class="plein" id="t-val" disabled>Garder cette note</button><button id="t-raz">Recommencer</button><button class="discret" id="t-stop">Arrêter</button></div>`; }
+  else z.innerHTML = `<p>Ta tessiture confortable : <b>${note(T.grave)}</b> à <b>${note(T.aigu)}</b>, soit ${T.aigu - T.grave} demi-tons.</p>
+    <div class="ligne"><button data-adj="grave,-1">Grave −</button><button data-adj="grave,1">Grave +</button><button data-adj="aigu,-1">Aigu −</button><button data-adj="aigu,1">Aigu +</button></div>
+    <div class="ligne" style="margin-top:12px"><button class="plein" id="t-save">Enregistrer pour ${moi}</button><button id="t-ecoute">Écouter les deux notes</button><button class="discret" id="t-stop">Annuler</button></div>
+    ${m ? `<p class="dim" style="margin:10px 0 0">Mesure précédente : ${note(m.grave)} à ${note(m.aigu)}.</p>` : ""}`;
+}
+function ecouteTest() { const g = T.etape === 1; T.best = null; T.cur = null; T.tenue = 0;
+  ecouter(h => { const el = $("#t-note"); if (!el) return arreterEcoute();
+    if (h === null) { el.textContent = "…"; T.cur = null; T.tenue = 0; return; }
+    const n = Math.round(h); el.textContent = note(n);
+    if (n === T.cur) T.tenue++; else { T.cur = n; T.tenue = 1; }
+    if (T.tenue >= 10 && (T.best === null || (g ? n < T.best : n > T.best))) { T.best = n; $("#t-best").textContent = note(n); $("#t-val").disabled = false; } }); }
+$("#test").addEventListener("click", async e => { const id = e.target.id, adj = e.target.dataset.adj;
+  if (id === "t-go") { if (!(await micro())) return; T.etape = 1; peindreTest(); ecouteTest(); }
+  else if (id === "t-raz") ecouteTest(), $("#t-best").textContent = "aucune", $("#t-val").disabled = true;
+  else if (id === "t-val") { if (T.etape === 1) { T.grave = T.best; T.etape = 2; peindreTest(); ecouteTest(); } else { T.aigu = T.best; if (T.aigu <= T.grave) return dire("L'aiguë doit être au-dessus de la grave. Recommence."); T.etape = 3; arreterEcoute(); Micro.off(); peindreTest(); } }
+  else if (id === "t-stop") { arreterEcoute(); Micro.off(); T.etape = 0; peindreTest(); }
+  else if (adj) { const [k, v] = adj.split(","); T[k] += +v; if (T.aigu <= T.grave) T[k] -= +v; peindreTest(); }
+  else if (id === "t-ecoute") { jouer(T.grave, 1.2); jouer(T.aigu, 1.2, 1.4); }
+  else if (id === "t-save") { const l = { personne: moi, grave: T.grave, aigu: T.aigu, maj: new Date().toISOString() };
+    try { await upsert("duo_tessitures", "personne", l); mesures[moi] = l; T.etape = 0; peindreVoix(); dire("Tessiture enregistrée."); } catch { rater(); } }
+});
+
+/* ───────── Métronome ───────── */
+const SIGS = { "4/4": { n: 4, div: 1, fort: [0], unite: "à la noire" }, "3/4": { n: 3, div: 1, fort: [0], unite: "à la noire" }, "2/4": { n: 2, div: 1, fort: [0], unite: "à la noire" }, "6/8": { n: 6, div: 3, fort: [0, 3], unite: "à la noire pointée" } };
+const Metro = { bpm: 78, sig: "4/4", actif: false, i: 0, prochain: 0, tics: [], onTic: null, montee: null,
+  regler(bpm, sig) { this.bpm = Math.max(30, Math.min(240, Math.round(bpm))); if (sig) this.sig = sig; peindreMetro(); },
+  pas() { return 60 / this.bpm / SIGS[this.sig].div; },
+  demarrer() { const c = AC(); this.actif = true; this.i = 0; this.tics = []; this.prochain = c.currentTime + .12; this.boucle = setInterval(() => this.planifier(), 25); peindreMetro(); },
+  arreter() { this.actif = false; clearInterval(this.boucle); this.montee = null; peindreMetro(); },
+  planifier() { const c = ctx, S = SIGS[this.sig];
+    while (this.prochain < c.currentTime + .1) { const k = this.i % S.n, t = this.prochain, fort = k === 0, moyen = S.fort.includes(k);
+      const o = c.createOscillator(), g = c.createGain(); o.frequency.value = fort ? 1560 : moyen ? 1170 : 880; g.gain.setValueAtTime(fort ? .5 : moyen ? .38 : .2, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .06);
+      this.tics.push({ t, k }); if (this.tics.length > 400) this.tics.shift();
+      setTimeout(() => { $$("#m-pouls i").forEach((el, j) => el.classList.toggle("vif", j === k)); this.onTic && this.onTic(k, t); }, Math.max(0, (t - c.currentTime) * 1000));
+      this.i++; this.prochain += this.pas();
+      if (this.montee && this.i % (S.n * this.montee.mes) === 0) { if (this.bpm >= this.montee.a) { this.montee = null; $("#v-etat").textContent = "Arrivé. Bravo."; } else { this.bpm = Math.min(this.montee.a, this.bpm + this.montee.pas); setTimeout(peindreMetro, 0); } } } } };
+function peindreMetro() { const S = SIGS[Metro.sig];
+  $("#m-bpm").textContent = Metro.bpm; $("#m-unite").textContent = S.unite; $("#m-range").value = Metro.bpm; $("#m-go").textContent = Metro.actif ? "Arrêter" : "Démarrer";
+  if ($("#m-pouls").childElementCount !== S.n || $("#m-pouls").dataset.s !== Metro.sig) { $("#m-pouls").dataset.s = Metro.sig; $("#m-pouls").innerHTML = Array.from({ length: S.n }, (_, k) => `<i class="${S.fort.includes(k) ? "fort" : ""}"></i>`).join(""); }
+  $("#m-sig").innerHTML = Object.keys(SIGS).map(s => `<button data-sig="${s}" aria-pressed="${s === Metro.sig}">${s}</button>`).join("");
+  if (Metro.montee) $("#v-etat").textContent = `En montée : ${Metro.bpm} vers ${Metro.montee.a}.`; }
+$("#m-range").addEventListener("input", e => Metro.regler(+e.target.value));
+$("#m-moins").addEventListener("click", () => Metro.regler(Metro.bpm - 1)); $("#m-plus").addEventListener("click", () => Metro.regler(Metro.bpm + 1));
+$("#m-go").addEventListener("click", () => Metro.actif ? Metro.arreter() : Metro.demarrer());
+$("#m-sig").addEventListener("click", e => { const s = e.target.dataset.sig; if (s) { Metro.sig = s; Metro.i = 0; peindreMetro(); } });
+let taps = [];
+$("#m-tap").addEventListener("click", () => { const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t); if (taps.length > 2) Metro.regler(60000 / ((taps.at(-1) - taps[0]) / (taps.length - 1))); });
+$("#m-presets").innerHTML = CHANSONS.map(c => `<button data-tempo="${c.id}">${esc(c.titre)} : ${c.bpm}, ${c.sig}</button>`).join("");
+$("#v-go").addEventListener("click", () => { const n = id => Math.max(30, Math.min(240, +$(id).value || 60)); const de = n("#v-de"), a = n("#v-a");
+  if (a <= de) return dire("Le tempo d'arrivée doit dépasser celui de départ.");
+  Metro.arreter(); Metro.regler(de); Metro.montee = { a, pas: Math.max(1, +$("#v-pas").value || 4), mes: Math.max(1, +$("#v-mes").value || 4) }; Metro.demarrer(); });
+
+/* ───────── Préparateurs ───────── */
+const ITEMS = ["Échauffement fait", "Paroles sues : Ain't No Sunshine", "Paroles sues : Wild Roses", "Ma ligne chantée avec le métronome", "Accords enchaînés au tempo", "Ce que je veux essayer mardi est noté aux valves"];
+const ECHAUF = {
+  chant: [["Souffle", "Inspire sur 4 temps par le nez, expire sur 8 en « sss ». Épaules basses.", 60, null], ["Lèvres", "« Brrr » en sirène, du grave vers l'aigu et retour, sans pousser.", 60, null],
+    ["Cinq notes en « mmm »", "Suis le piano : cinq notes qui montent et redescendent, un demi-ton plus haut à chaque fois.", 90, "gamme"], ["Voyelles", "« Ma, mé, mi, mo, mu » sur une seule note, mâchoire souple.", 60, "tenue"],
+    ["Octave glissée", "« Ou » du grave à l'octave, en glissant. Laisse passer en voix de tête si ça serre.", 60, "octave"], ["Première phrase", "La première phrase de la chanson du jour, doucement, comme si tu la disais.", 60, null]],
+  guitare: [["Mains", "Secoue les mains, étire chaque doigt, tourne les poignets.", 30, null], ["Araignée", "Doigts 1-2-3-4 sur quatre cases, corde après corde, une note par clic.", 60, 60],
+    ["Main droite", "Cordes à vide, bas-haut régulier, le poignet seul bouge.", 60, 70], ["Les accords du jour", "Un accord par mesure, dans l'ordre de la grille. Pose tous les doigts ensemble.", 90, 60],
+    ["Le changement difficile", "Seulement les deux accords qui accrochent, aller-retour, sans regarder la main droite.", 60, 60]] };
+const P = { chant: { song: "sunshine", mode: "echauf" }, guitare: { song: "sunshine", mode: "echauf" } };
+const MODES = { chant: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Justesse"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]],
+  guitare: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Accordeur"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]] };
+function peindrePrep(qui) {
+  const z = $("#o-" + qui), st = P[qui], c = chanson(st.song);
+  arreterEcoute(); stopEchauf();
+  let h = `<div class="ligne" style="margin-bottom:10px">${CHANSONS.map(x => `<button data-song="${x.id}" aria-pressed="${x.id === st.song}">${esc(x.titre)}</button>`).join("")}</div>
+    <div class="onglets" style="margin-bottom:14px">${MODES[qui].map(([m, l]) => `<button data-mode="${m}" aria-pressed="${m === st.mode}">${l}</button>`).join("")}</div>`;
+  if (st.mode === "echauf") h += `<p class="dim">${qui === "chant" ? "Six minutes avant de chanter. Le piano joue dans ta tessiture." : "Cinq minutes avant de jouer. Le métronome se lance tout seul quand il faut."}</p>
+    <div id="ech">${ECHAUF[qui].map((e, i) => `<div class="etape" data-i="${i}"><b>${i + 1}</b><div><strong>${e[0]}</strong> <small>${e[2]} s</small><br>${e[1]}</div></div>`).join("")}</div>
+    <p style="margin-top:14px"><button class="plein" data-ech="go">Lancer l'échauffement</button> <button data-ech="suiv">Étape suivante</button> <span class="dim" id="ech-t"></span></p>`;
+  else if (st.mode === "chanson") h += ficheChanson(c, qui) + `<div class="bloc n"><h3>À travailler</h3><p style="margin:0">${qui === "chant" ? c.travail : "Jouer la grille entière au métronome sans s'arrêter, même si un accord sonne mal : le rythme passe avant la propreté."}</p></div>` + (qui === "guitare" ? `<div class="bloc"><h3>À deux guitares</h3>${ideesGuitares(c.reels, c.sig, "Jean")}</div>` : "");
+  else if (st.mode === "justesse") h += qui === "chant"
+    ? `<p class="dim">Écoute la note, chante-la et tiens-la quatre secondes. Le trait doit rester dans la zone claire.</p><div class="ligne" id="j-notes">${cibles(c).map(m => `<button data-cible="${m}">${note(m)}</button>`).join("")}</div>
+      <div class="gros" id="j-note">…</div><div class="aiguille"><i id="j-aig"></i></div><p id="j-res" class="dim">Choisis une note de la chanson.</p>`
+    : `<p class="dim">Joue une corde à vide : l'accordeur reconnaît laquelle.</p><p><button class="plein" data-acc="go">Activer l'accordeur</button></p><div class="gros" id="j-note">…</div><div class="aiguille"><i id="j-aig"></i></div><p id="j-res" class="dim">Mi grave, la, ré, sol, si, mi aigu.</p>`;
+  else if (st.mode === "rythme") h += `<p>${qui === "chant" ? "Dis « ta » sur chaque clic" : "Gratte un accord étouffé sur chaque clic"} pendant quatre mesures. Je mesure si tu es devant ou derrière le temps.</p>
+    <p class="dim">Mets des écouteurs à fil si tu peux : sans eux, le micro entend aussi le clic. La mesure est indicative, à quelques centièmes près, et faussée en Bluetooth.</p>
+    <div class="ligne"><button class="plein" data-ryt="go">Mesurer à ${c.bpm}</button><button data-ryt="cal">Calibrer ce téléphone</button></div>
+    <svg id="frappes" viewBox="0 0 600 90" aria-hidden="true"></svg><p id="r-res" class="dim">${mem.get("lat", null) === null ? "Téléphone non calibré : le résultat peut être décalé." : `Calibré : ${Math.round(mem.get("lat", 0) * 1000)} ms de latence.`}</p>`;
+  else if (st.mode === "vitesse") h += `<p>${qui === "chant" ? "Dis le texte en rythme, sans chanter, pendant que le tempo monte. Quand ça accroche, redescends de deux crans." : "Enchaîne les accords de la grille pendant que le tempo monte. Arrête-toi au premier tempo où un changement arrive en retard : c'est ton tempo de travail."}</p>
+    <div class="ligne"><button class="plein" data-vit="${Math.round(c.bpm * .7)},${c.bpm}">De ${Math.round(c.bpm * .7)} à ${c.bpm}</button><button data-vit="${c.bpm},${Math.round(c.bpm * 1.15)}">De ${c.bpm} à ${Math.round(c.bpm * 1.15)}</button><button data-vit="stop">Arrêter</button></div>
+    <div class="tempo" style="margin-top:14px"><b id="vit-bpm">${Metro.bpm}</b><span class="dim">${SIGS[c.sig].unite}</span></div>
+    ${qui === "guitare" ? `<div class="bloc" style="margin-top:14px"><h3>Changements en une minute</h3><p class="dim">Deux accords, une minute, compte tes changements propres.</p><div class="ligne">${paires(c).map(p => `<button data-chg="${p}">${p}</button>`).join("")}</div><p id="chg-res" class="dim" style="margin:10px 0 0"></p></div>` : ""}`;
+  else h += `<p class="dim">Pour mardi ${deIso(mardis(1)[0]).getDate()} ${MOIS[deIso(mardis(1)[0]).getMonth()]}. ${autre()} voit ce que tu coches.</p>
+    ${ITEMS.map(it => { const f = q => prep.some(r => r.personne === q && r.item === it && r.fait); return `<label class="coche"><input type="checkbox" data-item="${esc(it)}" ${f(moi) ? "checked" : ""}><span style="color:var(--ivoire);font-size:17px">${esc(it)}</span><small class="${cl(autre())}">${f(autre()) ? autre() + " ✓" : ""}</small></label>`; }).join("")}`;
+  z.innerHTML = h;
+}
+function cibles(c) { const [a, b] = plage(moi || "Jean"), r = []; for (let m = a; m <= b && r.length < 8; m++) if (c.gamme.includes(m % 12) && m >= c.depart[moi || "Jean"] - 5) r.push(m); return r.length ? r : [c.depart[moi || "Jean"]]; }
+function paires(c) { const a = c.accords, r = []; for (let i = 0; i < a.length - 1 && r.length < 4; i++) r.push(a[i] + " ↔ " + a[i + 1]); return r; }
+
+/* Échauffement guidé */
+let ech = null;
+function stopEchauf() { if (ech) { clearInterval(ech.h); clearTimeout(ech.son); ech = null; if (Metro.actif) Metro.arreter(); } }
+function lancerEtape(qui, i) {
+  stopEchauf(); const E = ECHAUF[qui], zs = $$("#ech .etape"); zs.forEach((z, j) => { z.classList.toggle("cours", j === i); z.classList.toggle("fait", j < i); });
+  if (i >= E.length) { $("#ech-t").textContent = "Terminé. Tu es prêt" + (moi === "Nathalie" ? "e." : "."); return; }
+  const [, , dur, aide] = E[i]; ech = { qui, i, reste: dur };
+  zs[i].scrollIntoView({ block: "center", behavior: "smooth" });
+  if (qui === "guitare" && aide) { Metro.regler(aide, "4/4"); Metro.demarrer(); }
+  if (qui === "chant" && aide) motif(aide, 0);
+  const tic = () => { $("#ech-t").textContent = `${ech.reste} s`; if (ech.reste-- <= 0) lancerEtape(qui, i + 1); };
+  tic(); ech.h = setInterval(tic, 1000);
+}
+function motif(type, tour) { if (!ech) return; const [a, b] = plage(moi || "Jean"), base = a + 2 + tour; let seq, pas = .42;
+  if (type === "gamme") seq = [0, 2, 4, 5, 7, 5, 4, 2, 0]; else if (type === "tenue") { seq = [0]; pas = 3; } else { seq = [0, 12, 0]; pas = 1.1; }
+  if (base + Math.max(...seq) > b - 1) tour = -1;
+  seq.forEach((s, k) => jouer(base + s, pas * .95, k * pas, .18));
+  ech.son = setTimeout(() => motif(type, tour + 1), (seq.length * pas + 1.6) * 1000); }
+
+/* Justesse et accordeur */
+function suivreJustesse(cible, fin) { let dedans = 0, total = 0;
+  ecouter(h => { const n = $("#j-note"), a = $("#j-aig"); if (!n) return arreterEcoute();
+    if (h === null) { a.className = ""; return; }
+    const ref = cible ?? [40, 45, 50, 55, 59, 64].reduce((p, c) => Math.abs(c - h) < Math.abs(p - h) ? c : p), cents = (h - ref) * 100, ok = Math.abs(cents) <= (cible ? 25 : 8);
+    n.textContent = cible ? note(Math.round(h)) : ["mi grave", "la", "ré", "sol", "si", "mi aigu"][[40, 45, 50, 55, 59, 64].indexOf(ref)];
+    a.style.left = Math.max(2, Math.min(98, 50 + cents * (cible ? .32 : .8))) + "%"; a.className = ok ? "ok" : "ko";
+    if (!cible) { $("#j-res").textContent = ok ? "Juste." : cents < 0 ? "Trop bas : tends la corde." : "Trop haut : détends la corde."; return; }
+    total++; if (ok) dedans++;
+    if (total >= 66) { arreterEcoute(); fin(Math.round(dedans / total * 100), cents); } }); }
+/* Placement rythmique : un worklet repère les attaques au micro, on les compare aux clics. */
+const CODE_ATTAQUES = `class A extends AudioWorkletProcessor{constructor(){super();this.l=0;this.r=0;this.d=0}process(i){const x=i[0][0];if(!x)return true;let e=0;for(let k=0;k<x.length;k++)e+=x[k]*x[k];e=Math.sqrt(e/x.length);
+this.l+=(e-this.l)*.02;this.r=e>this.r?e:this.r*.9;if(this.r>.02&&this.r>this.l*3.2&&currentTime-this.d>.14){this.d=currentTime;this.port.postMessage({t:currentTime,n:this.r})}return true}}registerProcessor("attaques",A)`;
+let noeudA = null;
+async function attaques(fn) { const c = AC(); if (!c.audioWorklet) throw new Error("worklet");
+  if (!attaques.pret) { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([CODE_ATTAQUES], { type: "application/javascript" }))); attaques.pret = true; }
+  noeudA = new AudioWorkletNode(c, "attaques"); noeudA.port.onmessage = e => fn(e.data); Micro.src.connect(noeudA); }
+function finAttaques() { try { Micro.src.disconnect(noeudA); } catch {} noeudA = null; }
+async function mesurerRythme(qui, calib) {
+  if (!(await micro())) return; const c = chanson(P[qui].song), res = $("#r-res"), hits = [];
+  try { await attaques(h => hits.push(h)); } catch { return dire("Ce navigateur ne permet pas cette mesure."); }
+  Metro.arreter(); Metro.regler(calib ? 90 : c.bpm, calib ? "4/4" : c.sig); const S = SIGS[Metro.sig], temps = calib ? 8 : S.n / S.div * 4, intro = calib ? 0 : S.n;
+  res.textContent = calib ? "Pose le téléphone, ne fais aucun bruit, laisse-le cliquer…" : "Une mesure pour rien, puis à toi…"; Metro.demarrer();
+  const total = intro + temps * S.div;
+  await new Promise(r => { const h = setInterval(() => { if (Metro.i >= total + 1 || !Metro.actif) { clearInterval(h); r(); } }, 50); });
+  await new Promise(r => setTimeout(r, 350)); const tics = Metro.tics.slice(intro, total).filter(t => t.k % S.div === 0); Metro.arreter(); finAttaques(); Micro.off();
+  const sys = (ctx.outputLatency || 0) + (ctx.baseLatency || 0), lat = mem.get("lat", null) ?? sys, demi = Metro.pas() * S.div / 2;
+  if (calib) { const d = tics.map(t => { const h = hits.find(x => x.t - t.t > -.02 && x.t - t.t < .35); return h ? h.t - t.t : null; }).filter(x => x !== null).sort((a, b) => a - b);
+    if (d.length < 5) return res.textContent = "Je n'entends pas le clic : monte le volume, retire les écouteurs et recommence.";
+    mem.set("lat", d[d.length >> 1]); return res.textContent = `Calibré : ${Math.round(d[d.length >> 1] * 1000)} ms de latence sur ce téléphone.`; }
+  const ecarts = tics.map(t => { const h = hits.filter(x => Math.abs(x.t - lat - t.t) < demi * .9 && !(Math.abs(x.t - lat - t.t) < .025 && x.n < .06)).sort((a, b) => Math.abs(a.t - lat - t.t) - Math.abs(b.t - lat - t.t))[0]; return h ? (h.t - lat - t.t) * 1000 : null; });
+  const ok = ecarts.filter(x => x !== null);
+  $("#frappes").innerHTML = `<path d="M0 45H600" stroke="#c8a45c" stroke-width="1"/><rect x="0" y="33" width="600" height="24" fill="rgba(200,164,92,.12)"/>` + ecarts.map((e, i) => { const x = 20 + i * 560 / Math.max(1, ecarts.length - 1); return e === null ? `<text x="${x}" y="50" font-size="14" text-anchor="middle" fill="#a497aa">·</text>` : `<circle cx="${x}" cy="${Math.max(6, Math.min(84, 45 + e * .4))}" r="6" fill="${Math.abs(e) <= 30 ? "#9fd39a" : "#d9796a"}"/>`; }).join("");
+  if (ok.length < 4) return res.textContent = "Trop peu d'attaques entendues. Rapproche le micro et marque bien chaque temps.";
+  const moy = ok.reduce((a, b) => a + b, 0) / ok.length, disp = Math.sqrt(ok.reduce((a, b) => a + (b - moy) ** 2, 0) / ok.length);
+  res.innerHTML = `<b style="color:var(--ivoire)">${Math.abs(moy) < 15 ? "Dans le temps" : moy < 0 ? `En avance de ${Math.round(-moy)} ms` : `En retard de ${Math.round(moy)} ms`}</b>, régularité ± ${Math.round(disp)} ms, ${ok.length} temps sur ${ecarts.length} entendus. <br>Points au-dessus de la ligne : en avance. En dessous : en retard. ${disp < 25 ? "Très régulier." : disp < 45 ? "Correct, vise ± 25 ms." : "Irrégulier : ralentis le tempo."}`;
+}
+
+$("#atelier").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return; const zone = e.target.closest("#o-chant,#o-guitare"), qui = zone ? zone.id.slice(2) : null, d = b.dataset;
+  if (d.o) return location.hash = "#atelier/" + d.o;
+  if (!qui) return;
+  if (d.song) { P[qui].song = d.song; peindrePrep(qui); } else if (d.mode) { P[qui].mode = d.mode; peindrePrep(qui); }
+  else if (d.ech === "go") lancerEtape(qui, 0); else if (d.ech === "suiv") lancerEtape(qui, ech ? ech.i + 1 : 0);
+  else if (d.cible) { if (!(await micro())) return; const m = +d.cible; jouer(m, 1.4); $$("#j-notes button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#j-res").textContent = "Écoute… puis chante et tiens.";
+    setTimeout(() => suivreJustesse(m, (pc, c) => { $("#j-res").innerHTML = `<b style="color:var(--ivoire)">${pc} % du temps juste</b> sur ${note(m)}. ${pc >= 80 ? "Solide." : pc >= 50 ? "Presque : " + (c < 0 ? "tu es plutôt bas." : "tu es plutôt haut.") : "Réécoute la note et reprends plus doucement."}`; }), 1500); }
+  else if (d.acc) { if (await micro()) suivreJustesse(null); }
+  else if (d.ryt) mesurerRythme(qui, d.ryt === "cal");
+  else if (d.vit) { if (d.vit === "stop") return Metro.arreter(); const [de, a] = d.vit.split(",").map(Number), c = chanson(P[qui].song); Metro.arreter(); Metro.regler(de, c.sig); Metro.montee = { a, pas: 4, mes: 4 }; Metro.onTic = () => { const el = $("#vit-bpm"); if (el) el.textContent = Metro.bpm; }; Metro.demarrer(); }
+  else if (d.chg) { const res = $("#chg-res"); let s = 60; b.disabled = true; res.textContent = `${d.chg} : 60 s`; const h = setInterval(() => { res.textContent = `${d.chg} : ${--s} s`; if (s <= 0) { clearInterval(h); b.disabled = false; jouer(81, .4);
+      const n = +prompt("Combien de changements propres ?") || 0, rec = mem.get("chg", {}), best = Math.max(rec[d.chg] || 0, n); rec[d.chg] = best; mem.set("chg", rec); res.textContent = `${d.chg} : ${n} changements. Ton record : ${best}. Vise 30 avant de monter le tempo.`; } }, 1000); }
+});
+$("#atelier").addEventListener("change", async e => { const it = e.target.dataset.item; if (!it) return; const semaine = mardis(1)[0], fait = e.target.checked;
+  prep = prep.filter(r => !(r.personne === moi && r.item === it)); if (fait) prep.push({ semaine, personne: moi, item: it, fait: true }); peindreAccueil();
+  try { fait ? await upsert("duo_prep", "semaine,personne,item", { semaine, personne: moi, item: it, fait: true, maj: new Date().toISOString() }) : await api(`duo_prep?semaine=eq.${semaine}&personne=eq.${moi}&item=eq.${encodeURIComponent(it)}`, { method: "DELETE" }); } catch { rater(); } });
+
+/* ───────── Harmoniste : assistant d'harmonie, idées à deux guitares ───────── */
+const PCS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const W = { src: "sunshine", mel: "Nathalie", type: null, part: mem.get("part", null) };
+const TYPES = [
+  { id: "fins", nom: "Seulement les fins de phrase", iv: [3, 4], deg: 2, court: "L'harmonie n'arrive que sur le dernier mot.",
+    son: "Vous chantez seul ou à l'unisson, et la seconde voix ne se sépare que sur la dernière note de chaque phrase. Peu à apprendre, effet immédiat : la meilleure porte d'entrée." },
+  { id: "octave", nom: "À l'octave", iv: [0, 0], deg: 0, court: "La même mélodie, une octave d'écart.",
+    son: "Les deux voix chantent la même chose à une octave d'écart. Son plein, presque solennel, et aucun frottement possible. Sur toute une chanson cela peut sembler sage : gardez-le pour les refrains ou les phrases fortes." },
+  { id: "sixte_b", nom: "Sixte en dessous", iv: [-9, -8], deg: -5, court: "Aéré, naturel entre voix grave et voix de femme.",
+    son: "La seconde voix suit la mélodie cinq notes plus bas. C'est une tierce retournée : aussi douce, mais plus aérée, et la mélodie reste devant. C'est souvent l'écart naturel entre une basse et une alto." },
+  { id: "tierce_h", nom: "Tierce au-dessus", iv: [3, 4], deg: 2, court: "Le son de duo le plus fondu.",
+    son: "La seconde voix suit la mélodie deux notes plus haut. C'est le son de duo le plus fondu, très chaleureux. Le piège : la voix du dessus attire l'oreille et vole la mélodie, elle doit donc chanter plus doucement." },
+  { id: "tierce_b", nom: "Tierce en dessous", iv: [-4, -3], deg: -2, court: "Fondu aussi, la mélodie reste devant.",
+    son: "La seconde voix suit deux notes plus bas. Même douceur que la tierce au-dessus, mais la mélodie garde la première place. Le piège : dans le grave, deux voix aussi serrées deviennent vite troubles." },
+  { id: "bourdon", nom: "Note tenue", bourdon: true, court: "L'un tient une note, l'autre chante.",
+    son: "L'un tient une seule note, la tonique, pendant que l'autre chante la mélodie. Couleur hypnotique, un peu ancienne. Rien à mémoriser, mais il faut du souffle et une note bien stable." },
+  { id: "reponse", nom: "Question et réponse", reponse: true, court: "Chacun sa phrase, chacun son octave.",
+    son: "Pas d'harmonie simultanée : l'un chante une phrase, l'autre répond ou la reprend. Chacun reste dans son octave confortable. Parfait pour les chansons qui racontent une histoire à deux personnages." }];
+const RELATION = { octave: { "-24": "deux octaves en dessous", "-12": "une octave en dessous", "12": "une octave au-dessus", "24": "deux octaves au-dessus" },
+  tierce_h: { "-24": "une sixte et une octave en dessous", "-12": "une sixte en dessous (la tierce descendue d'une octave)", "0": "une tierce au-dessus", "12": "une dixième au-dessus (tierce plus octave)" },
+  tierce_b: { "-24": "une tierce et deux octaves en dessous", "-12": "une dixième en dessous (tierce plus octave)", "0": "une tierce en dessous", "12": "une sixte au-dessus (la tierce montée d'une octave)" },
+  sixte_b: { "-24": "une sixte et deux octaves en dessous", "-12": "une sixte et une octave en dessous", "0": "une sixte en dessous", "12": "une tierce au-dessus (la sixte montée d'une octave)" } };
+RELATION.fins = RELATION.tierce_h;
+
+function lireXML(txt, nom) {
+  const doc = new DOMParser().parseFromString(txt, "application/xml");
+  if (doc.querySelector("parsererror") || !doc.querySelector("part")) throw new Error("xml");
+  const tx = (el, s) => el.querySelector(s)?.textContent;
+  let best = null;
+  for (const part of doc.querySelectorAll("part")) {
+    let div = 1, fifths = 0, sig = "4/4"; const notes = [], reels = [];
+    for (const me of part.querySelectorAll("measure")) for (const el of me.children) {
+      if (el.tagName === "attributes") { div = +tx(el, "divisions") || div; if (tx(el, "key fifths") != null) fifths = +tx(el, "key fifths"); if (tx(el, "time beats")) sig = tx(el, "time beats") + "/" + tx(el, "time beat-type"); }
+      else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r) continue; const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind");
+        const a = r + (al < 0 ? "♭" : al > 0 ? "♯" : "") + (k?.getAttribute("text") ?? (k?.textContent.startsWith("minor") ? "m" : "")); if (!reels.includes(a)) reels.push(a); }
+      else if (el.tagName === "note") { if (el.querySelector("chord") || el.querySelector("grace")) continue; const v = tx(el, "voice"); if (v && v !== "1") continue;
+        const d = (+tx(el, "duration") || 0) / div, p = el.querySelector("pitch"), m = p ? 12 * (+tx(p, "octave") + 1) + STEP[tx(p, "step")] + (+tx(p, "alter") || 0) : null;
+        if (m !== null && el.querySelector('tie[type="stop"]') && notes.length && notes.at(-1)[0] === m) notes.at(-1)[1] += d; else notes.push([m, d]); } }
+    const h = notes.filter(n => n[0] !== null); if (!h.length) continue;
+    const paroles = part.querySelector("lyric") ? 1 : 0;
+    if (!best || paroles > best.paroles) { const maj = ((fifths * 7) % 12 + 12) % 12, fin = h.at(-1)[0] % 12, mineur = fin === (maj + 9) % 12;
+      best = { paroles, titre: nom, notes, reels, sig: SIGS[sig] ? sig : "4/4", tonique: mineur ? (maj + 9) % 12 : maj, mineur, lo: Math.min(...h.map(n => n[0])), hi: Math.max(...h.map(n => n[0])) }; }
+    if (paroles) break;
+  }
+  if (!best) throw new Error("vide");
+  best.bpm = best.sig === "6/8" ? 56 : 80; return best;
+}
+function sourceW() { if (W.src === "import" && W.part) return W.part; const c = chanson(W.src); return { titre: c.titre, lo: c.amb[0], hi: c.amb[1], tonique: c.tonique, mineur: c.mineur, sig: c.sig, bpm: c.bpm, reels: c.reels, notes: null }; }
+const echelle = s => { const M = (s.mineur ? s.tonique + 3 : s.tonique) % 12; return [0, 2, 4, 5, 7, 9, 11].map(x => (x + M) % 12); };
+const dansEch = (m, e) => e.includes(((m % 12) + 12) % 12);
+function degre(m, k, e) { let n = m; while (!dansEch(n, e)) n--; for (let r = Math.abs(k); r;) { n += Math.sign(k); if (dansEch(n, e)) r--; } return n; }
+const dep = (a, b, [lo, hi]) => Math.max(0, lo - a) + Math.max(0, b - hi);
+function caler(a, b, pl, ks) { let best = null; for (const k of ks) { const d = dep(a + k, b + k, pl); if (!best || d < best.d || (d === best.d && Math.abs(k) < Math.abs(best.k))) best = { k, d }; } return best; }
+function analyse(src, type, t) {
+  const S = W.mel, R = S === "Jean" ? "Nathalie" : "Jean", OCT = [-24, -12, 0, 12];
+  const m = caler(src.lo + t, src.hi + t, plage(S), OCT), mlo = src.lo + t + m.k, mhi = src.hi + t + m.k; let h;
+  if (type.reponse) { const r = caler(src.lo + t, src.hi + t, plage(R), OCT); h = { lo: src.lo + t + r.k, hi: src.hi + t + r.k, d: r.d, k: r.k - m.k }; }
+  else if (type.bourdon) { const [a, b] = plage(R); let n = a + 2; while (((n % 12) + 12) % 12 !== (src.tonique + t + 120) % 12) n++; h = { lo: n, hi: n, d: dep(n, n, [a, b]), k: 0 }; }
+  else { const r = caler(mlo + type.iv[0], mhi + type.iv[1], plage(R), type.id === "octave" ? [-24, -12, 12, 24] : OCT); h = { lo: mlo + type.iv[0] + r.k, hi: mhi + type.iv[1] + r.k, d: r.d, k: r.k }; }
+  return { t, S, R, mlo, mhi, mk: m.k, md: m.d, h, total: m.d + h.d };
+}
+function meilleur(src, type) { const a0 = analyse(src, type, 0); if (!a0.total) return [a0, a0]; let best = a0;
+  for (const t of [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6]) { const a = analyse(src, type, t); if (a.total < best.total) best = a; if (!a.total) break; } return [a0, best]; }
+const tonNom = (s, t) => NOMS[(s.tonique + t + 120) % 12] + (s.mineur ? " mineur" : " majeur");
+
+/* Deux guitares : mêmes accords, formes différentes, registres choisis d'après qui chante. */
+const FACILES = new Set(["C", "D", "E", "G", "A", "Am", "Em", "Dm", "E7", "A7", "D7", "B7", "G7", "C7", "Am7", "Em7", "Dm7", "A5", "E5", "D5"]);
+function formes(reels, capo) { return reels.map(a => { const x = a.match(/^([A-G])([♭♯b#]?)(.*)$/); if (!x) return a; return PCS[(STEP[x[1]] + (x[2] === "♭" || x[2] === "b" ? -1 : x[2] ? 1 : 0) - capo + 120) % 12] + x[3]; }); }
+function capos(reels) { const tous = Array.from({ length: 10 }, (_, c) => { const f = formes(reels, c); return { c, f, s: f.reduce((n, x) => n + (FACILES.has(x) ? 1 : x === "F" || x === "Bm" ? .4 : 0), 0) - c * .05 }; });
+  const g1 = tous.filter(x => x.c <= 5).sort((a, b) => b.s - a.s)[0], g2 = tous.filter(x => x.c >= g1.c + 3 && x.c <= 7).sort((a, b) => b.s - a.s)[0]; return [g1, g2 && g2.s >= reels.length * .75 ? g2 : null]; }
+function ideesGuitares(reels, sig, mel, t = 0) {
+  const R = formes(reels, -t), [g1, g2] = capos(R), six = sig === "6/8", c = x => x.c ? `capo ${x.c}` : "sans capo";
+  return `<p><b>Guitare 1</b>, ${c(g1)} : ${g1.f.join(", ")}. ${six ? "Une basse sur le 1 et le 4, l'accord léger entre les deux." : "Basse puis accord, régulier : c'est elle qui tient le tempo."}</p>
+    <p><b>Guitare 2</b>, ${g2 ? `${c(g2)} : ${g2.f.join(", ")}` : "mêmes formes, mais seulement les trois cordes aiguës"}. ${six ? "Arpège en croches sur les cordes aiguës." : "Arpège ou contretemps étouffés, jamais le même geste que la guitare 1."}${g2 ? " Les mêmes accords joués plus haut sur le manche élargissent le son sans rien ajouter à apprendre." : ""}</p>
+    <p>${mel === "Jean" ? "La mélodie est dans le grave, là où sonnent aussi les basses : la guitare 1 joue doux et laisse de l'air sous la voix de Jean, la guitare 2 apporte l'aigu que personne n'occupe." : "La mélodie est dans le médium, la voix de Nathalie : la guitare 2 tient des notes longues pendant ses phrases et ne brode que dans les silences ; la guitare 1 porte le grave avec Jean."}</p>
+    <p class="dim" style="margin:0">Qui chante la mélodie prend la guitare la plus simple. Accords réels : ${R.join(", ")}.</p>`;
+}
+
+/* Écoute des deux lignes */
+let fil = null;
+function arreterLecture() { sons.forEach(o => { try { o.stop(); } catch {} }); sons.length = 0; clearTimeout(fil); }
+function ecouterDeux(src, type, a) {
+  arreterLecture(); const e = echelle({ ...src, tonique: (src.tonique + a.t + 120) % 12 }), q = 60 / src.bpm / (src.sig === "6/8" ? 1.5 : 1); let t = .1, debut = false;
+  const N = src.notes, fin = i => N[i][1] >= 1.5 || !N[i + 1] || N[i + 1][0] === null;
+  for (let i = 0; i < N.length && t < 18; i++) { const [m, d] = N[i]; if (m === null) { if (debut) t += d * q; continue; } debut = true;
+    const n = m + a.t + a.mk, dur = Math.max(.12, d * q * .96); jouer(n, dur, t, .16);
+    if (!type.reponse && !type.bourdon && (!type.fins || fin(i))) jouer((type.deg ? degre(n, type.deg, e) : n) + a.h.k, dur, t, .15);
+    t += d * q; }
+  if (type.bourdon) for (let x = .1; x < t; x += 4) jouer(a.h.lo, Math.min(4, t - x), x, .13);
+  fil = setTimeout(arreterLecture, (t + .5) * 1000);
+}
+
+function peindreWiz() {
+  const src = sourceW(), z = $("#wiz"), verd = ty => { const [a0, b] = meilleur(src, ty); return !a0.total ? "ok" : !b.total ? "bof" : "ko"; };
+  let h = `<p class="chapo" style="margin-bottom:6px">Trois questions, et je te dis ce que chaque harmonie donnerait avec vos deux voix.</p>
+    <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
+    ${W.part ? `<button data-w-src="import" aria-pressed="${W.src === "import"}">${esc(W.part.titre)}</button>` : ""}<button data-w-imp="1">Importer une partition</button></div>
+    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}.` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
+    <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${p}</button>`).join("")}</div>
+    <p class="wpas">3. Quelle harmonie tenter ?</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
+  const ty = TYPES.find(x => x.id === W.type);
+  if (ty) { const [a0, b] = meilleur(src, ty), a = a0.total ? b : a0, v = verd(ty), R = a.R, S = a.S, rel = ty.reponse ? "la même mélodie, à son tour" : ty.bourdon ? `un ${note(a.h.lo)} tenu` : RELATION[ty.id][a.h.k];
+    const trop = (lo, hi, p) => { const [x, y] = plage(p); return hi > y ? `trop haut de ${hi - y} demi-ton${hi - y > 1 ? "s" : ""}` : lo < x ? `trop bas de ${x - lo} demi-ton${x - lo > 1 ? "s" : ""}` : ""; };
+    const autres = TYPES.filter(x => x !== ty && verd(x) === "ok").map(x => x.nom.toLowerCase());
+    h += `<div class="bloc" id="w-res" style="margin-top:18px"><h3>${ty.nom}</h3>
+      <p class="verdict ${v}">${v === "ok" ? "Ça tient dans vos deux voix." : v === "bof" ? "Ça tient, à condition de changer de ton." : "Ça dépasse, même en transposant."}</p>
+      <p>${ty.son}</p>
+      <p><b class="${cl(S)}">${S}</b> chante la mélodie de ${note(a.mlo)} à ${note(a.mhi)}${trop(a.mlo, a.mhi, S) ? ` <span class="ko">(${trop(a.mlo, a.mhi, S)})</span>` : ""}.<br>
+      <b class="${cl(R)}">${R}</b> chante ${rel}${ty.bourdon ? "" : `, de ${note(a.h.lo)} à ${note(a.h.hi)}`}${trop(a.h.lo, a.h.hi, R) ? ` <span class="ko">(${trop(a.h.lo, a.h.hi, R)})</span>` : ""}.</p>
+      ${a.t ? `<p><b>Ton conseillé : ${tonNom(src, a.t)}</b>, soit ${Math.abs(a.t)} demi-ton${Math.abs(a.t) > 1 ? "s" : ""} plus ${a.t > 0 ? "haut" : "bas"} que l'original${a0.total ? ` (dans le ton d'origine, on dépasse de ${a0.total} demi-ton${a0.total > 1 ? "s" : ""} au total)` : ""}.</p>` : `<p class="dim">Dans le ton d'origine, ${tonNom(src, 0)}.</p>`}
+      ${v === "ko" ? `<p>Chantez cette harmonie seulement sur les passages qui tiennent, ou essayez plutôt : ${autres.length ? autres.join(", ") : "question et réponse"}.</p>` : ""}
+      ${src.mineur && ty.deg ? `<p class="dim">En mineur, quand la guitare joue l'accord majeur qui ramène à la tonique, une note de la seconde voix monte d'un demi-ton : si ça frotte à cet endroit, c'est elle.</p>` : ""}
+      ${src.notes && !ty.reponse ? `<div class="ligne"><button class="plein" data-w-play="1">Écouter le début à deux voix</button><button data-w-play="0">Arrêter</button></div><p class="dim" style="margin:8px 0 0">Son de piano simple, pour juger l'écart entre les voix, pas le rendu final.</p>` : ""}
+      </div><div class="bloc n"><h3>À deux guitares${a.t ? `, en ${tonNom(src, a.t)}` : ""}</h3>${src.reels?.length ? ideesGuitares(src.reels, src.sig, S, a.t) : `<p class="dim" style="margin:0">Cette partition ne contient pas d'accords : je ne peux pas proposer de formes.</p>`}</div>`; }
+  z.innerHTML = h;
+}
+$("#o-harmo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.wSrc) { W.src = d.wSrc; arreterLecture(); peindreWiz(); } else if (d.wMel) { W.mel = d.wMel; arreterLecture(); peindreWiz(); }
+  else if (d.wType) { W.type = d.wType; arreterLecture(); peindreWiz(); $("#w-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (d.wImp) $("#w-fichier").click();
+  else if (d.wPlay === "0") arreterLecture();
+  else if (d.wPlay) { const src = sourceW(), ty = TYPES.find(x => x.id === W.type), [a0, bst] = meilleur(src, ty); ecouterDeux(src, ty, a0.total ? bst : a0); } });
+$("#w-fichier").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; e.target.value = "";
+  if (/\.mxl$/i.test(f.name)) return dire("Fichier .mxl compressé : exporte plutôt en MusicXML non compressé (.musicxml ou .xml).");
+  try { W.part = lireXML(await f.text(), f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")); W.src = "import"; mem.set("part", W.part); peindreWiz(); dire("Partition importée sur cet appareil."); }
+  catch { dire("Je n'arrive pas à lire ce fichier. Il me faut du MusicXML avec une ligne de chant."); } });
+
+/* ───────── Navigation ───────── */
+function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreVoix(); }
+function router() {
+  const [vue, outil] = (location.hash.slice(1) || "scene").split("/"), v = document.getElementById(vue) ? vue : "scene";
+  arreterEcoute(); stopEchauf(); if (Micro.an && T.etape && v !== "voix") { Micro.off(); T.etape = 0; }
+  $$("section.vue").forEach(s => s.classList.toggle("on", s.id === v)); $$("nav.bas a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+  if (v === "atelier") { const o = ["metro", "chant", "guitare", "harmo"].includes(outil) ? outil : "metro";
+    $$("#atelier .onglets[role] button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === o)); $$(".outil").forEach(z => z.classList.toggle("on", z.id === "o-" + o));
+    if (o === "chant" || o === "guitare") peindrePrep(o); if (o === "harmo") peindreWiz(); else arreterLecture(); if (o !== "metro" && Metro.actif && !Metro.montee) Metro.arreter(); }
+  else if (Metro.actif) Metro.arreter();
+  if (v === "voix") peindreVoix();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", router);
+$("#qui").addEventListener("click", e => { const m = e.target.dataset.moi; if (!m) return; moi = m; mem.set("moi", m); $("#qui").classList.remove("on"); peindreTout(); router(); });
+$("#changer").addEventListener("click", () => $("#qui").classList.add("on"));
+const img = new Image(); img.onload = () => { $("#affiche .photo").style.backgroundImage = "url(scene.jpg)"; $("#affiche").classList.add("photo-ok"); }; img.src = "scene.jpg";
+
+(async () => {
+  if (!moi) $("#qui").classList.add("on");
+  peindreMetro(); peindreTout(); router();
+  try { await charger(); peindreTout(); if ($("#atelier").classList.contains("on")) router(); } catch { dire("Impossible de charger l'agenda et les messages. Les outils marchent quand même."); }
+})();
+</script>
+</body>
+</html>
