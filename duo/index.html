@@ -256,6 +256,12 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
   .fm-d button{color:#000;min-height:7mm;font-size:15pt} .fm-d .v{color:#999;opacity:1}
   #bulle,#toast{display:none!important}
 }
+.enr{border-top:1px solid var(--trait);padding:12px 0}
+.enr b{font-family:var(--titre);font-size:20px;font-weight:500}
+.enr audio{width:100%;height:40px;margin:8px 0 4px;display:block}
+.enr-j{font-family:var(--titre);font-style:italic;font-size:22px;color:var(--ambre);margin:18px 0 0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ambre) 50%),linear-gradient(135deg,var(--ambre) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select option{color:#1b1310}
 .wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
 #frappes{width:100%;height:90px;display:block;margin:10px 0}
 @media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
@@ -274,6 +280,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
     <div class="rang" id="acc-rdv"></div>
     <div class="rang"><h3>Au programme <a href="#chansons">Tout voir</a></h3><div id="acc-prog"></div></div>
     <div class="rang"><h3>Aux valves <a href="#agenda">Écrire un mot</a></h3><div id="acc-valve"></div></div>
+    <div class="rang" id="acc-enr-z" hidden><h3>À réécouter <a href="#agenda">Tous</a></h3><div id="acc-enr"></div></div>
     <div class="rang"><h3><span>Prêts pour mardi ?<button class="aide" data-aide="liste" aria-label="Explication">?</button></span> <a href="#atelier/chant">Préparer</a></h3><div id="acc-prep"></div></div>
     <p class="dim" style="margin-top:8px">Tu es <b id="moi-nom"></b>. <button class="discret" id="changer">Changer</button> <button class="discret" id="visite">Visite guidée</button></p>
   </div>
@@ -305,6 +312,20 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
     <div class="ligne"><input type="date" id="a-jour" style="flex:1 1 150px"><input type="time" id="a-heure" value="18:00" style="flex:1 1 110px"></div>
     <p style="margin-top:12px"><button id="a-ok">Ajouter</button></p>
   </div>
+  <h3 style="margin-top:28px">Les enregistrements<button class="aide" data-aide="enr" aria-label="Explication">?</button></h3>
+  <p class="dim">Enregistre avec ton téléphone comme d'habitude, puis ajoute le fichier ici pour le réécouter à deux.</p>
+  <p><button class="plein" id="r-choisir">Ajouter un enregistrement</button><input type="file" id="r-fichier" accept="audio/*,video/3gpp,.m4a,.amr,.3gp,.mp3,.wav,.ogg,.aac" hidden></p>
+  <div class="bloc" id="r-form" hidden>
+    <h3>Ranger l'enregistrement</h3>
+    <label for="r-chanson">Chanson</label><select id="r-chanson"></select>
+    <div id="r-autre-z" hidden><label for="r-autre">Titre</label><input id="r-autre" maxlength="80" autocomplete="off"></div>
+    <label for="r-jour">Date de l'enregistrement</label><input type="date" id="r-jour">
+    <label for="r-note">Note (facultatif)</label><input id="r-note" maxlength="300" placeholder="Première prise à deux voix">
+    <p class="dim" style="margin:12px 0 4px">Il s'appellera</p><p style="font-family:var(--titre);font-size:19px;word-break:break-all;margin:0 0 10px" id="r-nom"></p>
+    <div class="barre" id="r-barre-z" hidden><i id="r-barre"></i></div>
+    <p class="ligne" style="margin-top:12px"><button class="plein" id="r-ok">Envoyer</button><button id="r-non">Annuler</button></p>
+  </div>
+  <div id="enrs"></div>
   <h3 style="margin-top:28px">Les valves<button class="aide" data-aide="valves" aria-label="Explication">?</button></h3>
   <p class="dim">Un mot pour l'autre : une idée, un empêchement, un lien.</p>
   <textarea id="v-texte" maxlength="800" placeholder="Écris ton mot"></textarea>
@@ -444,12 +465,13 @@ function mardis(n) { const d = auj(); d.setDate(d.getDate() + ((2 - d.getDay() +
 function dans(j) { const n = Math.round((deIso(j) - auj()) / 864e5); return n === 0 ? "ce soir" : n === 1 ? "demain" : `dans ${n} jours`; }
 
 /* ───────── Données partagées ───────── */
-let agenda = {}, valve = [], suggs = [], avis = {}, prep = [];
+let agenda = {}, valve = [], suggs = [], avis = {}, prep = [], enrs = [];
 async function charger() {
   const t = iso(auj());
-  const [a, v, s, av, te, pr] = await Promise.all([
+  const [a, v, s, av, te, pr, en] = await Promise.all([
     api(`duo_agenda?jour=gte.${t}&order=jour`), api("duo_valve?order=cree_le.desc&limit=40"), api("duo_suggestions?order=cree_le.desc"),
-    api("duo_avis?select=chanson,personne,avis"), api("duo_tessitures"), api(`duo_prep?semaine=eq.${mardis(1)[0]}`)]);
+    api("duo_avis?select=chanson,personne,avis"), api("duo_tessitures"), api(`duo_prep?semaine=eq.${mardis(1)[0]}`), api("duo_enregistrements?order=jour.desc,cree_le.desc&limit=120").catch(() => [])]);
+  enrs = en;
   agenda = Object.fromEntries(a.map(r => [r.jour, r])); valve = v; suggs = s; prep = pr;
   avis = {}; av.forEach(r => avis[r.chanson + "\u0001" + r.personne] = r.avis);
   mesures = Object.fromEntries(te.map(r => [r.personne, r]));
@@ -567,6 +589,43 @@ document.addEventListener("click", async e => {
 $("#a-ok").addEventListener("click", () => { const j = $("#a-jour").value; if (!j) return dire("Choisis une date."); if (j < iso(auj())) return dire("Cette date est passée."); majRdv(j, { heure: $("#a-heure").value || "18:00", annule: false }); $("#a-jour").value = ""; });
 $("#v-ok").addEventListener("click", async () => { const texte = $("#v-texte").value.trim(); if (!texte) return;
   try { const r = await api("duo_valve", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ auteur: moi, texte }) }); valve.unshift(r[0]); $("#v-texte").value = ""; peindreTout(); dire("Épinglé."); } catch { rater(); } });
+
+/* ───────── Enregistrements de session ───────── */
+const STO = "https://hifqtzxhmboxbruraiab.supabase.co/storage/v1/object/", SEAU = "duo-enregistrements";
+const slug = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "Enregistrement";
+const EXT = { "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/m4a": "m4a", "audio/mpeg": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/ogg": "ogg", "audio/3gpp": "3gp", "video/3gpp": "3gp", "audio/amr": "amr", "audio/aac": "aac", "audio/webm": "webm", "video/mp4": "m4a" };
+const MIME = { m4a: "audio/mp4", mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", "3gp": "video/3gpp", amr: "audio/amr", aac: "audio/aac", webm: "audio/webm" };
+const R = { f: null };
+const rTitre = () => $("#r-chanson").value === "autre" ? $("#r-autre").value.trim() || "Autre" : $("#r-chanson").value;
+const rExt = () => { const e = (R.f.name.match(/\.([A-Za-z0-9]{2,4})$/) || [])[1]; return (e && MIME[e.toLowerCase()] ? e.toLowerCase() : EXT[R.f.type]) || "m4a"; };
+function rVersion(titre, jour) { return 1 + enrs.filter(e => e.chanson === titre && e.jour === jour).reduce((m, e) => Math.max(m, +(e.chemin.match(/_v(\d+)\./) || [0, 0])[1]), 0); }
+const rNom = (v) => `${slug(rTitre())}_${$("#r-jour").value}_v${v || rVersion(rTitre(), $("#r-jour").value)}.${rExt()}`;
+const rMaj = () => { $("#r-autre-z").hidden = $("#r-chanson").value !== "autre"; if (R.f && $("#r-jour").value) $("#r-nom").textContent = rNom(); };
+$("#r-chanson").innerHTML = CHANSONS.map(c => `<option>${esc(c.titre)}</option>`).join("") + `<option>Séance entière</option><option value="autre">Autre chanson</option>`;
+$("#r-choisir").addEventListener("click", () => $("#r-fichier").click());
+$("#r-fichier").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.size > 50 * 1048576) return dire(`Ce fichier pèse ${Math.round(f.size / 1048576)} Mo, la limite est de 50. Enregistre plutôt une prise par chanson.`);
+  R.f = f; $("#r-jour").value = iso(new Date(f.lastModified || Date.now())); $("#r-note").value = ""; $("#r-barre-z").hidden = true; $("#r-ok").disabled = false; $("#r-form").hidden = false; rMaj(); $("#r-form").scrollIntoView({ block: "center", behavior: "smooth" }); });
+["r-chanson", "r-autre", "r-jour"].forEach(i => $("#" + i).addEventListener("input", rMaj));
+$("#r-non").addEventListener("click", () => { R.f = null; $("#r-form").hidden = true; });
+function rEnvoyer(nom) { return new Promise((ok, non) => { const x = new XMLHttpRequest(); x.open("POST", STO + SEAU + "/" + encodeURIComponent(nom));
+  x.setRequestHeader("apikey", CLE); x.setRequestHeader("Authorization", "Bearer " + CLE); x.setRequestHeader("Content-Type", MIME[rExt()] || R.f.type || "audio/mp4"); x.setRequestHeader("x-upsert", "false");
+  x.upload.onprogress = e => { if (e.lengthComputable) $("#r-barre").style.width = e.loaded / e.total * 100 + "%"; };
+  x.onload = () => x.status < 300 ? ok() : non(x.status === 409 || /exist|Duplicate/i.test(x.responseText) ? "existe" : x.status); x.onerror = () => non("reseau"); x.send(R.f); }); }
+$("#r-ok").addEventListener("click", async () => { if (!R.f || !$("#r-jour").value) return dire("Indique la date."); const titre = rTitre(), jour = $("#r-jour").value; let v = rVersion(titre, jour), nom = rNom(v);
+  $("#r-ok").disabled = true; $("#r-barre-z").hidden = false; $("#r-barre").style.width = "0";
+  try { try { await rEnvoyer(nom); } catch (e) { if (e !== "existe") throw e; nom = rNom(++v); await rEnvoyer(nom); }
+    const r = await api("duo_enregistrements", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ chemin: nom, jour, chanson: titre, note: $("#r-note").value.trim() || null, auteur: moi, taille: R.f.size }) });
+    enrs.unshift(r[0]); enrs.sort((a, b) => b.jour.localeCompare(a.jour) || b.cree_le.localeCompare(a.cree_le)); R.f = null; $("#r-form").hidden = true; peindreEnrs(); peindreAccueil(); dire(`Rangé : ${nom}`); }
+  catch (e) { $("#r-ok").disabled = false; dire(e === "reseau" ? "Envoi interrompu. Vérifie ta connexion et réessaie." : e === 413 ? "Fichier trop lourd pour être envoyé." : "L'envoi a échoué. Réessaie dans un instant."); } });
+const rUrl = e => STO + "public/" + SEAU + "/" + encodeURIComponent(e.chemin);
+function ligneEnr(e) { const v = (e.chemin.match(/_v(\d+)\./) || [0, 1])[1];
+  return `<div class="enr"><b>${esc(e.chanson || "Enregistrement")}</b> <span class="pastille">prise ${v}</span><p class="dim" style="margin:2px 0 0">Ajoutée par <span class="${cl(e.auteur)}">${nom(e.auteur)}</span>${e.taille ? `, ${(e.taille / 1048576).toFixed(1).replace(".", ",")} Mo` : ""}${e.note ? ` : « ${esc(e.note)} »` : ""}</p>
+    <audio controls preload="none" src="${esc(rUrl(e))}"></audio><div class="ligne"><a class="btn" href="${esc(rUrl(e))}?download=${encodeURIComponent(e.chemin)}">Télécharger</a><small style="word-break:break-all;flex:1">${esc(e.chemin)}</small>${e.auteur === moi ? `<button class="discret" data-suppr-e="${e.id}">Retirer</button>` : ""}</div></div>`; }
+function peindreEnrs() { let j = ""; $("#enrs").innerHTML = enrs.length ? enrs.map(e => { const d = deIso(e.jour), t = e.jour !== j ? `<p class="enr-j">${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}</p>` : ""; j = e.jour; return t + ligneEnr(e); }).join("") : `<p class="vide">Aucun enregistrement pour l'instant.</p>`;
+  $("#acc-enr-z").hidden = !enrs.length; if (enrs.length) { const e = enrs[0], d = deIso(e.jour); $("#acc-enr").innerHTML = `<p style="margin:0"><span style="font-family:var(--titre);font-size:21px;font-style:italic">${esc(e.chanson || "Enregistrement")}</span> <small>${d.getDate()} ${MOIS[d.getMonth()]}, prise ${(e.chemin.match(/_v(\d+)\./) || [0, 1])[1]}</small></p><audio controls preload="none" src="${esc(rUrl(e))}" style="width:100%;height:40px;margin-top:6px"></audio>`; } }
+document.addEventListener("click", async ev => { const b = ev.target.closest("[data-suppr-e]"); if (!b) return; const e = enrs.find(x => x.id === b.dataset.supprE); if (!e || !confirm(`Retirer ${e.chemin} ? Le fichier sera effacé pour vous deux.`)) return;
+  try { await fetch(STO + SEAU + "/" + encodeURIComponent(e.chemin), { method: "DELETE", headers: { apikey: CLE, Authorization: "Bearer " + CLE } }); await api(`duo_enregistrements?id=eq.${e.id}`, { method: "DELETE" }); enrs = enrs.filter(x => x !== e); peindreEnrs(); peindreAccueil(); } catch { rater(); } });
 
 /* ───────── Son : synthé, micro, hauteur ───────── */
 let ctx; const sons = [];
@@ -1098,6 +1157,7 @@ const AIDES = {
   musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Télécharge-le depuis le dossier des partitions, puis importe-le : il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
   harmonie: ["Les verdicts", "« Tient tel quel » : les deux lignes restent dans vos tessitures. « Tient en transposant » : il faut changer de ton. « Dépasse » : une des voix sortirait de son confort."],
   feuille: ["Lire la feuille", "Chaque mesure est une grille de temps : ce qui est aligné tombe ensemble. Une pastille qui s'étire est une syllabe tenue. Le drapeau dit où la phrase entre. Touche le numéro pour boucler la mesure, le nom pour changer qui chante, une flèche pour changer le geste (bas, haut, étouffé, rien)."],
+  enr: ["Les enregistrements", "Le fichier est rangé sous le nom de la chanson, la date et un numéro de prise : v1, v2, v3… Vous pouvez tous les deux l'écouter et le télécharger. Limite : 50 Mo par fichier, donc plutôt une prise par chanson qu'une séance entière."],
   ton: ["Changer de ton", "Toute la chanson est jouée plus haut ou plus bas pour convenir aux voix. Les accords proposés pour les guitares en tiennent compte."] };
 const aide = k => `<button class="aide" data-aide="${k}" aria-label="Explication : ${AIDES[k][0]}">?</button>`;
 const bulle = document.createElement("div"); bulle.id = "bulle"; bulle.setAttribute("role", "tooltip"); document.body.appendChild(bulle);
@@ -1143,7 +1203,7 @@ function tourFin() { tour.i = -1; mem.set("tour", 1); ["voile", "cadre", "carte"
 $("#visite").addEventListener("click", () => tourAller(0));
 
 /* ───────── Navigation ───────── */
-function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreVoix(); }
+function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreEnrs(); peindreVoix(); }
 function router() {
   const [vue, outil] = (location.hash.slice(1) || "scene").split("/"), v = document.getElementById(vue) ? vue : "scene";
   fermerExo(); arreterEcoute(); stopEchauf(); if (Micro.an && T.etape && v !== "voix") { Micro.off(); T.etape = 0; }
