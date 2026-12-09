@@ -38,7 +38,7 @@ section.vue.on{display:block}
 .affiche{position:relative;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 26px;overflow:hidden;
   background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(59,21,30,.35) 45%,transparent 70%),var(--nuit)}
 .affiche{min-height:88svh}
-.affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:0;transition:opacity 1.2s}
+.affiche .photo{position:absolute;z-index:0;inset:0;background-size:cover;background-position:center top;opacity:0;transition:opacity 1.2s}
 .affiche.photo-ok .photo{opacity:1}
 .affiche.photo-ok::before{display:none}
 .affiche::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:86%;transform-origin:50% 0;
