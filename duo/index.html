@@ -323,13 +323,13 @@ let mesures = {};   // personne -> {grave, aigu, maj}
 const plage = p => mesures[p] ? [mesures[p].grave, mesures[p].aigu] : TESS[p].confort;
 
 const CHANSONS = [
-  { id: "sunshine", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
+  { id: "sunshine", pdf: "1K7pBC2lbvt28zDSu3w6Rs5HH2Y_6OgoK", xml: "1BkukDS3z-alCKeyHbHR6Cf1LfK6LU9n6", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
     accords: ["Am7", "Em", "Em7", "Dm7"], reels: ["Am7", "Em", "Em7", "Dm7"], amb: [52, 67], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
     grilles: [["Les deux premières phrases", ["Am7  Em", "Am7", "Am7  Em", "Am7"]], ["« And she's always gone too long… »", ["Em7", "Dm7", "Am7  Em", "Am7"]]],
     voix: "Noël chante la mélodie dans le grave (mi2 à sol3 : la partition monte au sol sur « leave the young thing alone »). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
     conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare s'y tait : la partition les note sans accord, sur cinq mesures.",
     travail: "La descente de « anytime she goes away » : la chanter lentement jusqu'au la, sans laisser tomber la note." },
-  { id: "roses", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
+  { id: "roses", pdf: "1MdhMX-KftdIwN3ZAY9BGiSM817ZEX-Rq", xml: "1-b6Bf8rnWijn3mO2TcRAkFG0UPJyURKA", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
     accords: ["Em", "Am", "G", "B7", "D"], reels: ["Gm", "Cm", "F", "B♭", "D"], amb: [55, 63], tonique: 7, mineur: true, gamme: [7, 10, 0, 2, 3], depart: { Jean: 43, Nathalie: 55 },
     grilles: [["Refrain (formes au capo 3)", ["Em", "Am  Em", "Em", "G", "B7", "Em", "Am  Em", "Em", "Em  D", "Em"]], ["Couplet, quatre fois", ["Em", "G", "Am", "B7"]]],
     voix: "Lui raconte dans le grave, elle répond. Le refrain revient à Nathalie ; la mélodie tient sur huit demi-tons, de sol à mi♭.",
@@ -412,7 +412,8 @@ function ficheChanson(c, pour) {
     <div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi] ?? c.depart.Jean)}</button><button data-depart="${c.id}" data-qui="${autre()}">Celle de ${nom(autre())}</button>${aide("depart")}</div>` : ""}
     ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
     <div class="ligne" style="margin-top:14px"><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a></div></div>`;
+    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a>
+    ${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
 }
 function peindreChansons() {
   $("#encours").innerHTML = CHANSONS.map(c => ficheChanson(c)).join("");
