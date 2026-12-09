@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a120c">
+<meta name="robots" content="noindex">
+<title>Les petits chanteurs à la croix de bois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=UnifrakturCook:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Un club de jazz après la fermeture : velours prune, laiton, une seule poursuite allumée.
+   La poursuite (le cône de lumière de l'accueil) est le seul effet ; tout le reste se tait. */
+:root{
+  --nuit:#1a120c; --velours:#271b12; --rideau:#3a2616; --laiton:#d9a441; --ambre:#f1cf7a;
+  --ivoire:#f4ead2; --fumee:#b5a58e; --trait:rgba(217,164,65,.28); --rose:#e6a3ae; --non:#d9796a;
+  --titre:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif; --texte:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--ivoire);font-family:var(--texte);font-size:17px;line-height:1.5;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--titre);font-weight:500;margin:0;line-height:1.1}
+h2{font-size:30px;font-style:italic;margin-bottom:4px}
+h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ambre)}
+small,.dim{color:var(--fumee);font-size:14.5px}
+main{max-width:620px;margin:0 auto}
+section.vue{display:none;padding:26px 18px 30px}
+section.vue.on{display:block}
+.chapo{color:var(--fumee);margin-bottom:22px;max-width:34em}
+
+/* Accueil : l'affiche */
+#scene{padding:0}
+.affiche{position:relative;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 26px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 108%,var(--rideau) 0%,rgba(58,38,22,.35) 45%,transparent 70%),var(--nuit)}
+.affiche{min-height:88svh}
+.affiche .photo{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:0;transition:opacity 1.2s}
+.affiche.photo-ok .photo{opacity:1}
+.affiche.photo-ok::before{display:none}
+.affiche::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:86%;transform-origin:50% 0;
+  clip-path:polygon(47% 0,53% 0,96% 100%,4% 100%);background:linear-gradient(180deg,rgba(242,207,142,.42),rgba(242,207,142,.10) 70%,rgba(242,207,142,0));
+  filter:blur(7px);animation:poursuite 1.6s ease-out both;pointer-events:none}
+.affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,12,0) 0%,rgba(26,18,12,0) 55%,rgba(26,18,12,.8) 84%,var(--nuit) 100%);pointer-events:none}
+@keyframes poursuite{from{opacity:0;transform:rotate(-16deg)}to{opacity:1;transform:rotate(0)}}
+.affiche>*{position:relative;z-index:1}
+.affiche h1{font-size:clamp(58px,19vw,104px);font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:.88}
+.affiche h1 span{display:block}
+.affiche h1 .et{font-size:.42em;font-style:normal;color:var(--laiton);margin:.08em 0 .02em .12em}
+.affiche h1 .b{padding-left:.5em}
+.bill{margin-top:22px;border-top:1px solid var(--trait);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.bill b{font-family:var(--titre);font-size:22px;font-weight:500}
+.bill span{white-space:nowrap}
+.bill span{color:var(--ambre)}
+.sous{padding:8px 18px 20px}
+.rang{border-top:1px solid var(--trait);padding:16px 0}
+.rang:first-child{border-top:0}
+.rang h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rang h3 a{font-family:var(--texte);font-size:15px;text-decoration:none}
+
+/* Éléments communs */
+button,.btn{font:inherit;font-weight:500;color:var(--ivoire);background:transparent;border:1px solid var(--trait);border-radius:999px;
+  padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.plein,.btn.plein{background:var(--laiton);border-color:var(--laiton);color:#1b1310;font-weight:600}
+button[aria-pressed="true"]{background:var(--laiton);border-color:var(--laiton);color:#1b1310}
+button.non[aria-pressed="true"]{background:var(--non);border-color:var(--non)}
+button.discret{border:0;padding:8px 10px;min-height:40px;color:var(--fumee)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--ambre);outline-offset:3px}
+input,textarea,select{font:inherit;color:var(--ivoire);background:rgba(255,255,255,.05);border:1px solid var(--trait);border-radius:6px;padding:11px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:14.5px;color:var(--fumee);margin:10px 0 4px}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ligne.espace{justify-content:space-between}
+.bloc{background:var(--velours);border-radius:4px;padding:18px 16px;margin:0 0 14px;border-left:2px solid var(--laiton)}
+.bloc.n{border-left-color:var(--rose)}
+.vide{color:var(--fumee);font-style:italic;padding:8px 0}
+.pastille{display:inline-block;font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--trait);color:var(--ambre)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ivoire);color:#1b1310;
+  padding:10px 16px;border-radius:8px;font-size:15px;z-index:40;display:none;max-width:88vw}
+
+/* Barre du bas */
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(26,18,12,.94);backdrop-filter:blur(10px);border-top:1px solid var(--trait);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bas a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;color:var(--fumee);text-decoration:none;font-size:12.5px}
+nav.bas a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav.bas a.on{color:var(--ambre)}
+
+/* Qui es-tu */
+#qui{position:fixed;inset:0;z-index:50;background:rgba(26,18,12,.96);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#qui.on{display:flex}
+#qui h2{font-size:40px;margin-bottom:22px}
+#qui button{font-family:var(--titre);font-style:italic;font-size:30px;padding:14px 30px;margin:6px}
+
+/* Chansons */
+.chanson h3{font-size:27px;font-style:italic}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--trait);border:1px solid var(--trait);margin:8px 0 4px;font-family:var(--titre);font-size:17px}
+.grille span{background:var(--velours);padding:10px 2px;white-space:nowrap;text-align:center;min-height:44px}
+.accords{display:flex;gap:10px;overflow-x:auto;padding:6px 0 4px}
+.accords figure{margin:0;text-align:center;flex:none}
+.accords figcaption{font-family:var(--titre);font-size:18px}
+.accords svg{width:62px;height:78px}
+.sugg{border-top:1px solid var(--trait);padding:14px 0}
+.sugg b{font-family:var(--titre);font-size:21px;font-weight:500}
+
+/* Agenda */
+.rdv{display:grid;grid-template-columns:64px 1fr;gap:14px;border-top:1px solid var(--trait);padding:16px 0}
+.rdv .jour{font-family:var(--titre);text-align:center;line-height:1}
+.rdv .jour b{display:block;font-size:38px;font-weight:500;color:var(--ambre)}
+.rdv.annule{opacity:.5}
+.rdv.annule .jour b{text-decoration:line-through}
+.mot{border-top:1px solid var(--trait);padding:12px 0}
+.mot p{white-space:pre-wrap;margin:2px 0 0}
+
+/* Voix */
+#clavier{width:100%;height:auto;display:block;margin:8px 0}
+.gros{font-family:var(--titre);font-size:64px;line-height:1;margin:6px 0}
+.aiguille{position:relative;height:46px;margin:10px 0;border-bottom:1px solid var(--trait)}
+.aiguille::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--laiton)}
+.aiguille::after{content:"";position:absolute;left:42%;right:42%;top:0;bottom:0;background:rgba(217,164,65,.14)}
+.aiguille i{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ivoire);left:50%;transition:left .08s linear;opacity:.25}
+.aiguille i.ok{background:#9fd39a;opacity:1} .aiguille i.ko{background:var(--non);opacity:1}
+
+/* Atelier */
+.onglets{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 18px;padding:0 18px 4px}
+.onglets button{flex:none}
+.outil{display:none} .outil.on{display:block}
+.tempo{display:flex;align-items:baseline;gap:10px;justify-content:center}
+.tempo b{font-family:var(--titre);font-size:88px;font-weight:500;line-height:1}
+.pouls{display:flex;gap:8px;justify-content:center;margin:12px 0 16px}
+.pouls i{width:16px;height:16px;border-radius:50%;border:1px solid var(--laiton)}
+.pouls i.fort{width:22px;height:22px;margin-top:-3px}
+.pouls i.vif{background:var(--ambre);border-color:var(--ambre);box-shadow:0 0 14px var(--ambre)}
+input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;background:transparent}
+.etape{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--trait);color:var(--fumee)}
+.etape b{font-family:var(--titre);font-size:22px;font-weight:500}
+.etape.cours{color:var(--ivoire)} .etape.cours b{color:var(--ambre)}
+.etape.fait{text-decoration:line-through;opacity:.55}
+.coche{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--trait)}
+.coche input{width:24px;height:24px;flex:none;accent-color:var(--laiton)}
+.coche span{flex:1}
+.choix{display:block;width:100%;text-align:left;border-radius:4px;padding:14px 16px;margin:0 0 8px;justify-content:flex-start}
+.choix b{font-family:var(--titre);font-size:21px;font-weight:500;display:block}
+.choix small{display:block}
+.choix[aria-pressed="true"] small{color:#3a2c14}
+.verdict{font-family:var(--titre);font-size:24px;font-style:italic;margin:4px 0 8px}
+.ok{color:#9fd39a} .bof{color:var(--ambre)} .ko{color:var(--non)}
+.aide{width:24px;height:24px;min-height:24px;padding:0;margin:0 0 0 6px;border-radius:50%;font:600 13px/1 var(--texte);color:var(--ambre);border-color:var(--trait);vertical-align:middle;position:relative}
+.aide::after{content:"";position:absolute;inset:-10px}
+#bulle{position:absolute;z-index:45;max-width:300px;background:var(--ivoire);color:#1b1310;padding:12px 14px;border-radius:8px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+#bulle b{display:block;font-family:var(--titre);font-size:18px;font-weight:500;margin-bottom:2px}
+#tour-voile{position:fixed;inset:0;z-index:59}
+#tour-cadre{position:absolute;z-index:60;border:1px solid var(--ambre);border-radius:6px;box-shadow:0 0 0 200vmax rgba(8,4,6,.74);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s}
+#tour-carte{position:fixed;z-index:61;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:596px;margin:0 auto;background:var(--ivoire);color:#1b1310;border-radius:10px;padding:16px 16px 12px}
+#tour-carte.haut{bottom:auto;top:12px}
+#tour-carte h3{font-size:23px;font-style:italic;margin-bottom:4px}
+#tour-carte p{margin:0 0 10px}
+#tour-carte button{color:#1b1310;border-color:rgba(27,19,16,.3);min-height:42px;padding:8px 16px}
+#tour-carte button.plein{background:#1b1310;border-color:#1b1310;color:var(--ivoire)}
+#tour-carte small{color:#6b5a48}
+@media (prefers-reduced-motion:reduce){#tour-cadre{transition:none}}
+#exo{position:fixed;inset:0;z-index:55;overflow-x:hidden;background:radial-gradient(90% 50% at 50% 0%,rgba(58,38,22,.9),transparent 70%),var(--nuit);display:flex;flex-direction:column;overflow-y:auto}
+#exo header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 8px;position:sticky;top:0}
+#exo header h3{font-size:24px;font-style:italic;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#exo header button{flex:none}
+#exo header{background:rgba(26,18,12,.9);z-index:4}
+#exo-c{flex:1;display:flex;flex-direction:column;gap:14px;padding:6px 18px calc(24px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto}
+#exo-c h2{text-align:center;font-size:34px;margin:0}
+#exo-c p{margin:0}
+.grand{font-size:20px;line-height:1.4;text-align:center}
+.grand.ok,.lecture .ok{color:#9fd39a}
+.centre{justify-content:center} .centre-t{text-align:center}
+.anneau-z{position:relative;width:min(56vw,230px);aspect-ratio:1;margin:0 auto}
+.anneau-z.petit{width:96px;flex:none;margin:0}
+.anneau{width:100%;height:100%;display:block}
+.anneau circle{fill:none;stroke-width:6}
+.anneau .fond{stroke:rgba(217,164,65,.18)}
+.anneau .arc{stroke:var(--ambre);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.petit .anneau .arc{transition:stroke-dashoffset .1s linear;stroke:#9fd39a}
+.anneau-z b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--titre);font-weight:500;font-size:74px}
+.anneau-z.petit b{font-size:30px}
+.pas-points{display:flex;gap:6px;justify-content:center}
+.pas-points i{height:5px;flex:1;max-width:46px;border-radius:3px;background:rgba(217,164,65,.2)}
+.pas-points i.fait{background:var(--laiton)} .pas-points i.cours{background:var(--ivoire)}
+.puces{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.puces button{flex:none;min-width:58px}
+.puces button.fait{border-color:#9fd39a;color:#9fd39a}
+.puces button.fait::after{content:"✓"}
+#j-cv{width:100%;height:min(38vh,300px);display:block;background:rgba(0,0,0,.25);border-radius:6px}
+.lecture{display:flex;align-items:center;gap:16px}
+.lecture .grand{text-align:left;flex:1}
+.gros-p i{width:26px;height:26px} .gros-p i.fort{width:34px;height:34px;margin-top:-4px}
+.jauge{position:relative;height:96px;border-radius:6px;background:linear-gradient(90deg,transparent 0,transparent 40%,rgba(159,211,154,.18) 40%,rgba(159,211,154,.18) 60%,transparent 60%),rgba(0,0,0,.25)}
+.jauge::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--laiton)}
+.jauge span{position:absolute;bottom:6px;font-size:13.5px;color:var(--fumee)} .jauge .g{left:10px} .jauge .d{right:10px}
+.jauge b{position:absolute;top:34px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ambre);opacity:.45}
+.jauge b.ok{background:#9fd39a}
+.jauge b.neuf{opacity:1;width:24px;height:24px;margin-left:-12px;top:28px;box-shadow:0 0 16px currentColor}
+.tempo.geant b{font-size:120px}
+.barre{height:10px;border-radius:5px;background:rgba(217,164,65,.18);overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--ambre);transition:width .4s}
+.tape{min-height:120px;font-family:var(--titre);font-size:44px;border-radius:14px;width:100%}
+.accords.grands{justify-content:center;align-items:center;gap:14px}
+.accords.grands svg{width:104px;height:130px} .accords.grands figcaption{font-size:24px}
+.fleche{font-size:28px;color:var(--laiton)}
+.lance button{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.anneau .arc,.barre i{transition:none}}
+.f-outils{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:54px;z-index:3;background:rgba(26,18,12,.9);backdrop-filter:blur(8px);padding:8px 0;margin:-6px 0 0}
+.f-outils button{min-height:42px;padding:8px 14px} .f-outils b{font-family:var(--titre);font-size:26px;font-weight:500;min-width:44px;text-align:center}
+#f-mes{display:flex;flex-direction:column;gap:10px}
+.fm{background:rgba(245,232,199,.045);border:1px solid transparent;border-radius:8px;padding:8px 8px 6px;transition:opacity .3s,background .3s,border-color .3s;opacity:.82}
+.fm.passe{opacity:.38} .fm.cours{opacity:1;background:rgba(245,232,199,.085);border-color:var(--trait)} .fm.boucle{border-color:var(--ambre)}
+.fm-t{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-height:30px}
+.fm-t button{min-height:30px;padding:2px 12px;font-size:13.5px}
+.fm-n{font-family:var(--titre);min-width:38px} .fm.boucle .fm-n{background:var(--ambre);color:#1b1310;border-color:var(--ambre)}
+.fm-e{font-size:13.5px;color:var(--ambre);margin-left:auto;text-align:right}
+.fm-e::before{content:"⚑ "}
+.fm-g{position:relative}
+.fm-col{position:absolute;top:0;bottom:0;left:0;background:rgba(240,194,122,.2);border-radius:5px;display:none;pointer-events:none;box-shadow:0 0 18px rgba(240,194,122,.25)}
+.fm.cours .fm-col{display:block}
+.fm-c,.fm-d{display:grid;text-align:center}
+.fm-c span{font-size:12px;color:var(--fumee);opacity:.75} .fm-c .t{color:var(--ivoire);opacity:1;font-weight:600}
+.fm-a{position:relative;height:28px} .fm-a span{position:absolute;top:2px;font-family:var(--titre);font-size:19px;white-space:nowrap;padding-left:2px} .fm-a .nc{font-family:var(--texte);font-size:13px;color:var(--fumee);top:6px}
+.fm-s{position:relative}
+.syl{position:absolute;height:27px;display:flex;align-items:center;padding:0 8px;border-radius:14px;font-size:14.5px;font-weight:500;white-space:nowrap;color:#1b1310;background:var(--ivoire);transition:box-shadow .12s,filter .12s;filter:brightness(.78)}
+.syl::after{content:"";flex:1;min-width:0;height:2px;margin-left:6px;background:currentColor;opacity:.55;border-radius:1px}
+.syl.suite{padding:0;border-radius:0 14px 14px 0;opacity:.6} .syl.suite::after{margin:0 6px 0 0}
+.syl.vif{filter:brightness(1.12);box-shadow:0 0 16px rgba(245,232,199,.55)}
+.vide-m{font-size:13px;color:var(--fumee);position:absolute;top:5px;left:4px}
+.fm-d{margin-top:4px} .fm-d button{border:0;min-height:34px;padding:0;font-size:22px;border-radius:6px;color:var(--ivoire)} .fm-d .v{color:var(--fumee);opacity:.6}
+.f-legende{display:none}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important;color:#000!important;overflow:visible!important;padding:0!important}
+  body>*:not(#exo){display:none!important}
+  #exo{position:static!important;background:#fff!important;overflow:visible!important;display:block}
+  #exo header{position:static;background:none;padding:0 0 2mm} #exo header h3{color:#000;white-space:normal;font-size:20pt} #exo header button,.f-outils{display:none!important}
+  #exo-c{max-width:none;padding:0;display:block}
+  .f-legende{display:block;color:#333;font-size:9.5pt;margin:0 0 4mm!important}
+  .f-legende span{padding:0 5px;border-radius:8px;border:.25mm solid #777}
+  #f-mes{display:grid;grid-template-columns:1fr 1fr;gap:4mm 5mm}
+  .fm,.fm.passe,.fm.cours{opacity:1!important;background:#fff!important;border:.25mm solid #999!important;break-inside:avoid;padding:2mm}
+  .fm-col{display:none!important}
+  .fm-t button{border:0;padding:0;min-height:0;color:#000!important;background:none!important;font-size:9pt} .fm-n{font-weight:700;min-width:6mm}
+  .fm-e{color:#000;font-size:9pt}
+  .fm-c span,.fm-c .t{color:#000;opacity:1} .fm-c span:not(.t){color:#777}
+  .fm-a span{color:#000} .fm-a .nc,.vide-m{color:#666}
+  .syl{filter:none!important;box-shadow:none!important;border:.25mm solid #555;print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff}
+  .fm-d button{color:#000;min-height:7mm;font-size:15pt} .fm-d .v{color:#999;opacity:1}
+  #bulle,#toast{display:none!important}
+}
+.enr{border-top:1px solid var(--trait);padding:12px 0}
+.enr b{font-family:var(--titre);font-size:20px;font-weight:500}
+.enr audio{width:100%;height:40px;margin:8px 0 4px;display:block}
+.enr-q{font-size:25px;font-style:italic;margin:26px 0 0;padding-top:12px;border-top:2px solid var(--laiton)}
+.enr-q small{font-family:var(--texte);font-style:normal}
+.coms{margin-top:10px;padding-left:12px;border-left:1px solid var(--trait)} .coms p{margin:0 0 8px}
+.enr-j{font-family:var(--titre);font-style:italic;font-size:22px;color:var(--ambre);margin:18px 0 0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ambre) 50%),linear-gradient(135deg,var(--ambre) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select option{color:#1b1310}
+.wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
+#frappes{width:100%;height:90px;display:block;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
+
+:root{--nuit:#1a120c;--velours:#271b12;--rideau:#3a2616;--laiton:#d9a441;--ambre:#f1cf7a;--ivoire:#f4ead2;--fumee:#b5a58e;--trait:rgba(217,164,65,.28);--rose:#e2707a;--titre:"Cormorant Garamond","Bodoni Moda",Georgia,serif}
+h2{font-size:34px;font-weight:600} h3{font-size:23px;font-weight:600}
+.nef{min-height:90svh;background:radial-gradient(80% 46% at 50% 26%,rgba(241,207,122,.2),transparent 72%),var(--nuit)}
+.nef::before{display:none}
+.vitrail{position:absolute;left:50%;top:4%;width:min(94%,430px);transform:translateX(-50%);filter:drop-shadow(0 0 28px rgba(241,207,122,.3))}
+.vitrail .verre{animation:allume 1.1s ease-out both} .vitrail .v1{animation-delay:.18s} .vitrail .v2{animation-delay:.36s} .vitrail .v3{animation-delay:.54s} .vitrail .v4{animation-delay:.8s}
+.vitrail .motif{stroke:#f4ead2;stroke-width:2;stroke-linecap:round} .vitrail .motif .p{fill:#f4ead2;stroke:none} .vitrail .motif rect{stroke:#150e09;stroke-width:1.2}
+@keyframes allume{from{opacity:.1}to{opacity:1}}
+.affiche h1.gothique{font-family:"UnifrakturCook","Cormorant Garamond",serif;font-style:normal;font-weight:700;font-size:clamp(38px,12vw,66px);line-height:1;letter-spacing:0}
+.affiche h1.gothique .sousT{font-family:var(--titre);font-style:italic;font-weight:500;font-size:.52em;color:var(--ambre);margin-top:.22em}
+#qui h2{font-size:38px}
+@media (prefers-reduced-motion:reduce){.vitrail .verre{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="vue on" id="scene">
+  <div class="affiche nef" id="affiche">
+    <svg class="vitrail" viewBox="0 0 320 292" aria-hidden="true"><g fill="none" stroke="#150e09" stroke-width="3" stroke-linejoin="round"><g class="verre v0"><path d="M22 284V124Q22 92 53 70Q84 92 84 124V284Z" fill="#c8414b"/><path d="M22 164H84M22 226H84"/><g class="motif"><g transform="translate(53 126)"><path d="M-8 8V-8L8 -11V5"/><ellipse cx="-11" cy="8" rx="4" ry="3" class="p"/><ellipse cx="5" cy="5" rx="4" ry="3" class="p"/></g><g transform="translate(53 196)"><path d="M-15 -7C-7 -5 -1 3 13 5L16 9H1L-7 1L-9 9H-12Z"/></g><g transform="translate(53 256)"><rect x="-12" y="-8" width="8" height="16" fill="#3d9b6c"/><rect x="-4" y="-8" width="8" height="16" fill="#f4ead2"/><rect x="4" y="-8" width="8" height="16" fill="#c8414b"/></g></g></g><g class="verre v1"><path d="M94 284V124Q94 92 125 70Q156 92 156 124V284Z" fill="#3d9b6c"/><path d="M94 164H156M94 226H156"/><g class="motif"><g transform="translate(125 126)"><path d="M0 12L-13 -4A14 14 0 0 1 13 -4Z"/><path d="M0 12L-8 -10M0 12V-13M0 12L8 -10"/></g><g transform="translate(125 196)"><path d="M-10 9C-11 -8 5 -13 12 -10C13 2 3 13 -10 9ZM-10 9L6 -6"/></g><g transform="translate(125 256)"><path d="M5 -12C-4 -12 -1 -2 0 0C1 2 4 12 -5 12M-4 0H4"/><circle cx="7" cy="-9" r="1.8" class="p"/><circle cx="-7" cy="9" r="1.8" class="p"/></g></g></g><g class="verre v2"><path d="M166 284V124Q166 92 197 70Q228 92 228 124V284Z" fill="#3f6fd1"/><path d="M166 164H228M166 226H228"/><g class="motif"><g transform="translate(197 126)"><path d="M0 -12V10M-7 10H7M-12 -8H12M-12 -8L-16 2H-8ZM12 -8L8 2H16Z"/></g><g transform="translate(197 196)"><circle cx="0" cy="5" r="8"/><circle cx="0" cy="5" r="2.5"/><path d="M-2 -3V-14H2V-3"/></g><g transform="translate(197 256)"><rect x="-12" y="-8" width="8" height="16" fill="#3d9b6c"/><rect x="-4" y="-8" width="8" height="16" fill="#f4ead2"/><rect x="4" y="-8" width="8" height="16" fill="#c8414b"/></g></g></g><g class="verre v3"><path d="M238 284V124Q238 92 269 70Q300 92 300 124V284Z" fill="#d9a441"/><path d="M238 164H300M238 226H300"/><g class="motif"><g transform="translate(269 126)"><path d="M5 -12C-4 -12 -1 -2 0 0C1 2 4 12 -5 12M-4 0H4"/><circle cx="7" cy="-9" r="1.8" class="p"/><circle cx="-7" cy="9" r="1.8" class="p"/></g><g transform="translate(269 196)"><circle cx="0" cy="5" r="8"/><circle cx="0" cy="5" r="2.5"/><path d="M-2 -3V-14H2V-3"/></g><g transform="translate(269 256)"><path d="M-13 -4H13M-13 2H13M-13 8H13"/><ellipse cx="-5" cy="5" rx="3" ry="2.3" class="p"/><ellipse cx="6" cy="-1" rx="3" ry="2.3" class="p"/></g></g></g><g class="verre v4"><circle cx="160" cy="34" r="27" fill="#2a1d15"/><path d="M160 7V61M133 34H187M141 15L179 53M179 15L141 53" stroke-width="2"/><circle cx="160" cy="34" r="12" fill="#f1cf7a"/><path d="M160 25V44M153 31H167" stroke="#6b4423" stroke-width="3.4" stroke-linecap="round"/></g></g></svg>
+    <h1 class="gothique"><span>Les petits chanteurs</span><span class="sousT">à la croix de bois</span></h1>
+    <div class="bill"><b id="bill-quand">Mardi, 19 h 45</b><span id="bill-dans"></span></div>
+  </div>
+  <div class="sous">
+    <div class="rang" id="acc-rdv"></div>
+    <div class="rang"><h3>Au programme <a href="#chansons">Tout voir</a></h3><div id="acc-prog"></div></div>
+    <div class="rang"><h3>Aux valves <a href="#agenda">Écrire un mot</a></h3><div id="acc-valve"></div></div>
+    <div class="rang" id="acc-enr-z" hidden><h3>À réécouter <a href="#agenda">Tous</a></h3><div id="acc-enr"></div></div>
+    <div class="rang"><h3><span>Prêts pour mardi ?<button class="aide" data-aide="liste" aria-label="Explication">?</button></span> <a href="#atelier/chant">Préparer</a></h3><div id="acc-prep"></div></div>
+    <p class="dim" style="margin-top:8px">Tu es <b id="moi-nom"></b>. <button class="discret" id="changer">Changer</button> <button class="discret" id="visite">Visite guidée</button></p>
+  </div>
+</section>
+
+<section class="vue" id="chansons">
+  <h2>Les chansons</h2>
+  <p class="chapo">Deux titres en chantier. Le reste du carnet et vos idées attendent plus bas.</p>
+  <div id="encours"></div>
+  <h3 style="margin-top:26px">Vos suggestions<button class="aide" data-aide="feu" aria-label="Explication">?</button></h3>
+  <div id="suggs"></div>
+  <div class="bloc" style="margin-top:14px">
+    <h3>Proposer une chanson</h3>
+    <label for="s-titre">Titre</label><input id="s-titre" maxlength="120" autocomplete="off">
+    <label for="s-art">Artiste</label><input id="s-art" maxlength="120" autocomplete="off">
+    <label for="s-lien">Lien d'écoute (facultatif)</label><input id="s-lien" maxlength="400" inputmode="url" placeholder="https://">
+    <label for="s-mot">Pourquoi celle-ci ? (facultatif)</label><input id="s-mot" maxlength="400">
+    <p style="margin-top:14px"><button class="plein" id="s-ok">Proposer</button></p>
+  </div>
+  <p class="ligne"><a class="btn" href="../duos/">Carnet des duos</a><a class="btn" href="../trios/">Carnet des trios</a></p>
+</section>
+
+<section class="vue" id="agenda">
+  <h2>L'agenda</h2>
+  <p class="chapo">Répétition le mardi à 19 h 45, en général. Dis si tu viens, change l'heure, ajoute une date.</p>
+  <div id="rdvs"></div>
+  <div class="bloc" style="margin-top:16px">
+    <h3>Ajouter une autre date</h3>
+    <div class="ligne"><input type="date" id="a-jour" style="flex:1 1 150px"><input type="time" id="a-heure" value="19:45" style="flex:1 1 110px"></div>
+    <p style="margin-top:12px"><button id="a-ok">Ajouter</button></p>
+  </div>
+  <h3 style="margin-top:28px">Les enregistrements<button class="aide" data-aide="enr" aria-label="Explication">?</button></h3>
+  <p class="dim">Enregistre avec ton téléphone comme d'habitude, puis ajoute le fichier ici pour le réécouter ensemble.</p>
+  <p><button class="plein" id="r-choisir">Ajouter un enregistrement</button><input type="file" id="r-fichier" accept="audio/*,video/3gpp,.m4a,.amr,.3gp,.mp3,.wav,.ogg,.aac" hidden></p>
+  <div class="bloc" id="r-form" hidden>
+    <h3>Ranger l'enregistrement</h3>
+    <label for="r-chanson">Chanson</label><select id="r-chanson"></select>
+    <div id="r-autre-z" hidden><label for="r-autre">Titre</label><input id="r-autre" maxlength="80" autocomplete="off"></div>
+    <label>Qui joue (touche un prénom pour le retirer)</label><div class="ligne" id="r-qui"></div>
+    <label>Ce qu'on entend</label><div class="ligne" id="r-genre"><button data-g="instru" aria-pressed="false">Instrumental</button><button data-g="vocal" aria-pressed="false">Vocal</button><button data-g="mixte" aria-pressed="true">Les deux</button></div>
+    <label for="r-jour">Date de l'enregistrement</label><input type="date" id="r-jour">
+    <label for="r-note">Note (facultatif)</label><input id="r-note" maxlength="300" placeholder="Première prise à deux voix">
+    <p class="dim" style="margin:12px 0 4px">Il s'appellera</p><p style="font-family:var(--titre);font-size:19px;word-break:break-all;margin:0 0 10px" id="r-nom"></p>
+    <div class="barre" id="r-barre-z" hidden><i id="r-barre"></i></div>
+    <p class="ligne" style="margin-top:12px"><button class="plein" id="r-ok">Envoyer</button><button id="r-non">Annuler</button></p>
+  </div>
+  <div class="puces" id="r-filtre" style="margin-top:14px"><button data-fg="" aria-pressed="true">Tout</button><button data-fg="instru" aria-pressed="false">Instrumental</button><button data-fg="vocal" aria-pressed="false">Vocal</button><button data-fg="mixte" aria-pressed="false">Les deux</button></div>
+  <div id="enrs"></div>
+  <h3 style="margin-top:28px">Les valves<button class="aide" data-aide="valves" aria-label="Explication">?</button></h3>
+  <p class="dim">Un mot à épingler : une idée, un empêchement, un lien.</p>
+  <textarea id="v-texte" maxlength="800" placeholder="Écris ton mot"></textarea>
+  <p style="margin-top:10px"><button class="plein" id="v-ok">Épingler</button></p>
+  <div id="valve"></div>
+</section>
+
+<section class="vue" id="voix">
+  <h2>Nos voix<button class="aide" data-aide="tessiture" aria-label="Explication">?</button></h2>
+  <p class="chapo">Où chacun est à l'aise. Le do4 est le do du milieu du piano.<button class="aide" data-aide="do4" aria-label="Explication">?</button></p>
+  <svg id="clavier" viewBox="0 0 600 190" role="img" aria-label="Les tessitures sur un clavier"></svg>
+  <div id="tess-texte"></div>
+  <div class="bloc" style="margin-top:18px">
+    <h3>Chanter ensemble<button class="aide" data-aide="intervalles" aria-label="Explication">?</button></h3>
+    <p>Quatre voix étagées : Florence en haut, Pierre et Biagio au milieu, Noël en bas.</p>
+    <p class="dim" style="margin:0">L'Harmoniste compare deux voix à la fois : choisis qui chante la mélodie et qui l'accompagne.</p>
+  </div>
+  <div class="bloc" id="test">
+    <h3>Test de tessiture<button class="aide" data-aide="test" aria-label="Explication">?</button></h3>
+    <div id="test-corps"></div>
+  </div>
+</section>
+
+<section class="vue" id="atelier">
+  <h2>L'atelier</h2>
+  <div class="onglets" role="tablist">
+    <button data-o="metro" aria-pressed="true">Métronome</button>
+    <button data-o="chant" aria-pressed="false">Préparer la voix</button>
+    <button data-o="guitare" aria-pressed="false">Préparer la guitare</button>
+    <button data-o="harmo" aria-pressed="false">Harmoniste</button>
+  </div>
+
+  <div class="outil on" id="o-metro">
+    <div class="tempo"><b id="m-bpm">78</b><span class="dim" id="m-unite">à la noire</span></div>
+    <div class="pouls" id="m-pouls"></div>
+    <input type="range" id="m-range" min="40" max="200" value="78" aria-label="Tempo">
+    <div class="ligne" style="justify-content:center;margin:8px 0 14px">
+      <button id="m-moins" aria-label="Moins un">−</button>
+      <button class="plein" id="m-go" style="min-width:150px">Démarrer</button>
+      <button id="m-plus" aria-label="Plus un">+</button>
+      <button id="m-tap">Taper le tempo</button>
+    </div>
+    <div class="ligne" id="m-sig" style="justify-content:center"></div>
+    <div class="bloc" style="margin-top:18px">
+      <h3>Tempo de nos chansons<button class="aide" data-aide="tempo" aria-label="Explication">?</button></h3>
+      <div class="ligne" id="m-presets"></div>
+    </div>
+    <div class="bloc">
+      <h3>Monter en vitesse<button class="aide" data-aide="montee" aria-label="Explication">?</button></h3>
+      <p class="dim">Le tempo grimpe tout seul : tu restes propre, il accélère.</p>
+      <div class="ligne">
+        <span style="flex:1 1 90px"><label for="v-de">De</label><input id="v-de" type="number" inputmode="numeric" value="60"></span>
+        <span style="flex:1 1 90px"><label for="v-a">À</label><input id="v-a" type="number" inputmode="numeric" value="80"></span>
+        <span style="flex:1 1 90px"><label for="v-pas">Pas</label><input id="v-pas" type="number" inputmode="numeric" value="4"></span>
+        <span style="flex:1 1 90px"><label for="v-mes">Toutes les … mesures</label><input id="v-mes" type="number" inputmode="numeric" value="4"></span>
+      </div>
+      <p style="margin-top:12px"><button id="v-go">Lancer la montée</button> <span class="dim" id="v-etat"></span></p>
+    </div>
+  </div>
+
+  <div class="outil" id="o-chant"></div>
+  <div class="outil" id="o-guitare"></div>
+
+  <div class="outil" id="o-harmo">
+    <div id="wiz"></div>
+    <input type="file" id="w-fichier" accept=".xml,.musicxml,text/xml,application/xml" multiple hidden>
+    <div class="bloc" style="margin-top:22px"><h3>Chanter par-dessus</h3><p>Écoute une version au casque, chante ta ligne, compare les deux pistes et les intervalles.</p><a class="btn" href="../chanter/">Ouvrir</a></div>
+  </div>
+</section>
+</main>
+
+<nav class="bas" aria-label="Navigation">
+  <a href="#scene"><svg viewBox="0 0 24 24"><path d="M12 3v4M5 21l7-14 7 14M8 15h8"/></svg>Chœur</a>
+  <a href="#chansons"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V5l10-2v12"/></svg>Chansons</a>
+  <a href="#agenda"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+  <a href="#voix"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voix</a>
+  <a href="#atelier"><svg viewBox="0 0 24 24"><path d="M7 21h10L14 3h-4zM12 14l5-8"/></svg>Atelier</a>
+</nav>
+
+<div id="qui" role="dialog" aria-modal="true" aria-labelledby="qui-t"><div><h2 id="qui-t">Qui entre dans le chœur ?</h2><span id="qui-b"></span></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const CFG = {"t": "choeur", "avis": "harmo_avis", "seau": "choeur-enregistrements", "loc": "choeur-", "heure": "19:45", "tous": "Tous", "tousNom": "Tous les quatre", "grave": "Jean", "dossier": null, "membres": [{"k": "Florence", "n": "Florence", "l": "F", "c": "#e2707a", "cp": "#f3c3c7", "fem": true, "tess": {"confort": [58, 70], "extremes": [58, 70]}, "note": "Une seule mesure pour l'instant : refais le test pour l'affiner."}, {"k": "Pierre", "n": "Pierre", "l": "P", "c": "#5fbf8f", "cp": "#c4e6d3", "tess": {"confort": [51, 64], "extremes": [51, 64]}, "note": "Une seule mesure pour l'instant : refais le test pour l'affiner."}, {"k": "Biagio", "n": "Biagio", "l": "B", "c": "#6f9fe8", "cp": "#c9daf6", "tess": {"confort": [43, 66], "extremes": [43, 66]}, "note": "Une seule mesure pour l'instant : refais le test pour l'affiner."}, {"k": "Jean", "n": "Noël", "l": "N", "c": "#e0aa48", "cp": "#f1d9a8", "tess": {"confort": [38, 57], "extremes": [36, 60]}, "note": "Extrêmes do2 à do4 ; au-dessus de ré4, voix de tête."}], "items": ["Échauffement fait", "Paroles sues : La Seine", "Paroles sues : Hallelujah", "Ma ligne chantée avec le métronome", "Accords enchaînés au tempo", "Ce que je veux essayer mardi est noté aux valves"], chansons: [
+  { id: "seine", mots: ["seine"], titre: "La Seine", artiste: "Vanessa Paradis & -M-", ton: "la mineur", sig: "4/4", bpm: 110, capo: 0,
+    accords: ["Am", "F", "C", "E"], reels: ["Am", "F", "C", "E"], amb: null, tonique: 9, mineur: true, gamme: [9, 11, 0, 2, 4, 5, 7], depart: {},
+    grilles: [["La suite qui tourne", ["Am", "F", "C  E"]]],
+    voix: "Noël chante seul les phrases du couplet. Biagio et Florence lui répondent « la Seine, la Seine, la Seine ».",
+    conseil: "Les deux premiers « la Seine » à l'unisson, courts ; le troisième arrive un peu plus tard, en accord, et dure plus longtemps. Ils tombent sans doute sur do, mi, puis la mineur.",
+    travail: "Tempo de travail : 110. Pendant les phrases solo, la guitare ne joue l'accord qu'une fois." },
+  { id: "hallelujah", mots: ["hallelujah", "alleluia"], titre: "Hallelujah", artiste: "Leonard Cohen, version Jeff Buckley", ton: "do majeur", sig: "6/8", bpm: 56, capo: 0,
+    accords: ["C", "Am", "F", "G", "E7"], reels: ["C", "Am", "F", "G", "E7"], amb: null, tonique: 0, mineur: false, gamme: [0, 2, 4, 5, 7, 9, 11], depart: {},
+    grilles: [["Couplet (grille courante, à vérifier sur votre partition)", ["C", "Am", "C", "Am", "F", "G", "C", "G", "C  F", "G  Am", "F", "G  E7", "Am", "Am"]], ["Refrain", ["F", "Am", "F", "C  G", "C"]]],
+    voix: "Florence et Pierre la chantent en duo, dans la version de Jeff Buckley. Noël envisage de les rejoindre.",
+    conseil: "Sans capo, en do majeur. Le tempo affiché est un point de départ : réglez-le à l'oreille.",
+    travail: "Sentir le balancement en deux grands temps par mesure avant d'ajouter la seconde voix." }
+]};
+/* ───────── Socle ───────── */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SB = "https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/", CLE = "sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK";
+const H = { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json" };
+async function api(chemin, opt = {}) {
+  const r = await fetch(SB + chemin, { ...opt, headers: { ...H, ...(opt.headers || {}) } });
+  if (!r.ok) throw new Error(r.status);
+  return r.status === 204 || opt.method === "DELETE" || (opt.headers || {}).Prefer?.includes("minimal") ? null : r.json();
+}
+const upsert = (table, cle, ligne) => api(`${table}?on_conflict=${cle}`, { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(ligne) });
+function dire(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(dire.t); dire.t = setTimeout(() => t.style.display = "none", 3400); }
+const rater = () => dire("Pas enregistré. Vérifie ta connexion et réessaie.");
+const mem = { get(k, d) { try { const v = localStorage.getItem(CFG.loc + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(CFG.loc + k, JSON.stringify(v)); } catch {} } };
+const TB = CFG.t, AV = CFG.avis, MB = CFG.membres, CLES = MB.map(m => m.k), mb = k => MB.find(m => m.k === k) || MB[0];
+let moi = mem.get("moi", null); if (moi && !CLES.includes(moi)) moi = null;
+const autres = () => CLES.filter(k => k !== moi), autre = () => autres()[0];
+const nom = p => (MB.find(m => m.k === p) || {}).n || p || "", cl = p => "m" + Math.max(0, CLES.indexOf(p)), fem = p => !!mb(p).fem;
+const liste = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a.at(-1);
+const degrade = f => `linear-gradient(180deg,${MB.map((m, i) => `${m[f]} ${i / MB.length * 100}% ${(i + 1) / MB.length * 100}%`).join(",")})`;
+document.head.insertAdjacentHTML("beforeend", `<style>${MB.map((m, i) => `.m${i}{color:${m.c}}.v${m.l} .syl{background:${m.c}}.v${m.l} .fm-v{color:${m.c}}.enr-q.q${i}{border-color:${m.c}}`).join("")}.v2 .syl{background:${degrade("c")}}@media print{${MB.map(m => `.v${m.l} .syl,.l${m.l}{background:${m.cp}}`).join("")}.v2 .syl,.l2{background:${degrade("cp")}}}</style>`);
+$("#qui-b").innerHTML = MB.map(m => `<button data-moi="${m.k}">${m.n}</button>`).join("");
+
+const NOMS = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"];
+const note = m => NOMS[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const TESS = Object.fromEntries(MB.map(m => [m.k, m.tess]));
+let mesures = {};   // personne -> {grave, aigu, maj}
+const plage = p => mesures[p] ? [mesures[p].grave, mesures[p].aigu] : TESS[p].confort;
+
+const CHANSONS = CFG.chansons;
+const chanson = id => CHANSONS.find(c => c.id === id) || CHANSONS[0];
+const FORMES = { F: "133211", E7: "020100", G7: "320001", Am7: "x02010", Em7: "022030", Dm7: "xx0211", Am: "x02210", Em: "022000", G: "320003", Dm: "xx0231", D: "xx0232", B7: "x21202", C: "x32010", E: "022100", A: "x02220" };
+
+/* ───────── Dates ───────── */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const deIso = s => { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); };
+const auj = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const heureFr = h => { const [a, b] = (h || "18:00").split(":"); return b && b !== "00" ? `${+a} h ${b}` : `${+a} h`; };
+function mardis(n) { const d = auj(); d.setDate(d.getDate() + ((2 - d.getDay() + 7) % 7)); return Array.from({ length: n }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + 7 * i); return iso(x); }); }
+function dans(j) { const n = Math.round((deIso(j) - auj()) / 864e5); return n === 0 ? "ce soir" : n === 1 ? "demain" : `dans ${n} jours`; }
+
+/* ───────── Données partagées ───────── */
+let presences = {}, agenda = {}, valve = [], suggs = [], avis = {}, prep = [], enrs = [], coms = [];
+async function charger() {
+  const t = iso(auj());
+  const [a, v, s, av, te, pr, en, co, ps] = await Promise.all([
+    api(`${TB}_agenda?jour=gte.${t}&order=jour`), api(TB + "_valve?order=cree_le.desc&limit=40"), api(TB + "_suggestions?order=cree_le.desc"),
+    api(AV + "?select=chanson,personne,avis"), api(TB + "_tessitures"), api(`${TB}_prep?semaine=eq.${mardis(1)[0]}`), api(TB + "_enregistrements?order=jour.desc,cree_le.desc&limit=120").catch(() => []), api(TB + "_enr_commentaires?order=cree_le&limit=500").catch(() => []), api(`${TB}_presences?jour=gte.${t}`).catch(() => [])]);
+  enrs = en; coms = co; presences = {}; ps.forEach(r => (presences[r.jour] = presences[r.jour] || {})[r.personne] = r.reponse);
+  agenda = Object.fromEntries(a.map(r => [r.jour, r])); valve = v; suggs = s; prep = pr;
+  avis = {}; av.forEach(r => avis[r.chanson + "\u0001" + r.personne] = r.avis);
+  mesures = Object.fromEntries(te.map(r => [r.personne, r]));
+}
+function rdvs() {
+  const jours = new Set([...mardis(6), ...Object.keys(agenda)]);
+  return [...jours].sort().map(j => ({ jour: j, heure: CFG.heure, annule: false, ...(agenda[j] || {}) }));
+}
+const prochain = () => rdvs().find(r => !r.annule);
+
+/* ───────── Accueil ───────── */
+function peindreAccueil() {
+  const p = prochain(); if (!p) return;
+  const d = deIso(p.jour);
+  $("#bill-quand").textContent = `${JOURS[d.getDay()][0].toUpperCase() + JOURS[d.getDay()].slice(1)} ${d.getDate()} ${MOIS[d.getMonth()]}, ${heureFr(p.heure)}`;
+  $("#bill-dans").textContent = dans(p.jour);
+  $("#acc-rdv").innerHTML = `<h3>Tu viens ${dans(p.jour) === "ce soir" ? "ce soir" : "mardi"} ?</h3>
+    <div class="ligne">${presence(p)}</div>
+    <p class="dim" style="margin:10px 0 0">${echos(p.jour)}${p.lieu ? " Lieu : " + esc(p.lieu) + "." : ""}</p>`;
+  $("#acc-prog").innerHTML = CHANSONS.map(c => `<p style="margin:6px 0"><a href="#chansons" style="font-family:var(--titre);font-size:22px;font-style:italic;text-decoration:none">${esc(c.titre)}</a><br><small>${esc(c.artiste)}, en ${c.ton}${c.capo ? ", capo " + c.capo : ""}</small></p>`).join("");
+  const m = valve[0];
+  $("#acc-valve").innerHTML = m ? `<p style="margin:0"><span class="${cl(m.auteur)}">${nom(m.auteur)}</span> <small>${quand(m.cree_le)}</small><br>${esc(m.texte).slice(0, 220)}</p>` : `<p class="vide">Rien d'épinglé pour l'instant.</p>`;
+  $("#acc-prep").innerHTML = CLES.map(q => { const n = prep.filter(r => r.personne === q && r.fait).length; return `<span class="pastille ${cl(q)}">${nom(q)} ${n}/${ITEMS.length}</span>`; }).join(" ");
+  $("#moi-nom").textContent = nom(moi);
+}
+const presence = r => { const m = (presences[r.jour] || {})[moi]; return `<button data-pres="oui" data-jour="${r.jour}" aria-pressed="${m === "oui"}">J'y serai</button><button class="non" data-pres="non" data-jour="${r.jour}" aria-pressed="${m === "non"}">Pas possible</button>`; };
+function echos(j, court) { const P = presences[j] || {}, o = autres();
+  if (o.length === 1) { const a = P[o[0]], n = nom(o[0]); return a === "oui" ? (court ? `${n} vient.` : `${n} a dit oui.`) : a === "non" ? `${n} ne peut pas.` : court ? `${n} n'a pas répondu.` : `${n} n'a pas encore répondu.`; }
+  const g = r => o.filter(k => P[k] === r).map(nom), oui = g("oui"), non = g("non"), rien = o.filter(k => !P[k]).map(nom);
+  return [oui.length ? `${liste(oui)} ${oui.length > 1 ? "viennent" : "vient"}.` : "", non.length ? `${liste(non)} ${non.length > 1 ? "ne peuvent pas" : "ne peut pas"}.` : "", rien.length ? `Sans réponse : ${liste(rien)}.` : ""].filter(Boolean).join(" "); }
+function avisTexte(cle) { const a = q => avis[cle + "\u0001" + q], o = autres();
+  if (o.length === 1) { const k = o[0]; return a(k) === "chaud" ? `${nom(k)} est partant${fem(k) ? "e" : ""}.` : a(k) === "aime_pas" ? `${nom(k)} passe son tour.` : `${nom(k)} n'a pas encore donné son avis.`; }
+  const ch = o.filter(k => a(k) === "chaud").map(nom), no = o.filter(k => a(k) === "aime_pas").map(nom);
+  return ch.length || no.length ? [ch.length ? `Chaud${ch.length > 1 ? "s" : ""} : ${liste(ch)}.` : "", no.length ? `Sans envie : ${liste(no)}.` : ""].filter(Boolean).join(" ") : "Personne d'autre n'a encore donné son avis."; }
+function quand(t) { const d = new Date(t), n = Math.round((auj() - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return n === 0 ? "aujourd'hui" : n === 1 ? "hier" : `le ${d.getDate()} ${MOIS[d.getMonth()]}`; }
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pres]"); if (!b || !moi) return;
+  const j = b.dataset.jour, P = presences[j] = presences[j] || {}, cur = P[moi], val = cur === b.dataset.pres ? null : b.dataset.pres; P[moi] = val; peindreTout();
+  try { await upsert(TB + "_presences", "jour,personne", { jour: j, personne: moi, reponse: val, maj: new Date().toISOString() }); } catch { P[moi] = cur; peindreTout(); rater(); }
+});
+
+/* ───────── Chansons ───────── */
+function diagramme(nom) {
+  const f = FORMES[nom]; if (!f) return "";
+  let s = `<svg viewBox="0 0 62 78" aria-hidden="true"><g stroke="#d9a441" stroke-width="1" fill="none">`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${8 + i * 9.2} 16V72"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M8 ${16 + i * 14}H54" ${i ? "" : 'stroke-width="3"'}/>`;
+  s += "</g>";
+  [...f].forEach((c, i) => { const x = 8 + i * 9.2;
+    if (c === "x") s += `<text x="${x}" y="11" font-size="9" text-anchor="middle" fill="#b5a58e">×</text>`;
+    else if (c === "0") s += `<circle cx="${x}" cy="8" r="2.6" fill="none" stroke="#f4ead2"/>`;
+    else s += `<circle cx="${x}" cy="${16 + (+c - .5) * 14}" r="4" fill="#f1cf7a"/>`; });
+  return `<figure>${s}</svg><figcaption>${nom}</figcaption></figure>`;
+}
+function ficheChanson(c, pour) {
+  const g = c.grilles.map(([t, m]) => `<p class="dim" style="margin:12px 0 0">${t}</p><div class="grille">${m.map(x => `<span>${x}</span>`).join("")}</div>`).join("");
+  return `<div class="bloc chanson"><h3>${esc(c.titre)}</h3><p class="dim">${esc(c.artiste)}. En ${c.ton}, mesure à ${c.sig}${aide("mesure")}${c.capo ? `, capo ${c.capo}${aide("capo")}` : ""}.</p>
+    ${pour !== "guitare" ? `<p>${c.voix}</p><p class="dim">${c.conseil}</p>
+    ${c.depart && c.depart[moi] != null ? `<div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi])}</button>${autres().filter(k => c.depart[k] != null).map(k => `<button data-depart="${c.id}" data-qui="${k}">Celle de ${nom(k)}</button>`).join("")}${aide("depart")}</div>` : ""}` : ""}
+    ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
+    <div class="ligne" style="margin-top:14px"><button class="plein" data-feuille="${c.id}">Feuille</button><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a>
+    ${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
+}
+function peindreChansons() {
+  $("#encours").innerHTML = CHANSONS.map(c => ficheChanson(c)).join("");
+  $("#suggs").innerHTML = suggs.length ? suggs.map(s => { const cle = s.titre + "|" + (s.artiste || ""), a = q => avis[cle + "\u0001" + q];
+    const lien = /^https?:\/\//i.test(s.lien || "") ? s.lien : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.titre + " " + (s.artiste || ""));
+    return `<div class="sugg"><b>${esc(s.titre)}</b>${s.artiste ? ` <span class="dim">${esc(s.artiste)}</span>` : ""}
+      <p class="dim" style="margin:2px 0 8px">Proposée par <span class="${cl(s.auteur)}">${nom(s.auteur)}</span> ${quand(s.cree_le)}${s.mot ? ` : « ${esc(s.mot)} »` : ""}</p>
+      <div class="ligne"><button data-avis="chaud" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "chaud"}">🔥 Chaud</button><button class="non" data-avis="aime_pas" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "aime_pas"}">Pas pour moi</button>
+      <a class="btn" target="_blank" rel="noopener" href="${esc(lien)}">Écouter</a>${s.auteur === moi ? `<button class="discret" data-suppr-s="${s.id}">Retirer</button>` : ""}</div>
+      <p class="dim" style="margin:8px 0 0">${avisTexte(cle)}</p></div>`; }).join("")
+    : `<p class="vide">Aucune suggestion. Propose la première ci-dessous.</p>`;
+}
+$("#s-ok").addEventListener("click", async () => {
+  const titre = $("#s-titre").value.trim(); if (!titre) return dire("Donne au moins le titre.");
+  const l = { titre, artiste: $("#s-art").value.trim() || null, lien: $("#s-lien").value.trim() || null, mot: $("#s-mot").value.trim() || null, auteur: moi };
+  try { const r = await api(TB + "_suggestions", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(l) }); suggs.unshift(r[0]);
+    avis[titre + "|" + (l.artiste || "") + "\u0001" + moi] = "chaud"; upsert(AV + "", "chanson,personne", { chanson: titre + "|" + (l.artiste || ""), personne: moi, avis: "chaud", maj: new Date().toISOString() }).catch(() => {});
+    ["s-titre", "s-art", "s-lien", "s-mot"].forEach(i => $("#" + i).value = ""); peindreChansons(); dire("Proposée."); } catch { rater(); }
+});
+document.addEventListener("click", async e => {
+  let b;
+  if ((b = e.target.closest("[data-avis]"))) { const k = b.dataset.cle + "\u0001" + moi, cur = avis[k], val = cur === b.dataset.avis ? undefined : b.dataset.avis;
+    if (val) avis[k] = val; else delete avis[k]; peindreChansons();
+    try { val ? await upsert(AV + "", "chanson,personne", { chanson: b.dataset.cle, personne: moi, avis: val, maj: new Date().toISOString() })
+      : await api(`${AV}?chanson=eq.${encodeURIComponent(b.dataset.cle)}&personne=eq.${moi}`, { method: "DELETE" }); } catch { if (cur) avis[k] = cur; else delete avis[k]; peindreChansons(); rater(); } }
+  else if ((b = e.target.closest("[data-suppr-s]"))) { if (!confirm("Retirer cette suggestion ?")) return;
+    try { await api(`${TB}_suggestions?id=eq.${b.dataset.supprS}`, { method: "DELETE" }); suggs = suggs.filter(s => s.id !== b.dataset.supprS); peindreChansons(); } catch { rater(); } }
+  else if ((b = e.target.closest("[data-depart]"))) { const c = chanson(b.dataset.depart); jouer(c.depart[b.dataset.qui || moi], 1.6); }
+  else if ((b = e.target.closest("[data-feuille]"))) feuillePour(chanson(b.dataset.feuille));
+  else if ((b = e.target.closest("[data-tempo]"))) { const c = chanson(b.dataset.tempo); Metro.regler(c.bpm, c.sig); location.hash = "#atelier/metro"; }
+});
+
+/* ───────── Agenda et valves ───────── */
+function peindreAgenda() {
+  $("#rdvs").innerHTML = rdvs().map(r => { const d = deIso(r.jour);
+    return `<div class="rdv${r.annule ? " annule" : ""}"><div class="jour"><span class="dim">${JOURS[d.getDay()].slice(0, 3)}.</span><b>${d.getDate()}</b><span class="dim">${MOIS[d.getMonth()].slice(0, 4)}${MOIS[d.getMonth()].length > 4 ? "." : ""}</span></div>
+      <div><div class="ligne espace"><b style="font-family:var(--titre);font-size:22px;font-weight:500">${r.annule ? "Annulé" : heureFr(r.heure)}</b><span class="dim">${dans(r.jour)}</span></div>
+      ${r.lieu ? `<p style="margin:2px 0">${esc(r.lieu)}</p>` : ""}${r.note ? `<p class="dim" style="margin:2px 0">${esc(r.note)}</p>` : ""}
+      ${r.annule ? "" : `<div class="ligne" style="margin:8px 0 4px">${presence(r)}</div><p class="dim" style="margin:0">${echos(r.jour, true)}</p>`}
+      <button class="discret" data-edit="${r.jour}" style="padding-left:0">Modifier</button>
+      <div class="edit" id="e-${r.jour}" hidden><label>Heure</label><input type="time" value="${esc(r.heure)}" data-c="heure"><label>Lieu</label><input value="${esc(r.lieu || "")}" maxlength="120" data-c="lieu">
+      <label>Note</label><input value="${esc(r.note || "")}" maxlength="400" data-c="note">
+      <div class="ligne" style="margin-top:10px"><button class="plein" data-save="${r.jour}">Enregistrer</button><button data-annule="${r.jour}">${r.annule ? "Rétablir" : "Annuler ce rendez-vous"}</button></div></div></div></div>`; }).join("");
+  $("#valve").innerHTML = valve.length ? valve.map(m => `<div class="mot"><span class="${cl(m.auteur)}">${nom(m.auteur)}</span> <small>${quand(m.cree_le)}</small>${m.auteur === moi ? ` <button class="discret" data-suppr-v="${m.id}">Retirer</button>` : ""}<p>${esc(m.texte)}</p></div>`).join("") : `<p class="vide">Les valves sont vides.</p>`;
+}
+async function majRdv(j, champs) { const avant = agenda[j];
+  agenda[j] = { jour: j, heure: CFG.heure, annule: false, ...(agenda[j] || {}), ...champs }; peindreTout();
+  try { await upsert(TB + "_agenda", "jour", { jour: j, ...champs, maj: new Date().toISOString() }); dire("Enregistré."); } catch { if (avant) agenda[j] = avant; else delete agenda[j]; peindreTout(); rater(); } }
+document.addEventListener("click", async e => {
+  let b;
+  if ((b = e.target.closest("[data-edit]"))) { const z = document.getElementById("e-" + b.dataset.edit); z.hidden = !z.hidden; }
+  else if ((b = e.target.closest("[data-save]"))) { const z = document.getElementById("e-" + b.dataset.save), v = c => $(`[data-c=${c}]`, z).value.trim();
+    majRdv(b.dataset.save, { heure: v("heure") || CFG.heure, lieu: v("lieu") || null, note: v("note") || null }); }
+  else if ((b = e.target.closest("[data-annule]"))) majRdv(b.dataset.annule, { annule: !(agenda[b.dataset.annule] || {}).annule });
+  else if ((b = e.target.closest("[data-suppr-v]"))) { try { await api(`${TB}_valve?id=eq.${b.dataset.supprV}`, { method: "DELETE" }); valve = valve.filter(m => m.id !== b.dataset.supprV); peindreTout(); } catch { rater(); } }
+});
+$("#a-ok").addEventListener("click", () => { const j = $("#a-jour").value; if (!j) return dire("Choisis une date."); if (j < iso(auj())) return dire("Cette date est passée."); majRdv(j, { heure: $("#a-heure").value || CFG.heure, annule: false }); $("#a-jour").value = ""; });
+$("#v-ok").addEventListener("click", async () => { const texte = $("#v-texte").value.trim(); if (!texte) return;
+  try { const r = await api(TB + "_valve", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ auteur: moi, texte }) }); valve.unshift(r[0]); $("#v-texte").value = ""; peindreTout(); dire("Épinglé."); } catch { rater(); } });
+
+/* ───────── Enregistrements de session ───────── */
+const STO = "https://hifqtzxhmboxbruraiab.supabase.co/storage/v1/object/", SEAU = CFG.seau;
+const slug = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "Enregistrement";
+const EXT = { "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/m4a": "m4a", "audio/mpeg": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/ogg": "ogg", "audio/3gpp": "3gp", "video/3gpp": "3gp", "audio/amr": "amr", "audio/aac": "aac", "audio/webm": "webm", "video/mp4": "m4a" };
+const MIME = { m4a: "audio/mp4", mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", "3gp": "video/3gpp", amr: "audio/amr", aac: "audio/aac", webm: "audio/webm" };
+const R = { f: null, qui: CLES.join("+"), genre: "mixte", filtre: "" };
+const quiNom = q => { const a = String(q).split("+").filter(k => CLES.includes(k)); return a.length >= CLES.length ? CFG.tousNom : a.length === 1 ? `${nom(a[0])} seul${fem(a[0]) ? "e" : ""}` : liste(a.map(nom)); };
+$("#r-qui").innerHTML = MB.map(m => `<button data-q="${m.k}" aria-pressed="true">${m.n}</button>`).join("");
+const GENRE = { instru: "instrumental", vocal: "vocal", mixte: "voix et instrument" };
+const rChoix = (z, k, v) => { R[k] = v; $$("#" + z + " button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.q ?? b.dataset.g ?? b.dataset.fg) === v)); };
+$("#r-qui").addEventListener("click", e => { const b = e.target; if (!b.dataset.q) return; const on = b.getAttribute("aria-pressed") !== "true"; if (!on && $$("#r-qui [aria-pressed=true]").length < 2) return dire("Il faut au moins une personne."); b.setAttribute("aria-pressed", on); R.qui = $$("#r-qui [aria-pressed=true]").map(x => x.dataset.q).join("+"); });
+$("#r-genre").addEventListener("click", e => e.target.dataset.g && rChoix("r-genre", "genre", e.target.dataset.g));
+$("#r-filtre").addEventListener("click", e => { if (e.target.dataset.fg === undefined) return; rChoix("r-filtre", "filtre", e.target.dataset.fg); peindreEnrs(); });
+const rTitre = () => $("#r-chanson").value === "autre" ? $("#r-autre").value.trim() || "Autre" : $("#r-chanson").value;
+const rExt = () => { const e = (R.f.name.match(/\.([A-Za-z0-9]{2,4})$/) || [])[1]; return (e && MIME[e.toLowerCase()] ? e.toLowerCase() : EXT[R.f.type]) || "m4a"; };
+function rVersion(titre, jour) { return 1 + enrs.filter(e => e.chanson === titre && e.jour === jour).reduce((m, e) => Math.max(m, +(e.chemin.match(/_v(\d+)\./) || [0, 0])[1]), 0); }
+const rNom = (v) => `${slug(rTitre())}_${$("#r-jour").value}_v${v || rVersion(rTitre(), $("#r-jour").value)}.${rExt()}`;
+const rMaj = () => { $("#r-autre-z").hidden = $("#r-chanson").value !== "autre"; if (R.f && $("#r-jour").value) $("#r-nom").textContent = rNom(); };
+$("#r-chanson").innerHTML = CHANSONS.map(c => `<option>${esc(c.titre)}</option>`).join("") + `<option>Séance entière</option><option value="autre">Autre chanson</option>`;
+$("#r-choisir").addEventListener("click", () => $("#r-fichier").click());
+$("#r-fichier").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.size > 50 * 1048576) return dire(`Ce fichier pèse ${Math.round(f.size / 1048576)} Mo, la limite est de 50. Enregistre plutôt une prise par chanson.`);
+  R.f = f; $("#r-jour").value = iso(new Date(f.lastModified || Date.now())); $("#r-note").value = ""; $("#r-barre-z").hidden = true; $("#r-ok").disabled = false; $("#r-form").hidden = false; rMaj(); $("#r-form").scrollIntoView({ block: "center", behavior: "smooth" }); });
+["r-chanson", "r-autre", "r-jour"].forEach(i => $("#" + i).addEventListener("input", rMaj));
+$("#r-non").addEventListener("click", () => { R.f = null; $("#r-form").hidden = true; });
+function rEnvoyer(nom) { return new Promise((ok, non) => { const x = new XMLHttpRequest(); x.open("POST", STO + SEAU + "/" + encodeURIComponent(nom));
+  x.setRequestHeader("apikey", CLE); x.setRequestHeader("Authorization", "Bearer " + CLE); x.setRequestHeader("Content-Type", MIME[rExt()] || R.f.type || "audio/mp4"); x.setRequestHeader("x-upsert", "false");
+  x.upload.onprogress = e => { if (e.lengthComputable) $("#r-barre").style.width = e.loaded / e.total * 100 + "%"; };
+  x.onload = () => x.status < 300 ? ok() : non(x.status === 409 || /exist|Duplicate/i.test(x.responseText) ? "existe" : x.status); x.onerror = () => non("reseau"); x.send(R.f); }); }
+$("#r-ok").addEventListener("click", async () => { if (!R.f || !$("#r-jour").value) return dire("Indique la date."); const titre = rTitre(), jour = $("#r-jour").value; let v = rVersion(titre, jour), nom = rNom(v);
+  $("#r-ok").disabled = true; $("#r-barre-z").hidden = false; $("#r-barre").style.width = "0";
+  try { try { await rEnvoyer(nom); } catch (e) { if (e !== "existe") throw e; nom = rNom(++v); await rEnvoyer(nom); }
+    const r = await api(TB + "_enregistrements", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ chemin: nom, jour, chanson: titre, note: $("#r-note").value.trim() || null, auteur: moi, taille: R.f.size, qui: R.qui, genre: R.genre }) });
+    enrs.unshift(r[0]); enrs.sort((a, b) => b.jour.localeCompare(a.jour) || b.cree_le.localeCompare(a.cree_le)); R.f = null; $("#r-form").hidden = true; peindreEnrs(); peindreAccueil(); dire(`Rangé : ${nom}`); }
+  catch (e) { $("#r-ok").disabled = false; dire(e === "reseau" ? "Envoi interrompu. Vérifie ta connexion et réessaie." : e === 413 ? "Fichier trop lourd pour être envoyé." : "L'envoi a échoué. Réessaie dans un instant."); } });
+const rUrl = e => STO + "public/" + SEAU + "/" + encodeURIComponent(e.chemin);
+function ligneEnr(e) { const v = (e.chemin.match(/_v(\d+)\./) || [0, 1])[1];
+  return `<div class="enr"><b>${esc(e.chanson || "Enregistrement")}</b> <span class="pastille">prise ${v}</span> <span class="pastille">${GENRE[e.genre] || GENRE.mixte}</span><p class="dim" style="margin:2px 0 0">Ajoutée par <span class="${cl(e.auteur)}">${nom(e.auteur)}</span>${e.taille ? `, ${(e.taille / 1048576).toFixed(1).replace(".", ",")} Mo` : ""}${e.note ? ` : « ${esc(e.note)} »` : ""}</p>
+    <audio controls preload="none" src="${esc(rUrl(e))}"></audio><div class="ligne"><a class="btn" href="${esc(rUrl(e))}?download=${encodeURIComponent(e.chemin)}">Télécharger</a><small style="word-break:break-all;flex:1">${esc(e.chemin)}</small>${e.auteur === moi ? `<button class="discret" data-suppr-e="${e.id}">Retirer</button>` : ""}</div>
+    <div class="coms">${coms.filter(c => c.enr === e.id).map(c => `<p><span class="${cl(c.auteur)}">${nom(c.auteur)}</span> <small>${quand(c.cree_le)}</small>${c.auteur === moi ? ` <button class="discret" data-suppr-c="${c.id}">Retirer</button>` : ""}<br>${esc(c.texte)}</p>`).join("")}
+    <div class="ligne"><input maxlength="600" placeholder="Ajouter un commentaire" data-com="${e.id}" style="flex:1 1 160px"><button data-com-ok="${e.id}">Commenter</button></div></div></div>`; }
+function peindreEnrs() { const vus = enrs.filter(e => !R.filtre || (e.genre || "mixte") === R.filtre), tous = CLES.join("+"), q = e => CLES.filter(k => String(e.qui || tous).split("+").includes(k)).join("+") || tous, n = v => v.split("+").length; let h = "";
+  for (const g of [...new Set(vus.map(q))].sort((a, b) => n(b) - n(a) || a.localeCompare(b))) { const L = vus.filter(e => q(e) === g); let j = ""; h += `<h3 class="enr-q ${n(g) === 1 ? "q" + CLES.indexOf(g) : ""}">${quiNom(g)} <small>${L.length}</small></h3>`;
+    h += L.map(e => { const d = deIso(e.jour), t = e.jour !== j ? `<p class="enr-j">${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}</p>` : ""; j = e.jour; return t + ligneEnr(e); }).join(""); }
+  $("#enrs").innerHTML = h || `<p class="vide">${enrs.length ? "Aucun enregistrement de ce type." : "Aucun enregistrement pour l'instant."}</p>`; $("#r-filtre").hidden = !enrs.length;
+  $("#acc-enr-z").hidden = !enrs.length; if (enrs.length) { const e = enrs[0], d = deIso(e.jour); $("#acc-enr").innerHTML = `<p style="margin:0"><span style="font-family:var(--titre);font-size:21px;font-style:italic">${esc(e.chanson || "Enregistrement")}</span> <small>${d.getDate()} ${MOIS[d.getMonth()]}, prise ${(e.chemin.match(/_v(\d+)\./) || [0, 1])[1]}</small></p><audio controls preload="none" src="${esc(rUrl(e))}" style="width:100%;height:40px;margin-top:6px"></audio>`; } }
+async function commenter(id) { const z = $(`[data-com="${id}"]`), texte = z.value.trim(); if (!texte) return z.focus();
+  try { const r = await api(TB + "_enr_commentaires", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ enr: id, auteur: moi, texte }) }); coms.push(r[0]); peindreEnrs(); } catch { rater(); } }
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.com) commenter(e.target.dataset.com); });
+document.addEventListener("click", async ev => { let c;
+  if ((c = ev.target.closest("[data-com-ok]"))) return commenter(c.dataset.comOk);
+  if ((c = ev.target.closest("[data-suppr-c]"))) { try { await api(`${TB}_enr_commentaires?id=eq.${c.dataset.supprC}`, { method: "DELETE" }); coms = coms.filter(x => x.id !== c.dataset.supprC); peindreEnrs(); } catch { rater(); } return; }
+  const b = ev.target.closest("[data-suppr-e]"); if (!b) return; const e = enrs.find(x => x.id === b.dataset.supprE); if (!e || !confirm(`Retirer ${e.chemin} ? Le fichier sera effacé pour tout le monde.`)) return;
+  try { await fetch(STO + SEAU + "/" + encodeURIComponent(e.chemin), { method: "DELETE", headers: { apikey: CLE, Authorization: "Bearer " + CLE } }); await api(`${TB}_enregistrements?id=eq.${e.id}`, { method: "DELETE" }); enrs = enrs.filter(x => x !== e); peindreEnrs(); peindreAccueil(); } catch { rater(); } });
+
+/* ───────── Son : synthé, micro, hauteur ───────── */
+let ctx; const sons = [];
+function AC() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; }
+function jouer(m, dur = 1, quand = 0, vol = .22) {
+  const c = AC(), t = c.currentTime + quand, g = c.createGain(); g.connect(c.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + dur - .08); g.gain.linearRampToValueAtTime(0, t + dur);
+  [["triangle", 1, 1], ["sine", 2, .35]].forEach(([type, k, v]) => { const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = hz(m) * k; og.gain.value = v; o.connect(og).connect(g); o.start(t); o.stop(t + dur + .02); sons.push(o); if (sons.length > 600) sons.splice(0, 200); });
+}
+const Micro = { an: null, flux: null, src: null,
+  async on() { if (this.an) return; const c = AC();
+    this.flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    this.src = c.createMediaStreamSource(this.flux); this.an = c.createAnalyser(); this.an.fftSize = 4096; this.buf = new Float32Array(4096); this.src.connect(this.an); },
+  off() { if (this.flux) this.flux.getTracks().forEach(t => t.stop()); try { this.src && this.src.disconnect(); } catch {} this.an = this.flux = this.src = null; },
+  hauteur() { if (!this.an) return null; this.an.getFloatTimeDomainData(this.buf); return detecter(this.buf, ctx.sampleRate); } };
+/* YIN sur le signal sous-échantillonné par deux : assez pour un ré2, léger pour un téléphone. */
+function detecter(buf, sr) {
+  const n = buf.length >> 1, x = new Float32Array(n); let e = 0;
+  for (let i = 0; i < n; i++) { x[i] = (buf[2 * i] + buf[2 * i + 1]) / 2; e += x[i] * x[i]; }
+  if (Math.sqrt(e / n) < .008) return null;
+  const r = sr / 2, W = n >> 1, tmin = Math.floor(r / 1100), tmax = Math.min(W - 1, Math.ceil(r / 58)), d = new Float32Array(tmax + 2);
+  let somme = 0, tau = -1;
+  for (let t = 1; t <= tmax + 1; t++) { let s = 0; for (let i = 0; i < W; i++) { const v = x[i] - x[i + t]; s += v * v; } somme += s; d[t] = s * t / (somme || 1); }
+  for (let t = Math.max(2, tmin); t <= tmax; t++) if (d[t] < .14 && d[t] <= d[t + 1]) { tau = t; break; }
+  if (tau < 0) return null;
+  const a = d[tau - 1], b = d[tau], c2 = d[tau + 1], p = tau + ((a - c2) / (2 * (a - 2 * b + c2)) || 0), f = r / p;
+  return f > 55 && f < 1150 ? 69 + 12 * Math.log2(f / 440) : null;
+}
+let ecoute = null;   // boucle d'écoute en cours
+function ecouter(fn) { arreterEcoute(); ecoute = setInterval(() => fn(Micro.hauteur()), 60); }
+function arreterEcoute() { clearInterval(ecoute); ecoute = null; }
+async function micro() { try { await Micro.on(); return true; } catch { dire("Micro refusé. Autorise-le dans le navigateur pour ce test."); return false; } }
+
+/* ───────── Voix : clavier, test de tessiture ───────── */
+function peindreVoix() {
+  const lo = 36, hi = 84, Wd = 600, x = m => 10 + (m - lo) / (hi - lo) * (Wd - 20), blanches = [0, 2, 4, 5, 7, 9, 11], Y = 14 + MB.length * 40;
+  let s = "";
+  for (let m = lo; m <= hi; m++) { const w = (Wd - 20) / (hi - lo); if (blanches.includes(m % 12)) s += `<rect x="${x(m) - w / 2}" y="${Y}" width="${w - .6}" height="44" fill="#f4ead2" opacity=".9"/>`; else s += `<rect x="${x(m) - w / 2}" y="${Y}" width="${w - .6}" height="27" fill="#1a120c" stroke="#d9a441" stroke-width=".5"/>`;
+    if (m % 12 === 0) s += `<text x="${x(m)}" y="${Y + 62}" font-size="13" text-anchor="middle" fill="${m === 60 ? "#f1cf7a" : "#b5a58e"}" font-family="Jost,sans-serif">do${m / 12 - 1}</text>`; }
+  const barre = (p, y, coul) => { const [e1, e2] = TESS[p].extremes, [c1, c2] = plage(p);
+    return `<rect x="${x(Math.min(e1, c1))}" y="${y + 9}" width="${x(Math.max(e2, c2)) - x(Math.min(e1, c1))}" height="4" fill="${coul}" opacity=".35"/><rect x="${x(c1)}" y="${y}" width="${x(c2) - x(c1)}" height="22" rx="2" fill="${coul}"/>
+      <text x="${x(c1) + 8}" y="${y + 16}" font-size="14" fill="#1b1310" font-family="Jost,sans-serif" font-weight="600">${nom(p)}</text>`; };
+  $("#clavier").setAttribute("viewBox", `0 0 600 ${Y + 72}`);
+  $("#clavier").innerHTML = MB.map((m, i) => barre(m.k, 10 + i * 40, m.c)).join("") + s + `<g id="cl-vif" visibility="hidden"><path d="M0 6V${Y + 46}" stroke="#f4ead2" stroke-width="2"/><circle cy="${Y - 8}" r="7" fill="#f4ead2"/></g>`;
+  $("#tess-texte").innerHTML = MB.map(m => { const p = m.k, me = mesures[p], [a, b] = plage(p);
+    return `<p><b class="${cl(p)}">${nom(p)}</b> : à l'aise de <b>${note(a)}</b> à <b>${note(b)}</b>. <span class="dim">${me ? `Mesuré ${quand(me.maj)}.` : m.note || ""}</span></p>`; }).join("");
+  if (!ecoute) peindreTest();
+}
+const T = { etape: 0, grave: null, aigu: null, cur: null, tenue: 0 };
+function peindreTest() {
+  const z = $("#test-corps"), m = mesures[moi];
+  if (T.etape === 0) z.innerHTML = `<p>Deux notes à chanter au micro : ta plus grave confortable, puis ta plus aiguë. Une minute, dans une pièce calme.</p>
+    <p class="dim">Confortable veut dire une note que tu peux tenir sans forcer, pas un record.</p><button class="plein" id="t-go">Commencer le test</button>`;
+  else if (T.etape < 3) { const g = T.etape === 1; z.innerHTML = `<p class="dim">Le repère clair sur le clavier suit ta voix.</p><p><b>${g ? "1. Ta note la plus grave" : "2. Ta note la plus aiguë"}</b><br><span class="dim">Chante « ah », ${g ? "descends" : "monte"} doucement et tiens la dernière note confortable.</span></p>
+    <div class="gros" id="t-note">…</div><p class="dim" id="t-ret">${g ? "Plus grave tenue" : "Plus aiguë tenue"} : <b id="t-best">aucune</b></p>
+    <div class="ligne"><button class="plein" id="t-val" disabled>Garder cette note</button><button id="t-raz">Recommencer</button><button class="discret" id="t-stop">Arrêter</button></div>`; }
+  else z.innerHTML = `<p>Ta tessiture confortable : <b>${note(T.grave)}</b> à <b>${note(T.aigu)}</b>, soit ${T.aigu - T.grave} demi-tons.</p>
+    <div class="ligne"><button data-adj="grave,-1">Grave −</button><button data-adj="grave,1">Grave +</button><button data-adj="aigu,-1">Aigu −</button><button data-adj="aigu,1">Aigu +</button></div>
+    <div class="ligne" style="margin-top:12px"><button class="plein" id="t-save">Enregistrer pour ${nom(moi)}</button><button id="t-ecoute">Écouter les deux notes</button><button class="discret" id="t-stop">Annuler</button></div>
+    ${m ? `<p class="dim" style="margin:10px 0 0">Mesure précédente : ${note(m.grave)} à ${note(m.aigu)}.</p>` : ""}`;
+}
+function ecouteTest() { const g = T.etape === 1; T.best = null; T.cur = null; T.tenue = 0;
+  ecouter(h => { const el = $("#t-note"); if (!el) return arreterEcoute();
+    const vif = $("#cl-vif"); if (vif) vif.setAttribute("visibility", h === null ? "hidden" : "visible");
+    if (h === null) { el.textContent = "…"; T.cur = null; T.tenue = 0; return; }
+    const n = Math.round(h); el.textContent = note(n); if (vif) vif.setAttribute("transform", `translate(${10 + (Math.max(36, Math.min(84, h)) - 36) / 48 * 580} 0)`);
+    if (n === T.cur) T.tenue++; else { T.cur = n; T.tenue = 1; }
+    if (T.tenue >= 10 && (T.best === null || (g ? n < T.best : n > T.best))) { T.best = n; $("#t-best").textContent = note(n); $("#t-val").disabled = false; } }); }
+$("#test").addEventListener("click", async e => { const id = e.target.id, adj = e.target.dataset.adj;
+  if (id === "t-go") { if (!(await micro())) return; T.etape = 1; peindreTest(); ecouteTest(); }
+  else if (id === "t-raz") ecouteTest(), $("#t-best").textContent = "aucune", $("#t-val").disabled = true;
+  else if (id === "t-val") { if (T.etape === 1) { T.grave = T.best; T.etape = 2; peindreTest(); ecouteTest(); } else { T.aigu = T.best; if (T.aigu <= T.grave) return dire("L'aiguë doit être au-dessus de la grave. Recommence."); T.etape = 3; arreterEcoute(); Micro.off(); peindreTest(); } }
+  else if (id === "t-stop") { arreterEcoute(); Micro.off(); T.etape = 0; peindreTest(); }
+  else if (adj) { const [k, v] = adj.split(","); T[k] += +v; if (T.aigu <= T.grave) T[k] -= +v; peindreTest(); }
+  else if (id === "t-ecoute") { jouer(T.grave, 1.2); jouer(T.aigu, 1.2, 1.4); }
+  else if (id === "t-save") { const l = { personne: moi, grave: T.grave, aigu: T.aigu, maj: new Date().toISOString() };
+    try { await upsert(TB + "_tessitures", "personne", l); mesures[moi] = l; T.etape = 0; peindreVoix(); dire("Tessiture enregistrée."); } catch { rater(); } }
+});
+
+/* ───────── Métronome ───────── */
+const SIGS = { "4/4": { n: 4, div: 1, fort: [0], unite: "à la noire" }, "3/4": { n: 3, div: 1, fort: [0], unite: "à la noire" }, "2/4": { n: 2, div: 1, fort: [0], unite: "à la noire" }, "6/8": { n: 6, div: 3, fort: [0, 3], unite: "à la noire pointée" } };
+const Metro = { bpm: 78, sig: "4/4", actif: false, i: 0, prochain: 0, tics: [], onTic: null, montee: null,
+  regler(bpm, sig) { this.bpm = Math.max(30, Math.min(240, Math.round(bpm))); if (sig) this.sig = sig; peindreMetro(); },
+  pas() { return 60 / this.bpm / SIGS[this.sig].div; },
+  demarrer() { const c = AC(); this.actif = true; this.i = 0; this.tics = []; this.prochain = c.currentTime + .12; this.boucle = setInterval(() => this.planifier(), 25); peindreMetro(); },
+  arreter() { this.actif = false; clearInterval(this.boucle); this.montee = null; peindreMetro(); },
+  planifier() { const c = ctx, S = SIGS[this.sig];
+    while (this.prochain < c.currentTime + .1) { const k = this.i % S.n, t = this.prochain, fort = k === 0, moyen = S.fort.includes(k);
+      const o = c.createOscillator(), g = c.createGain(); o.frequency.value = fort ? 1560 : moyen ? 1170 : 880; g.gain.setValueAtTime(fort ? .5 : moyen ? .38 : .2, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .06);
+      this.tics.push({ t, k }); if (this.tics.length > 400) this.tics.shift();
+      setTimeout(() => { $$("#m-pouls i").forEach((el, j) => el.classList.toggle("vif", j === k)); this.onTic && this.onTic(k, t); }, Math.max(0, (t - c.currentTime) * 1000));
+      this.i++; this.prochain += this.pas();
+      if (this.montee && this.i % (S.n * this.montee.mes) === 0) { if (this.bpm >= this.montee.a) { this.montee = null; $("#v-etat").textContent = "Arrivé. Bravo."; } else { this.bpm = Math.min(this.montee.a, this.bpm + this.montee.pas); setTimeout(peindreMetro, 0); } } } } };
+function peindreMetro() { const S = SIGS[Metro.sig];
+  $("#m-bpm").textContent = Metro.bpm; $("#m-unite").textContent = S.unite; $("#m-range").value = Metro.bpm; $("#m-go").textContent = Metro.actif ? "Arrêter" : "Démarrer";
+  if ($("#m-pouls").childElementCount !== S.n || $("#m-pouls").dataset.s !== Metro.sig) { $("#m-pouls").dataset.s = Metro.sig; $("#m-pouls").innerHTML = Array.from({ length: S.n }, (_, k) => `<i class="${S.fort.includes(k) ? "fort" : ""}"></i>`).join(""); }
+  $("#m-sig").innerHTML = Object.keys(SIGS).map(s => `<button data-sig="${s}" aria-pressed="${s === Metro.sig}">${s}</button>`).join("");
+  if (Metro.montee) $("#v-etat").textContent = `En montée : ${Metro.bpm} vers ${Metro.montee.a}.`; }
+$("#m-range").addEventListener("input", e => Metro.regler(+e.target.value));
+$("#m-moins").addEventListener("click", () => Metro.regler(Metro.bpm - 1)); $("#m-plus").addEventListener("click", () => Metro.regler(Metro.bpm + 1));
+$("#m-go").addEventListener("click", () => Metro.actif ? Metro.arreter() : Metro.demarrer());
+$("#m-sig").addEventListener("click", e => { const s = e.target.dataset.sig; if (s) { Metro.sig = s; Metro.i = 0; peindreMetro(); } });
+let taps = [];
+$("#m-tap").addEventListener("click", () => { const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t); if (taps.length > 2) Metro.regler(60000 / ((taps.at(-1) - taps[0]) / (taps.length - 1))); });
+$("#m-presets").innerHTML = CHANSONS.map(c => `<button data-tempo="${c.id}">${esc(c.titre)} : ${c.bpm}, ${c.sig}</button>`).join("");
+$("#v-go").addEventListener("click", () => { const n = id => Math.max(30, Math.min(240, +$(id).value || 60)); const de = n("#v-de"), a = n("#v-a");
+  if (a <= de) return dire("Le tempo d'arrivée doit dépasser celui de départ.");
+  Metro.arreter(); Metro.regler(de); Metro.montee = { a, pas: Math.max(1, +$("#v-pas").value || 4), mes: Math.max(1, +$("#v-mes").value || 4) }; Metro.demarrer(); });
+
+/* ───────── Préparateurs ───────── */
+const ITEMS = CFG.items;
+const ECHAUF = {
+  chant: [["Souffle", "Inspire sur 4 temps par le nez, expire sur 8 en « sss ». Épaules basses.", 60, null], ["Lèvres", "« Brrr » en sirène, du grave vers l'aigu et retour, sans pousser.", 60, null],
+    ["Cinq notes en « mmm »", "Suis le piano : cinq notes qui montent et redescendent, un demi-ton plus haut à chaque fois.", 90, "gamme"], ["Voyelles", "« Ma, mé, mi, mo, mu » sur une seule note, mâchoire souple.", 60, "tenue"],
+    ["Octave glissée", "« Ou » du grave à l'octave, en glissant. Laisse passer en voix de tête si ça serre.", 60, "octave"], ["Première phrase", "La première phrase de la chanson du jour, doucement, comme si tu la disais.", 60, null]],
+  guitare: [["Mains", "Secoue les mains, étire chaque doigt, tourne les poignets.", 30, null], ["Araignée", "Doigts 1-2-3-4 sur quatre cases, corde après corde, une note par clic.", 60, 60],
+    ["Main droite", "Cordes à vide, bas-haut régulier, le poignet seul bouge.", 60, 70], ["Les accords du jour", "Un accord par mesure, dans l'ordre de la grille. Pose tous les doigts ensemble.", 90, 60],
+    ["Le changement difficile", "Seulement les deux accords qui accrochent, aller-retour, sans regarder la main droite.", 60, 60]] };
+const P = { chant: { song: "sunshine", mode: "echauf" }, guitare: { song: "sunshine", mode: "echauf" } };
+const MODES = { chant: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Justesse"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]],
+  guitare: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Accordeur"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]] };
+function peindrePrep(qui) {
+  const z = $("#o-" + qui), st = P[qui], c = chanson(st.song);
+  let h = `<div class="ligne" style="margin-bottom:10px">${CHANSONS.map(x => `<button data-song="${x.id}" aria-pressed="${x.id === st.song}">${esc(x.titre)}</button>`).join("")}</div>
+    <div class="onglets" style="margin-bottom:14px">${MODES[qui].map(([m, l]) => `<button data-mode="${m}" aria-pressed="${m === st.mode}">${l}</button>`).join("")}</div>`;
+  const carte = (titre, texte, exo, bouton, plus = "") => `<div class="bloc lance"><h3>${titre}</h3><p>${texte}</p><button class="plein" data-exo="${exo}">${bouton}</button>${plus}</div>`;
+  if (st.mode === "echauf") h += carte(qui === "chant" ? "Six minutes avant de chanter" : "Cinq minutes avant de jouer", qui === "chant" ? "Une consigne à la fois, plein écran. Le piano joue dans ta tessiture." : "Une consigne à la fois, plein écran. Le métronome se lance quand il faut.", "echauf", "Commencer l'échauffement")
+    + ECHAUF[qui].map((e, i) => `<div class="etape"><b>${i + 1}</b><div><strong style="color:var(--ivoire)">${e[0]}</strong> <small>${e[2]} s</small><br>${e[1]}</div></div>`).join("");
+  else if (st.mode === "chanson") h += ficheChanson(c, qui) + `<div class="bloc n"><h3>À travailler</h3><p style="margin:0">${qui === "chant" ? c.travail : "Jouer la grille entière au métronome sans s'arrêter, même si un accord sonne mal : le rythme passe avant la propreté."}</p></div>` + (qui === "guitare" ? `<div class="bloc"><h3>À deux guitares</h3>${ideesGuitares(c.reels, c.sig, CFG.grave)}</div>` : "");
+  else if (st.mode === "justesse") h += qui === "chant"
+    ? carte("Chanter juste", `Les notes de la chanson, dans ta voix. Ta voix dessine une trace : garde-la sur la ligne du milieu trois secondes pour valider chaque note.${aide("justesse")}`, "justesse", "Ouvrir l'exercice")
+    : carte("Accorder la guitare", "Joue une corde à vide : l'accordeur reconnaît laquelle et te dit de tendre ou de détendre.", "justesse", "Ouvrir l'accordeur");
+  else if (st.mode === "rythme") h += carte("Tomber sur le temps", `${qui === "chant" ? "Dis « ta »" : "Gratte un accord étouffé"} sur chaque clic. Chaque attaque se pose sur une jauge : à gauche tu es en avance, à droite en retard.${aide("latence")}`, "rythme", "Ouvrir l'exercice", `<p class="dim" style="margin:10px 0 0">Mesure indicative, à quelques centièmes près, et faussée en Bluetooth.</p>`);
+  else if (st.mode === "vitesse") h += carte("Monter en vitesse", qui === "chant" ? "Le tempo grimpe pendant que tu dis le texte en rythme. Tu arrêtes quand ça accroche : c'est ton tempo de travail." : "Le tempo grimpe pendant que tu enchaînes la grille. Tu arrêtes au premier changement en retard : c'est ton tempo de travail.", "vitesse", "Ouvrir l'exercice")
+    + (qui === "guitare" ? carte("Changements en une minute", "Deux accords, une minute, un gros bouton à toucher à chaque changement propre.", "chg", "Ouvrir l'exercice") : "");
+  else h += `<p class="dim">Pour mardi ${deIso(mardis(1)[0]).getDate()} ${MOIS[deIso(mardis(1)[0]).getMonth()]}. ${autres().length > 1 ? "Les autres voient" : nom(autre()) + " voit"} ce que tu coches.${aide("liste")}</p>
+    ${ITEMS.map(it => { const f = q => prep.some(r => r.personne === q && r.item === it && r.fait); return `<label class="coche"><input type="checkbox" data-item="${esc(it)}" ${f(moi) ? "checked" : ""}><span style="color:var(--ivoire);font-size:17px">${esc(it)}</span><small>${autres().filter(f).map(k => `<span class="${cl(k)}">${nom(k)} ✓</span>`).join(" ")}</small></label>`; }).join("")}`;
+  z.innerHTML = h;
+}
+function cibles(c) { const k = moi || CLES[0], [a, b] = plage(k), dep = (c.depart || {})[k], r = []; for (let m = a; m <= b && r.length < 8; m++) if (c.gamme.includes(m % 12) && (dep == null || m >= dep - 5)) r.push(m); return r.length ? r : [dep ?? a + 5]; }
+function paires(c) { const a = c.accords, r = []; for (let i = 0; i < a.length - 1 && r.length < 4; i++) r.push(a[i] + " ↔ " + a[i + 1]); return r; }
+
+/* ───────── Exercices plein écran ───────── */
+const Exo = { el: null, h: null, verrou: null };
+const anneau = id => `<svg class="anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fond"/><circle id="${id}" cx="60" cy="60" r="52" class="arc" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>`;
+const arc = (id, f) => { const e = document.getElementById(id); if (e) e.setAttribute("stroke-dashoffset", 326.7 * (1 - Math.max(0, Math.min(1, f)))); };
+const pointsTemps = sig => Array.from({ length: SIGS[sig].n }, (_, k) => `<i class="${SIGS[sig].fort.includes(k) ? "fort" : ""}"></i>`).join("");
+function ouvrirExo(titre, corps) {
+  fermerExo(); const d = document.createElement("div"); d.id = "exo"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", titre);
+  d.innerHTML = `<header><h3>${titre}</h3><button id="exo-x">Terminer</button></header><div id="exo-c">${corps}</div>`;
+  document.body.appendChild(d); document.body.style.overflow = "hidden"; Exo.el = d; bulle.style.display = "none";
+  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(v => { if (Exo.el) Exo.verrou = v; else v.release(); }).catch(() => {}); } catch {}
+  $("#exo-x").addEventListener("click", fermerExo); return $("#exo-c");
+}
+function fermerExo() {
+  if (!Exo.el) return; clearInterval(Exo.h); if (F.jeu) fPause(); clearInterval(F.h); F.part = null; arreterEcoute(); stopEchauf(); arreterLecture(); Metro.onTic = null; if (Metro.actif) Metro.arreter(); finAttaques(); Micro.off();
+  try { Exo.verrou && Exo.verrou.release(); } catch {} Exo.verrou = null; Exo.el.remove(); Exo.el = null; document.body.style.overflow = "";
+}
+const battre = k => $$("#x-pouls i").forEach((el, j) => el.classList.toggle("vif", j === k));
+async function cocher(item) { if (!moi || prep.some(r => r.personne === moi && r.item === item)) return; const semaine = mardis(1)[0];
+  prep.push({ semaine, personne: moi, item, fait: true }); peindreAccueil(); try { await upsert(TB + "_prep", "semaine,personne,item", { semaine, personne: moi, item, fait: true, maj: new Date().toISOString() }); } catch {} }
+
+/* Échauffement : un anneau qui se vide, une consigne à la fois */
+let ech = null;
+function stopEchauf() { if (ech) { clearTimeout(ech.son); ech = null; } }
+function motif(type, tour) { if (!ech) return; const [a, b] = plage(moi || CLES[0]); let base = a + 2 + tour, seq, pas = .42;
+  if (type === "gamme") seq = [0, 2, 4, 5, 7, 5, 4, 2, 0]; else if (type === "tenue") { seq = [0]; pas = 3; } else { seq = [0, 12, 0]; pas = 1.1; }
+  if (base + Math.max(...seq) > b - 1) { tour = 0; base = a + 2; }
+  seq.forEach((s, k) => jouer(base + s, pas * .95, k * pas, .18));
+  const el = $("#e-aide"); if (el) el.textContent = `Le piano part de ${note(base)}. Il monte d'un demi-ton à chaque tour.`;
+  ech.son = setTimeout(() => motif(type, tour + 1), (seq.length * pas + 1.6) * 1000); }
+function exoEchauf(qui) {
+  const E = ECHAUF[qui]; let i = 0, reste = 0, pause = false;
+  ouvrirExo(qui === "chant" ? "Échauffement de la voix" : "Échauffement des mains", `<div class="pas-points">${E.map(() => "<i></i>").join("")}</div>
+    <div class="anneau-z">${anneau("e-arc")}<b id="e-sec"></b></div><h2 id="e-titre"></h2><p class="grand" id="e-texte"></p><p class="dim" id="e-aide"></p>
+    <div class="pouls" id="x-pouls"></div><div class="ligne centre"><button id="e-prec">Précédent</button><button class="plein" id="e-pause">Pause</button><button id="e-suiv">Passer</button></div><p class="dim centre-t" id="e-apres"></p>`);
+  const aides = () => { stopEchauf(); arreterLecture(); if (Metro.actif) Metro.arreter(); $("#x-pouls").innerHTML = ""; $("#e-aide").textContent = "";
+    if (pause || i >= E.length) return; const a = E[i][3]; ech = { i };
+    if (qui === "guitare" && a) { Metro.regler(a, "4/4"); $("#x-pouls").innerHTML = pointsTemps("4/4"); Metro.onTic = battre; Metro.demarrer(); $("#e-aide").textContent = `Métronome à ${a}.`; }
+    if (qui === "chant" && a) motif(a, 0); };
+  const aller = n => { i = Math.max(0, n); $$(".pas-points i").forEach((p, j) => p.className = j < i ? "fait" : j === i ? "cours" : "");
+    if (i >= E.length) { clearInterval(Exo.h); pause = true; aides(); arc("e-arc", 1); $("#e-sec").textContent = "✓"; $("#e-titre").textContent = "Tu es prêt" + (fem(moi) ? "e" : "");
+      $("#e-texte").textContent = "Échauffement terminé. Je l'ai coché dans « Prêt pour mardi »."; $("#e-apres").textContent = ""; $("#e-pause").textContent = "Fermer"; $("#e-pause").onclick = fermerExo; $("#e-suiv").hidden = $("#e-prec").hidden = true; cocher(ITEMS[0]); return; }
+    reste = E[i][2]; $("#e-titre").textContent = E[i][0]; $("#e-texte").textContent = E[i][1]; $("#e-apres").textContent = E[i + 1] ? "Ensuite : " + E[i + 1][0].toLowerCase() : "Dernière étape";
+    $("#e-sec").textContent = reste; arc("e-arc", 1); aides(); };
+  $("#e-suiv").onclick = () => aller(i + 1); $("#e-prec").onclick = () => aller(i - 1);
+  $("#e-pause").onclick = () => { pause = !pause; $("#e-pause").textContent = pause ? "Reprendre" : "Pause"; aides(); };
+  Exo.h = setInterval(() => { if (pause) return; reste--; $("#e-sec").textContent = Math.max(0, reste); arc("e-arc", reste / E[i][2]); if (reste <= 0) aller(i + 1); }, 1000);
+  AC(); aller(0);
+}
+
+/* Justesse et accordeur : la voix dessine sa trace, la cible est la ligne du milieu */
+const CORDES = [[40, "mi"], [45, "la"], [50, "ré"], [55, "sol"], [59, "si"], [64, "mi"]];
+async function exoJustesse(qui) {
+  const accordeur = qui === "guitare", c = chanson(P[qui].song), notes = accordeur ? CORDES.map(x => x[0]) : cibles(c), demi = accordeur ? 100 : 300, tol = accordeur ? 8 : 25;
+  ouvrirExo(accordeur ? "Accordeur" : "Justesse", `<div class="puces" id="j-puces">${notes.map((m, k) => `<button data-n="${m}">${accordeur ? CORDES[k][1] : note(m)}</button>`).join("")}</div>
+    <canvas id="j-cv"></canvas><div class="lecture"><div class="anneau-z petit">${anneau("j-arc")}<b id="j-note">…</b></div><p class="grand" id="j-hint">${accordeur ? "Joue une corde à vide." : "Choisis une note : je la joue, puis chante-la."}</p></div>
+    <p class="dim centre-t" id="j-bilan">${accordeur ? "La ligne du milieu est la note juste. La trace est ta corde." : "Tiens la note trois secondes dans la bande claire pour la valider."}</p>`);
+  if (!(await micro())) return fermerExo(); if (!Exo.el) return;
+  const cv = $("#j-cv"), g = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), Wc = cv.clientWidth, Hc = cv.clientHeight; cv.width = Wc * dpr; cv.height = Hc * dpr; g.scale(dpr, dpr);
+  let cible = accordeur ? null : null, hist = [], tenue = 0, faites = new Set();
+  const y = cents => Hc / 2 - cents / demi * (Hc / 2 - 14);
+  const dessiner = () => { g.clearRect(0, 0, Wc, Hc); g.fillStyle = "rgba(159,211,154,.16)"; g.fillRect(0, y(tol), Wc, y(-tol) - y(tol));
+    g.font = "13px Jost, sans-serif"; g.textBaseline = "middle";
+    for (let st = -Math.floor(demi / 100); st <= Math.floor(demi / 100); st++) { g.strokeStyle = st ? "rgba(217,164,65,.22)" : "#d9a441"; g.lineWidth = st ? 1 : 2; g.beginPath(); g.moveTo(0, y(st * 100)); g.lineTo(Wc, y(st * 100)); g.stroke();
+      if (cible !== null && !accordeur) { g.fillStyle = st ? "#b5a58e" : "#f1cf7a"; g.fillText(note(cible + st), 6, y(st * 100) - 9); } }
+    if (accordeur) { g.fillStyle = "#b5a58e"; g.fillText("trop haut", 6, 14); g.fillText("trop bas", 6, Hc - 12); }
+    hist.forEach((p, k) => { if (p === null) return; const x = Wc - 18 - (hist.length - 1 - k) * (Wc - 30) / 70, dernier = k === hist.length - 1, ok = Math.abs(p) <= tol;
+      g.fillStyle = ok ? "#9fd39a" : "#f1cf7a"; g.globalAlpha = dernier ? 1 : .25 + .6 * k / hist.length; g.beginPath(); g.arc(x, y(Math.max(-demi, Math.min(demi, p))), dernier ? 9 : 3.5, 0, 7); g.fill(); }); g.globalAlpha = 1; };
+  const choisir = m => { cible = m; hist = []; tenue = 0; arc("j-arc", 0); $$("#j-puces button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === m)); $("#j-note").textContent = note(m).replace(/\d/, ""); $("#j-hint").textContent = "Écoute… puis chante."; jouer(m, 1.3); };
+  $("#j-puces").addEventListener("click", e => { const n = e.target.dataset.n; if (n && !accordeur) choisir(+n); else if (n) jouer(+n, 1.5); });
+  dessiner();
+  ecouter(h => { if (!Exo.el) return arreterEcoute();
+    if (accordeur && h !== null) { const pr = CORDES.reduce((a, b) => Math.abs(b[0] - h) < Math.abs(a[0] - h) ? b : a); if (cible !== pr[0]) { cible = pr[0]; hist = []; } $$("#j-puces button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === cible)); $("#j-note").textContent = pr[1]; }
+    if (cible === null) return; const cents = h === null ? null : (h - cible) * 100; hist.push(cents); if (hist.length > 70) hist.shift(); dessiner();
+    if (cents === null) { if (!accordeur) tenue = Math.max(0, tenue - 60); arc("j-arc", tenue / 3000); return; }
+    const ok = Math.abs(cents) <= tol; $("#j-hint").textContent = ok ? (accordeur ? "Juste ✓" : "Juste. Tiens.") : accordeur ? (cents < 0 ? "Trop bas : tends la corde ↑" : "Trop haut : détends la corde ↓") : Math.abs(cents) > 250 ? (cents < 0 ? "Beaucoup trop bas ↑" : "Beaucoup trop haut ↓") : cents < 0 ? "Un peu bas : monte ↑" : "Un peu haut : descends ↓";
+    $("#j-hint").className = "grand " + (ok ? "ok" : "");
+    if (accordeur) { arc("j-arc", ok ? 1 : 0); return; }
+    tenue = ok ? tenue + 60 : Math.max(0, tenue - 120); arc("j-arc", tenue / 3000);
+    if (tenue >= 3000) { faites.add(cible); const b = $(`#j-puces [data-n="${cible}"]`); b.classList.add("fait"); jouer(cible + 12, .25, 0, .12); jouer(cible + 19, .4, .15, .12);
+      $("#j-bilan").textContent = `${faites.size} note${faites.size > 1 ? "s" : ""} validée${faites.size > 1 ? "s" : ""} sur ${notes.length}.`; const suiv = notes.find(n => !faites.has(n)); cible = null; tenue = 0;
+      if (suiv === undefined) { $("#j-hint").textContent = "Toutes les notes sont validées."; $("#j-note").textContent = "✓"; arc("j-arc", 1); } else { $("#j-hint").textContent = "Validée. Note suivante…"; setTimeout(() => Exo.el && choisir(suiv), 1100); } } });
+}
+
+/* Placement rythmique : chaque attaque tombe sur une jauge, à gauche en avance, à droite en retard */
+const CODE_ATTAQUES = `class A extends AudioWorkletProcessor{constructor(){super();this.l=0;this.r=0;this.d=0}process(i){const x=i[0][0];if(!x)return true;let e=0;for(let k=0;k<x.length;k++)e+=x[k]*x[k];e=Math.sqrt(e/x.length);
+this.l+=(e-this.l)*.02;this.r=e>this.r?e:this.r*.9;if(this.r>.02&&this.r>this.l*3.2&&currentTime-this.d>.14){this.d=currentTime;this.port.postMessage({t:currentTime,n:this.r})}return true}}registerProcessor("attaques",A)`;
+let noeudA = null;
+async function attaques(fn) { const c = AC(); if (!c.audioWorklet) throw new Error("worklet");
+  if (!attaques.pret) { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([CODE_ATTAQUES], { type: "application/javascript" }))); attaques.pret = true; }
+  noeudA = new AudioWorkletNode(c, "attaques"); noeudA.port.onmessage = e => fn(e.data); Micro.src.connect(noeudA); }
+function finAttaques() { try { Micro.src.disconnect(noeudA); } catch {} noeudA = null; }
+function exoRythme(qui) {
+  const c = chanson(P[qui].song), etatCal = () => mem.get("lat", null) === null ? "Téléphone non calibré : le résultat peut être décalé." : `Calibré : ${Math.round(mem.get("lat", 0) * 1000)} ms de latence.`;
+  ouvrirExo("Placement rythmique", `<p class="grand centre-t" id="p-etat">${qui === "chant" ? "Dis « ta » sur chaque clic." : "Gratte un accord étouffé sur chaque clic."}</p>
+    <div class="pouls gros-p" id="x-pouls">${pointsTemps(c.sig)}</div>
+    <div class="jauge" id="p-jauge"><span class="g">en avance</span><span class="d">en retard</span></div>
+    <p class="verdict centre-t" id="p-verdict">&nbsp;</p><p class="dim centre-t" id="p-detail">Quatre mesures à ${c.bpm}, après une mesure pour rien. Écouteurs à fil conseillés.</p>
+    <div class="ligne centre"><button class="plein" id="p-go">Commencer</button><button id="p-cal">Calibrer ce téléphone</button></div><p class="dim centre-t" id="p-cal-etat">${etatCal()}</p>`);
+  const lancer = async calib => { if (Metro.actif) return; if (!(await micro())) return; if (!Exo.el) return;
+    const hits = [], J = $("#p-jauge"), V = $("#p-verdict"), D = $("#p-detail"), E = $("#p-etat"); $$("#p-jauge b").forEach(b => b.remove()); V.innerHTML = "&nbsp;"; V.className = "verdict centre-t";
+    Metro.regler(calib ? 90 : c.bpm, calib ? "4/4" : c.sig); $("#x-pouls").innerHTML = pointsTemps(Metro.sig);
+    const S = SIGS[Metro.sig], temps = calib ? 8 : S.n / S.div * 4, intro = calib ? 0 : S.n, total = intro + temps * S.div, demi = Metro.pas() * S.div / 2, sys = (ctx.outputLatency || 0) + (ctx.baseLatency || 0), lat = mem.get("lat", null) ?? sys, par = new Map();
+    const poser = h => { if (calib || !Exo.el) return; const cand = Metro.tics.filter((t, n) => n >= intro && t.k % S.div === 0).map(t => [t, h.t - lat - t.t]).sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
+      if (!cand || Math.abs(cand[1]) > demi * .9 || (Math.abs(cand[1]) < .025 && h.n < .06)) return; const ms = cand[1] * 1000, anc = par.get(cand[0].t); if (anc !== undefined && Math.abs(anc) <= Math.abs(ms)) return; par.set(cand[0].t, ms);
+      $$("#p-jauge b.neuf").forEach(b => b.classList.remove("neuf")); const b = document.createElement("b"); b.className = "neuf " + (Math.abs(ms) <= 30 ? "ok" : ""); b.style.left = Math.max(3, Math.min(97, 50 + ms / 150 * 50)) + "%"; J.appendChild(b);
+      V.textContent = Math.abs(ms) <= 30 ? "Dans le temps" : ms < 0 ? `${Math.round(-ms)} ms trop tôt` : `${Math.round(ms)} ms trop tard`; V.className = "verdict centre-t " + (Math.abs(ms) <= 30 ? "ok" : "bof"); };
+    try { await attaques(h => { hits.push(h); poser(h); }); } catch { Micro.off(); return dire("Ce navigateur ne permet pas cette mesure."); }
+    E.textContent = calib ? "Pose le téléphone, sans écouteurs, et ne fais aucun bruit." : "Écoute la mesure pour rien…"; D.textContent = "";
+    $("#p-go").hidden = $("#p-cal").hidden = true;
+    Metro.onTic = k => { battre(k); if (!calib && Metro.i > intro) E.textContent = "À toi : une attaque par temps."; }; Metro.demarrer();
+    await new Promise(r => { const h = setInterval(() => { if (!Exo.el || Metro.i >= total + 1 || !Metro.actif) { clearInterval(h); r(); } }, 50); }); if (!Exo.el) return;
+    await new Promise(r => setTimeout(r, 350)); const tics = Metro.tics.slice(intro, total).filter(t => t.k % S.div === 0); Metro.onTic = null; Metro.arreter(); finAttaques(); Micro.off(); battre(-1); $("#p-go").hidden = $("#p-cal").hidden = false;
+    if (calib) { const d = tics.map(t => { const h = hits.find(x => x.t - t.t > -.02 && x.t - t.t < .35); return h ? h.t - t.t : null; }).filter(x => x !== null).sort((a, b) => a - b);
+      if (d.length < 5) { E.textContent = "Je n'entends pas le clic."; D.textContent = "Monte le volume, retire les écouteurs et recommence."; return; }
+      mem.set("lat", d[d.length >> 1]); E.textContent = "Téléphone calibré."; $("#p-cal-etat").textContent = etatCal(); return; }
+    const ok = [...par.values()]; E.textContent = "Terminé.";
+    if (ok.length < 4) { V.textContent = "Trop peu d'attaques entendues"; V.className = "verdict centre-t ko"; D.textContent = "Rapproche le micro et marque bien chaque temps."; return; }
+    const moy = ok.reduce((a, b) => a + b, 0) / ok.length, disp = Math.sqrt(ok.reduce((a, b) => a + (b - moy) ** 2, 0) / ok.length);
+    V.textContent = Math.abs(moy) < 15 ? "Dans le temps" : moy < 0 ? `En avance de ${Math.round(-moy)} ms` : `En retard de ${Math.round(moy)} ms`; V.className = "verdict centre-t " + (Math.abs(moy) < 15 && disp < 30 ? "ok" : "bof");
+    D.textContent = `Régularité ± ${Math.round(disp)} ms, ${ok.length} temps sur ${tics.length} entendus. ${disp < 25 ? "Très régulier." : disp < 45 ? "Correct : vise ± 25 ms." : "Irrégulier : ralentis le tempo."}`; $("#p-go").textContent = "Recommencer"; };
+  $("#p-go").onclick = () => lancer(false); $("#p-cal").onclick = () => lancer(true);
+}
+
+/* Vitesse : le tempo grimpe, la barre montre où on en est, un bouton pour dire « je décroche » */
+function exoVitesse(qui) {
+  const c = chanson(P[qui].song), cle = qui + "-" + c.id, bas = Math.round(c.bpm * .7), haut = Math.round(c.bpm * 1.15); let de = bas, a = c.bpm;
+  ouvrirExo("Monter en vitesse", `<div class="puces"><button data-v="${bas},${c.bpm}" aria-pressed="true">De ${bas} à ${c.bpm}</button><button data-v="${c.bpm},${haut}" aria-pressed="false">De ${c.bpm} à ${haut}</button></div>
+    <div class="tempo geant"><b id="v-bpm">${bas}</b><span class="dim">${SIGS[c.sig].unite}</span></div><div class="pouls gros-p" id="x-pouls">${pointsTemps(c.sig)}</div>
+    <div class="barre"><i id="v-barre"></i></div><div class="ligne espace dim"><span id="v-de">${bas}</span><span id="v-palier">+4 toutes les 4 mesures</span><span id="v-a">${c.bpm}</span></div>
+    <p class="grand centre-t" id="v-msg">${qui === "chant" ? "Dis le texte en rythme, sans chanter." : "Enchaîne les accords de la grille."}</p>
+    <div class="ligne centre"><button class="plein" id="v-go2">Démarrer</button><button id="v-stop" hidden>Je décroche ici</button></div>
+    <p class="dim centre-t" id="v-rec">${mem.get("travail", {})[cle] ? `Ton dernier tempo de travail : ${mem.get("travail", {})[cle]}.` : "Arrête dès qu'un passage arrive en retard : ce sera ton tempo de travail."}</p>`);
+  const maj = () => { $("#v-bpm").textContent = Metro.bpm; $("#v-barre").style.width = Math.max(0, Math.min(100, (Metro.bpm - de) / (a - de) * 100)) + "%"; };
+  const fin = msg => { Metro.onTic = null; if (Metro.actif) Metro.arreter(); battre(-1); $("#v-msg").textContent = msg; $("#v-go2").hidden = false; $("#v-go2").textContent = "Recommencer"; $("#v-stop").hidden = true; };
+  $(".puces", Exo.el).addEventListener("click", e => { const v = e.target.dataset.v; if (!v || Metro.actif) return; [de, a] = v.split(",").map(Number); $$(".puces button", Exo.el).forEach(b => b.setAttribute("aria-pressed", b === e.target)); $("#v-bpm").textContent = de; $("#v-de").textContent = de; $("#v-a").textContent = a; $("#v-barre").style.width = "0"; });
+  $("#v-go2").onclick = () => { Metro.regler(de, c.sig); Metro.montee = { a, pas: 4, mes: 4 }; $("#v-go2").hidden = true; $("#v-stop").hidden = false; $("#v-msg").textContent = qui === "chant" ? "Dis le texte en rythme, sans chanter." : "Enchaîne les accords de la grille.";
+    Metro.onTic = k => { battre(k); maj(); if (!Metro.montee && Metro.bpm >= a) { const r = mem.get("travail", {}); r[cle] = a; mem.set("travail", r); fin(`Arrivé à ${a} sans décrocher. Bravo.`); } }; Metro.demarrer(); maj(); };
+  $("#v-stop").onclick = () => { const t = Math.max(de, Metro.bpm - 4), r = mem.get("travail", {}); r[cle] = t; mem.set("travail", r); fin(`Ton tempo de travail : ${t}. Reste dessus jusqu'à ce que ce soit facile.`); $("#v-rec").textContent = ""; };
+}
+function exoChangements(qui) {
+  const c = chanson(P[qui].song), P2 = paires(c); let paire = P2[0], n = 0, reste = 60, actif = false;
+  const dessins = () => paire.split(" ↔ ").map(diagramme).join('<span class="fleche">↔</span>');
+  ouvrirExo("Changements en une minute", `<div class="puces">${P2.map((p, k) => `<button data-p="${p}" aria-pressed="${!k}">${p}</button>`).join("")}</div>
+    <div class="accords grands" id="c-diag">${dessins()}</div><div class="anneau-z">${anneau("c-arc")}<b id="c-sec">60</b></div>
+    <button class="plein tape" id="c-tape">Démarrer</button><p class="grand centre-t" id="c-msg">Une minute. Touche le bouton à chaque changement propre.</p><p class="dim centre-t" id="c-rec"></p>`);
+  const rec = () => { const r = mem.get("chg", {})[paire]; $("#c-rec").textContent = r ? `Ton record sur ${paire} : ${r}. Vise 30 avant de monter le tempo.` : "Vise 30 changements avant de monter le tempo."; }; rec(); arc("c-arc", 1);
+  $(".puces", Exo.el).addEventListener("click", e => { const p = e.target.dataset.p; if (!p || actif) return; paire = p; $$(".puces button", Exo.el).forEach(b => b.setAttribute("aria-pressed", b === e.target)); $("#c-diag").innerHTML = dessins(); rec(); });
+  $("#c-tape").onclick = () => { if (!actif) { actif = true; n = 0; reste = 60; $("#c-tape").textContent = "0"; $("#c-msg").textContent = "C'est parti.";
+      Exo.h = setInterval(() => { reste--; $("#c-sec").textContent = reste; arc("c-arc", reste / 60); if (reste <= 0) { clearInterval(Exo.h); actif = false; jouer(81, .4); const r = mem.get("chg", {}), best = Math.max(r[paire] || 0, n); r[paire] = best; mem.set("chg", r);
+        $("#c-msg").textContent = `${n} changements${n >= best && n ? ", c'est ton record" : ""}.`; $("#c-tape").textContent = "Recommencer"; rec(); } }, 1000); return; }
+    n++; $("#c-tape").textContent = n; };
+}
+const EXOS = { echauf: exoEchauf, justesse: exoJustesse, rythme: exoRythme, vitesse: exoVitesse, chg: exoChangements };
+
+$("#atelier").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const zone = e.target.closest("#o-chant,#o-guitare"), qui = zone ? zone.id.slice(2) : null, d = b.dataset;
+  if (d.o) return location.hash = "#atelier/" + d.o;
+  if (!qui) return;
+  if (d.song) { P[qui].song = d.song; peindrePrep(qui); } else if (d.mode) { P[qui].mode = d.mode; peindrePrep(qui); } else if (d.exo) EXOS[d.exo](qui);
+});
+$("#atelier").addEventListener("change", async e => { const it = e.target.dataset.item; if (!it) return; const semaine = mardis(1)[0], fait = e.target.checked;
+  prep = prep.filter(r => !(r.personne === moi && r.item === it)); if (fait) prep.push({ semaine, personne: moi, item: it, fait: true }); peindreAccueil();
+  try { fait ? await upsert(TB + "_prep", "semaine,personne,item", { semaine, personne: moi, item: it, fait: true, maj: new Date().toISOString() }) : await api(`${TB}_prep?semaine=eq.${semaine}&personne=eq.${moi}&item=eq.${encodeURIComponent(it)}`, { method: "DELETE" }); } catch { rater(); } });
+
+/* ───────── Harmoniste : assistant d'harmonie, idées à deux guitares ───────── */
+const PCS = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const W = { src: CHANSONS[0].id, mel: CLES[0], har: CLES[1], type: null, parts: mem.get("parts", null) || (mem.get("part", null) ? [mem.get("part", null)] : []) };
+const partW = () => /^imp\d+$/.test(W.src) ? W.parts[+W.src.slice(3)] : null;
+const TYPES = [
+  { id: "fins", nom: "Seulement les fins de phrase", iv: [3, 4], deg: 2, court: "L'harmonie n'arrive que sur le dernier mot.",
+    son: "Vous chantez seul ou à l'unisson, et la seconde voix ne se sépare que sur la dernière note de chaque phrase. Peu à apprendre, effet immédiat : la meilleure porte d'entrée." },
+  { id: "octave", nom: "À l'octave", iv: [0, 0], deg: 0, court: "La même mélodie, une octave d'écart.",
+    son: "Les deux voix chantent la même chose à une octave d'écart. Son plein, presque solennel, et aucun frottement possible. Sur toute une chanson cela peut sembler sage : gardez-le pour les refrains ou les phrases fortes." },
+  { id: "sixte_b", nom: "Sixte en dessous", iv: [-9, -8], deg: -5, court: "Aéré, naturel entre voix grave et voix de femme.",
+    son: "La seconde voix suit la mélodie cinq notes plus bas. C'est une tierce retournée : aussi douce, mais plus aérée, et la mélodie reste devant. C'est souvent l'écart naturel entre une basse et une alto." },
+  { id: "tierce_h", nom: "Tierce au-dessus", iv: [3, 4], deg: 2, court: "Le son de duo le plus fondu.",
+    son: "La seconde voix suit la mélodie deux notes plus haut. C'est le son de duo le plus fondu, très chaleureux. Le piège : la voix du dessus attire l'oreille et vole la mélodie, elle doit donc chanter plus doucement." },
+  { id: "tierce_b", nom: "Tierce en dessous", iv: [-4, -3], deg: -2, court: "Fondu aussi, la mélodie reste devant.",
+    son: "La seconde voix suit deux notes plus bas. Même douceur que la tierce au-dessus, mais la mélodie garde la première place. Le piège : dans le grave, deux voix aussi serrées deviennent vite troubles." },
+  { id: "bourdon", nom: "Note tenue", bourdon: true, court: "L'un tient une note, l'autre chante.",
+    son: "L'un tient une seule note, la tonique, pendant que l'autre chante la mélodie. Couleur hypnotique, un peu ancienne. Rien à mémoriser, mais il faut du souffle et une note bien stable." },
+  { id: "reponse", nom: "Question et réponse", reponse: true, court: "Chacun sa phrase, chacun son octave.",
+    son: "Pas d'harmonie simultanée : l'un chante une phrase, l'autre répond ou la reprend. Chacun reste dans son octave confortable. Parfait pour les chansons qui racontent une histoire à deux personnages." }];
+const RELATION = { octave: { "-24": "deux octaves en dessous", "-12": "une octave en dessous", "12": "une octave au-dessus", "24": "deux octaves au-dessus" },
+  tierce_h: { "-24": "une sixte et une octave en dessous", "-12": "une sixte en dessous (la tierce descendue d'une octave)", "0": "une tierce au-dessus", "12": "une dixième au-dessus (tierce plus octave)", "24": "une tierce et deux octaves au-dessus" },
+  tierce_b: { "-24": "une tierce et deux octaves en dessous", "-12": "une dixième en dessous (tierce plus octave)", "0": "une tierce en dessous", "12": "une sixte au-dessus (la tierce montée d'une octave)", "24": "une sixte et une octave au-dessus" },
+  sixte_b: { "-24": "une sixte et deux octaves en dessous", "-12": "une sixte et une octave en dessous", "0": "une sixte en dessous", "12": "une tierce au-dessus (la sixte montée d'une octave)", "24": "une dixième au-dessus (tierce plus octave)" } };
+RELATION.fins = RELATION.tierce_h;
+
+function lireXML(txt, nom) {
+  const doc = new DOMParser().parseFromString(txt, "application/xml");
+  if (doc.querySelector("parsererror") || !doc.querySelector("part")) throw new Error("xml");
+  const tx = (el, s) => el.querySelector(s)?.textContent;
+  let best = null;
+  for (const part of doc.querySelectorAll("part")) {
+    let div = 1, fifths = 0, sig = "4/4", silence = 99, dern = null; const notes = [], reels = [], mes = [];
+    for (const me of part.querySelectorAll("measure")) { let pos = 0, fin = 0; const M = { u: 0, ev: [], acc: [] };
+      for (const el of me.children) {
+        if (el.tagName === "attributes") { div = +tx(el, "divisions") || div; if (tx(el, "key fifths") != null) fifths = +tx(el, "key fifths"); if (tx(el, "time beats")) sig = tx(el, "time beats") + "/" + tx(el, "time beat-type"); }
+        else if (el.tagName === "backup") pos -= +tx(el, "duration") || 0;
+        else if (el.tagName === "forward") { pos += +tx(el, "duration") || 0; fin = Math.max(fin, pos); }
+        else if (el.tagName === "harmony") { const r = tx(el, "root root-step"); if (!r) continue; const u = Math.round((pos + (+tx(el, "offset") || 0)) / div * 4);
+          if (/N\.?C/i.test(el.querySelector("kind")?.getAttribute("text") || "")) { M.acc.push([u, "sans accord"]); continue; }
+          const al = +tx(el, "root root-alter") || 0, k = el.querySelector("kind"), a = r + (al < 0 ? "♭" : al > 0 ? "♯" : "") + (k?.getAttribute("text") ?? (k?.textContent.startsWith("minor") ? "m" : ""));
+          if (!reels.includes(a)) reels.push(a); M.acc.push([u, a]); }
+        else if (el.tagName === "note") { if (el.querySelector("grace")) continue; const dur = +tx(el, "duration") || 0; if (el.querySelector("chord")) continue;
+          const v = tx(el, "voice"), debut = pos; pos += dur; fin = Math.max(fin, pos); if (v && v !== "1") continue;
+          const d = dur / div, p = el.querySelector("pitch"), m = p ? 12 * (+tx(p, "octave") + 1) + STEP[tx(p, "step")] + (+tx(p, "alter") || 0) : null, lie = !!el.querySelector('tie[type="stop"]');
+          if (m !== null && lie && notes.length && notes.at(-1)[0] === m) notes.at(-1)[1] += d; else notes.push([m, d]);
+          if (m === null) { silence += d * 4; continue; }
+          const ly = el.querySelector("lyric"), x = ly ? (tx(ly, "text") || "").trim() + (/begin|middle/.test(tx(ly, "syllabic") || "") ? "-" : "") : "", e = { s: +(debut / div * 4).toFixed(2), d: +(d * 4).toFixed(2), m };
+          if (lie && dern && !x) { e.c = 1; e.t = 1; dern.ds = +((dern.ds || dern.d) + e.d).toFixed(2); } else { if (!x) e.c = 1; else { e.x = x; if (silence >= 2) e.p = 1; } dern = e; }
+          silence = 0; M.ev.push(e); } }
+      M.u = Math.max(1, Math.round(fin / div * 4)); mes.push(M); }
+    const h = notes.filter(n => n[0] !== null); if (!h.length) continue;
+    const paroles = part.querySelector("lyric") ? 1 : 0;
+    if (!best || paroles > best.paroles) { const maj = ((fifths * 7) % 12 + 12) % 12, fin = h.at(-1)[0] % 12, mineur = fin === (maj + 9) % 12;
+      best = { paroles, titre: nom, notes, reels, mes, sig: SIGS[sig] ? sig : "4/4", tonique: mineur ? (maj + 9) % 12 : maj, mineur, lo: Math.min(...h.map(n => n[0])), hi: Math.max(...h.map(n => n[0])) }; }
+    if (paroles) break;
+  }
+  if (!best) throw new Error("vide");
+  best.bpm = best.sig === "6/8" ? 56 : 80; best.cle = "f" + best.notes.slice(0, 60).reduce((a, n) => (a * 31 + (n[0] || 7) + Math.round(n[1] * 8)) >>> 0, 17).toString(36); return best;
+}
+function sourceW() { const p = partW(); if (p) return p; const c = chanson(W.src), amb = c.amb || [null, null]; return { titre: c.titre, lo: amb[0], hi: amb[1], tonique: c.tonique, mineur: c.mineur, sig: c.sig, bpm: c.bpm, reels: c.reels, notes: null }; }
+const echelle = s => { const M = (s.mineur ? s.tonique + 3 : s.tonique) % 12; return [0, 2, 4, 5, 7, 9, 11].map(x => (x + M) % 12); };
+const dansEch = (m, e) => e.includes(((m % 12) + 12) % 12);
+function degre(m, k, e) { let n = m; while (!dansEch(n, e)) n--; for (let r = Math.abs(k); r;) { n += Math.sign(k); if (dansEch(n, e)) r--; } return n; }
+const dep = (a, b, [lo, hi]) => Math.max(0, lo - a) + Math.max(0, b - hi);
+function caler(a, b, pl, ks) { let best = null; for (const k of ks) { const d = dep(a + k, b + k, pl); if (!best || d < best.d || (d === best.d && Math.abs(k) < Math.abs(best.k))) best = { k, d }; } return best; }
+function analyse(src, type, t) {
+  const S = W.mel, R = W.har, OCT = [-24, -12, 0, 12, 24];
+  const m = caler(src.lo + t, src.hi + t, plage(S), OCT), mlo = src.lo + t + m.k, mhi = src.hi + t + m.k; let h;
+  if (type.reponse) { const r = caler(src.lo + t, src.hi + t, plage(R), OCT); h = { lo: src.lo + t + r.k, hi: src.hi + t + r.k, d: r.d, k: r.k - m.k }; }
+  else if (type.bourdon) { const [a, b] = plage(R); let n = a + 2; while (((n % 12) + 12) % 12 !== (src.tonique + t + 120) % 12) n++; h = { lo: n, hi: n, d: dep(n, n, [a, b]), k: 0 }; }
+  else { const r = caler(mlo + type.iv[0], mhi + type.iv[1], plage(R), type.id === "octave" ? [-24, -12, 12, 24] : OCT); h = { lo: mlo + type.iv[0] + r.k, hi: mhi + type.iv[1] + r.k, d: r.d, k: r.k }; }
+  return { t, S, R, mlo, mhi, mk: m.k, md: m.d, h, total: m.d + h.d };
+}
+function meilleur(src, type) { const a0 = analyse(src, type, 0); if (!a0.total) return [a0, a0]; let best = a0;
+  for (const t of [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6]) { const a = analyse(src, type, t); if (a.total < best.total) best = a; if (!a.total) break; } return [a0, best]; }
+const tonNom = (s, t) => NOMS[(s.tonique + t + 120) % 12] + (s.mineur ? " mineur" : " majeur");
+
+/* Deux guitares : mêmes accords, formes différentes, registres choisis d'après qui chante. */
+const FACILES = new Set(["C", "D", "E", "G", "A", "Am", "Em", "Dm", "E7", "A7", "D7", "B7", "G7", "C7", "Am7", "Em7", "Dm7", "A5", "E5", "D5"]);
+function formes(reels, capo) { return reels.map(a => { const x = a.match(/^([A-G])([♭♯b#]?)(.*)$/); if (!x) return a; return PCS[(STEP[x[1]] + (x[2] === "♭" || x[2] === "b" ? -1 : x[2] ? 1 : 0) - capo + 120) % 12] + x[3]; }); }
+function capos(reels) { const tous = Array.from({ length: 10 }, (_, c) => { const f = formes(reels, c); return { c, f, s: f.reduce((n, x) => n + (FACILES.has(x) ? 1 : x === "F" || x === "Bm" ? .4 : 0), 0) - c * .05 }; });
+  const g1 = tous.filter(x => x.c <= 5).sort((a, b) => b.s - a.s)[0], g2 = tous.filter(x => x.c >= g1.c + 3 && x.c <= 7).sort((a, b) => b.s - a.s)[0]; return [g1, g2 && g2.s >= reels.length * .75 ? g2 : null]; }
+function ideesGuitares(reels, sig, mel, t = 0) {
+  const R = formes(reels, -t), [g1, g2] = capos(R), six = sig === "6/8", c = x => x.c ? `capo ${x.c}` : "sans capo";
+  return `<p><b>Guitare 1</b>, ${c(g1)} : ${g1.f.join(", ")}. ${six ? "Une basse sur le 1 et le 4, l'accord léger entre les deux." : "Basse puis accord, régulier : c'est elle qui tient le tempo."}</p>
+    <p><b>Guitare 2</b>, ${g2 ? `${c(g2)} : ${g2.f.join(", ")}` : "mêmes formes, mais seulement les trois cordes aiguës"}. ${six ? "Arpège en croches sur les cordes aiguës." : "Arpège ou contretemps étouffés, jamais le même geste que la guitare 1."}${g2 ? " Les mêmes accords joués plus haut sur le manche élargissent le son sans rien ajouter à apprendre." : ""}</p>
+    <p>${(plage(mel)[0] + plage(mel)[1]) / 2 < 52 ? `La mélodie est dans le grave, là où sonnent aussi les basses : la guitare 1 joue doux et laisse de l'air sous la voix de ${nom(mel)}, la guitare 2 apporte l'aigu que personne n'occupe.` : `La mélodie est dans le médium, la voix de ${nom(mel)} : la guitare 2 tient des notes longues pendant ses phrases et ne brode que dans les silences ; la guitare 1 porte le grave.`}</p>
+    <p class="dim" style="margin:0">Qui chante la mélodie prend la guitare la plus simple. Accords réels : ${R.join(", ")}.</p>`;
+}
+
+/* Écoute des deux lignes */
+let fil = null;
+function arreterLecture() { sons.forEach(o => { try { o.stop(); } catch {} }); sons.length = 0; clearTimeout(fil); }
+function ecouterDeux(src, type, a) {
+  arreterLecture(); const e = echelle({ ...src, tonique: (src.tonique + a.t + 120) % 12 }), q = 60 / src.bpm / (src.sig === "6/8" ? 1.5 : 1); let t = .1, debut = false;
+  const N = src.notes, fin = i => N[i][1] >= 1.5 || !N[i + 1] || N[i + 1][0] === null;
+  for (let i = 0; i < N.length && t < 18; i++) { const [m, d] = N[i]; if (m === null) { if (debut) t += d * q; continue; } debut = true;
+    const n = m + a.t + a.mk, dur = Math.max(.12, d * q * .96); jouer(n, dur, t, .16);
+    if (!type.reponse && !type.bourdon && (!type.fins || fin(i))) jouer((type.deg ? degre(n, type.deg, e) : n) + a.h.k, dur, t, .15);
+    t += d * q; }
+  if (type.bourdon) for (let x = .1; x < t; x += 4) jouer(a.h.lo, Math.min(4, t - x), x, .13);
+  fil = setTimeout(arreterLecture, (t + .5) * 1000);
+}
+
+function peindreWiz() {
+  const src = sourceW(), z = $("#wiz"), verd = ty => { const [a0, b] = meilleur(src, ty); return !a0.total ? "ok" : !b.total ? "bof" : "ko"; };
+  let h = `<p class="chapo" style="margin-bottom:6px">Trois questions, et je te dis ce que chaque harmonie donnerait entre deux voix.</p>
+    <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
+    ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button>${aide("musicxml")}</div>
+    ${CFG.dossier ? `<p class="dim" style="margin:8px 0 0">Les fichiers sont dans le <a href="${CFG.dossier}" target="_blank" rel="noopener">dossier des partitions</a> : télécharge, puis importe ici.</p>` : ""}
+    <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button><br><button class="plein" data-w-feuille="1" style="margin-top:8px">Ouvrir la feuille</button>` : src.lo == null ? "" : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
+${src.lo == null ? `<p class="bloc" style="margin-top:14px">Je ne connais pas encore l'étendue de la mélodie de cette chanson. Importe sa partition MusicXML et je pourrai comparer vos voix.</p>` : ""}
+    <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${CLES.map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${nom(p)}</button>`).join("")}</div>${CLES.length > 2 ? `<p class="dim" style="margin:12px 0 6px">Et la seconde voix ?</p><div class="ligne">${CLES.filter(p => p !== W.mel).map(p => `<button data-w-har="${p}" aria-pressed="${W.har === p}">${nom(p)}</button>`).join("")}</div>` : ""}
+    <p class="wpas">3. Quelle harmonie tenter ?${aide("harmonie")}</p>${(src.lo == null ? [] : TYPES).map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
+  const ty = src.lo == null ? null : TYPES.find(x => x.id === W.type);
+  if (ty) { const [a0, b] = meilleur(src, ty), a = a0.total ? b : a0, v = verd(ty), R = a.R, S = a.S, rel = ty.reponse ? "la même mélodie, à son tour" : ty.bourdon ? `un ${note(a.h.lo)} tenu` : RELATION[ty.id][a.h.k];
+    const trop = (lo, hi, p) => { const [x, y] = plage(p); return hi > y ? `trop haut de ${hi - y} demi-ton${hi - y > 1 ? "s" : ""}` : lo < x ? `trop bas de ${x - lo} demi-ton${x - lo > 1 ? "s" : ""}` : ""; };
+    const autres = TYPES.filter(x => x !== ty && verd(x) === "ok").map(x => x.nom.toLowerCase());
+    h += `<div class="bloc" id="w-res" style="margin-top:18px"><h3>${ty.nom}</h3>
+      <p class="verdict ${v}">${v === "ok" ? "Ça tient dans vos deux voix." : v === "bof" ? "Ça tient, à condition de changer de ton." : "Ça dépasse, même en transposant."}</p>
+      <p>${ty.son}</p>
+      <p><b class="${cl(S)}">${nom(S)}</b> chante la mélodie de ${note(a.mlo)} à ${note(a.mhi)}${trop(a.mlo, a.mhi, S) ? ` <span class="ko">(${trop(a.mlo, a.mhi, S)})</span>` : ""}.<br>
+      <b class="${cl(R)}">${nom(R)}</b> chante ${rel}${ty.bourdon ? "" : `, de ${note(a.h.lo)} à ${note(a.h.hi)}`}${trop(a.h.lo, a.h.hi, R) ? ` <span class="ko">(${trop(a.h.lo, a.h.hi, R)})</span>` : ""}.</p>
+      ${a.t ? `<p><b>Ton conseillé : ${tonNom(src, a.t)}</b>${aide("ton")}, soit ${Math.abs(a.t)} demi-ton${Math.abs(a.t) > 1 ? "s" : ""} plus ${a.t > 0 ? "haut" : "bas"} que l'original${a0.total ? ` (dans le ton d'origine, on dépasse de ${a0.total} demi-ton${a0.total > 1 ? "s" : ""} au total)` : ""}.</p>` : `<p class="dim">Dans le ton d'origine, ${tonNom(src, 0)}.</p>`}
+      ${v === "ko" ? `<p>Chantez cette harmonie seulement sur les passages qui tiennent, ou essayez plutôt : ${autres.length ? autres.join(", ") : "question et réponse"}.</p>` : ""}
+      ${src.mineur && ty.deg ? `<p class="dim">En mineur, quand la guitare joue l'accord majeur qui ramène à la tonique, une note de la seconde voix monte d'un demi-ton : si ça frotte à cet endroit, c'est elle.</p>` : ""}
+      ${src.notes && !ty.reponse ? `<div class="ligne"><button class="plein" data-w-play="1">Écouter le début à deux voix</button><button data-w-play="0">Arrêter</button></div><p class="dim" style="margin:8px 0 0">Son de piano simple, pour juger l'écart entre les voix, pas le rendu final.</p>` : ""}
+      </div><div class="bloc n"><h3>À deux guitares${a.t ? `, en ${tonNom(src, a.t)}` : ""}</h3>${src.reels?.length ? ideesGuitares(src.reels, src.sig, S, a.t) : `<p class="dim" style="margin:0">Cette partition ne contient pas d'accords : je ne peux pas proposer de formes.</p>`}</div>`; }
+  z.innerHTML = h;
+}
+$("#o-harmo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.wSrc) { W.src = d.wSrc; arreterLecture(); peindreWiz(); } else if (d.wMel) { W.mel = d.wMel; if (W.har === W.mel || CLES.length === 2) W.har = CLES.find(k => k !== W.mel); arreterLecture(); peindreWiz(); }
+  else if (d.wHar) { W.har = d.wHar; arreterLecture(); peindreWiz(); }
+  else if (d.wType) { W.type = d.wType; arreterLecture(); peindreWiz(); $("#w-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (d.wImp) $("#w-fichier").click();
+  else if (d.wFeuille) { const p = partW(); if (p) ouvrirFeuille(p); }
+  else if (d.wDel) { if (!partW() || !confirm("Retirer cette partition de cet appareil ?")) return; W.parts.splice(+W.src.slice(3), 1); mem.set("parts", W.parts); W.src = "sunshine"; W.type = null; arreterLecture(); peindreWiz(); }
+  else if (d.wPlay === "0") arreterLecture();
+  else if (d.wPlay) { const src = sourceW(), ty = TYPES.find(x => x.id === W.type), [a0, bst] = meilleur(src, ty); ecouterDeux(src, ty, a0.total ? bst : a0); } });
+$("#w-fichier").addEventListener("change", async e => { const fs = [...e.target.files]; e.target.value = ""; let lus = 0, rates = 0;
+  for (const f of fs) { if (/\.mxl$/i.test(f.name)) { rates++; continue; }
+    try { const p = lireXML(await f.text(), f.name.replace(/\.[^.]+$/, "").replace(/^[0-9a-f]{8}-/i, "").replace(/[-_]+/g, " ").trim()), i = W.parts.findIndex(x => x.titre === p.titre);
+      if (i >= 0) W.parts[i] = p; else W.parts.push(p); W.src = "imp" + (i >= 0 ? i : W.parts.length - 1); lus++; } catch { rates++; } }
+  if (lus) { mem.set("parts", W.parts); W.type = null; peindreWiz(); }
+  dire(lus && !rates ? (lus > 1 ? `${lus} partitions importées sur cet appareil.` : "Partition importée sur cet appareil.") : lus ? `${lus} importée${lus > 1 ? "s" : ""}, ${rates} illisible${rates > 1 ? "s" : ""}.` : "Je n'arrive pas à lire ce fichier. Il me faut du MusicXML non compressé (.xml ou .musicxml) avec une ligne de chant."); });
+
+/* ───────── Feuille vivante : accords, paroles et main droite sur la même grille de temps ───────── */
+const MOTIFS = { 8: ["D.DU.UDU", "D.D.D.D.", "D...D...", "D.DUDUDU", "D..U.UD."], 6: ["D..D..", "D.UD.U", "DUDDUD", "D.DD.D"], 4: ["D.DU", "D.D."] };
+const SIGNE = { D: "↓", U: "↑", X: "×", ".": "·" }, VOIX = Object.fromEntries([...MB.map(m => [m.l, m.n]), ["2", CFG.tous]]), ORDRE = ["2", ...MB.map(m => m.l)];
+const F = { part: null, voix: "", main: "", i: 0, t: 0, jeu: false, boucle: null, son: true, bpm: 80, h: null, off: [], mi: -1, sauve: null };
+const fPleine = p => ({ "6/8": 12, "3/4": 12, "2/4": 8 })[p.sig] || 16, fTemps = p => p.sig === "6/8" ? 6 : 4;
+const fUnite = () => 60 / (F.bpm * (F.part.sig === "6/8" ? 1.5 : 1)) / 4;
+function fOu(s, p) { const T = fTemps(p), u = Math.round(s), n = Math.floor(u / T) + 1, r = u % T;
+  if (p.sig === "6/8") return r === 0 ? `sur le temps ${n}` : `sur la croche ${Math.floor(u / 2) + 1}`;
+  return r === 0 ? `sur le ${n}` : r === 2 ? `sur le « et » du ${n}` : r === 1 ? `juste après le ${n}` : `juste avant le ${n + 1 > fPleine(p) / T ? 1 : n + 1}`; }
+function feuillePour(c) { const p = W.parts.find(x => c.mots.some(m => x.titre.toLowerCase().includes(m)));
+  if (p) return ouvrirFeuille(p, c.bpm);
+  dire(c.xml ? "Importe d'abord la partition de cette chanson : bouton « Fichier pour l'Harmoniste », puis « Importer une partition »." : "La feuille se construit à partir de la partition : importe d'abord son fichier MusicXML avec « Importer une partition »."); location.hash = "#atelier/harmo"; }
+async function ouvrirFeuille(p, bpm) {
+  if (!p.mes) return dire("Cette partition a été importée avant l'arrivée des feuilles : réimporte-la une fois.");
+  const loc = mem.get("f-" + p.cle, {}), n8 = fPleine(p) / 2;
+  Object.assign(F, { part: p, voix: loc.voix || "", main: loc.main || (MOTIFS[n8] || ["D.D."])[0], i: 0, jeu: false, boucle: null, bpm: bpm || p.bpm, mi: -1, off: [] });
+  let o = 0; p.mes.forEach(M => { F.off.push(o); o += M.u; }); F.total = o;
+  ouvrirExo(p.titre, `<div class="f-outils"><button class="plein" id="f-go">Suivre</button><button id="f-moins" aria-label="Plus lent">−</button><b id="f-bpm">${F.bpm}</b><button id="f-plus" aria-label="Plus vite">+</button>
+    <button id="f-son" aria-pressed="true">Mélodie</button><button id="f-motif">Motif</button><button id="f-impr">Imprimer</button>${aide("feuille")}</div><p class="f-legende">Tempo ${F.bpm}. ${MB.map(m => `<span class="l${m.l}">${m.n}</span>`).join(" ")} <span class="l2">${CFG.tous.toLowerCase()}</span>. Trait : syllabe tenue. ⚑ : entrée de la phrase. ↓ bas, ↑ haut, × étouffé, · la main passe.</p><div id="f-mes"></div>`);
+  peindreFeuille();
+  $("#f-go").onclick = () => F.jeu ? fPause() : fJouer(); $("#f-moins").onclick = () => fTempo(-4); $("#f-plus").onclick = () => fTempo(4);
+  $("#f-impr").onclick = () => { if (F.jeu) fPause(); print(); };
+  $("#f-son").onclick = e => { F.son = !F.son; e.currentTarget.setAttribute("aria-pressed", F.son); };
+  $("#f-motif").onclick = () => { const L = MOTIFS[n8] || MOTIFS[4]; F.main = L[(L.indexOf(F.main) + 1) % L.length]; fGarder(); peindreFeuille(); };
+  $("#f-mes").addEventListener("click", e => { const b = e.target.closest("button"), sec = e.target.closest(".fm"); if (!sec) return; const k = +sec.dataset.m;
+    if (b && b.dataset.voix !== undefined) { const v = (F.voix + "2".repeat(F.part.mes.length)).slice(0, F.part.mes.length).split(""); v[k] = ORDRE[(ORDRE.indexOf(v[k]) + 1) % ORDRE.length]; F.voix = v.join(""); fGarder(); peindreFeuille(); }
+    else if (b && b.dataset.main !== undefined) { const m = F.main.split(""), j = +b.dataset.main % m.length; m[j] = { D: "U", U: "X", X: ".", ".": "D" }[m[j]]; F.main = m.join(""); fGarder(); peindreFeuille(); }
+    else if (b && b.dataset.boucle !== undefined) { F.boucle = F.boucle === k ? null : k; F.i = F.off[k]; $$(".fm").forEach(x => x.classList.toggle("boucle", +x.dataset.m === F.boucle)); if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); }
+    else { F.i = F.off[k]; if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); } });
+  try { const r = await api(`${TB}_feuilles?cle=eq.${p.cle}`); if (r[0] && Exo.el && F.part === p && (r[0].voix !== F.voix || (r[0].main && r[0].main !== F.main))) { F.voix = r[0].voix || F.voix; F.main = r[0].main || F.main; mem.set("f-" + p.cle, { voix: F.voix, main: F.main }); peindreFeuille(); } } catch {}
+}
+function fGarder() { const p = F.part, l = { voix: F.voix, main: F.main }; mem.set("f-" + p.cle, l); clearTimeout(F.sauve);
+  F.sauve = setTimeout(() => upsert(TB + "_feuilles", "cle", { cle: p.cle, ...l, maj: new Date().toISOString() }).catch(() => {}), 900); }
+function fTempo(d) { F.bpm = Math.max(30, Math.min(200, F.bpm + d)); $("#f-bpm").textContent = F.bpm; }
+function peindreFeuille() {
+  const p = F.part, T = fTemps(p), largeur = Math.min(620, innerWidth) - 52, haut = $("#exo") ? $("#exo").scrollTop : 0;
+  $("#f-mes").innerHTML = p.mes.map((M, k) => { const u = M.u, fin = M.ev.some(e => Math.round(e.s) % 2) || M.acc.some(a => a[0] % 2), pas = fin ? 1 : 2, v = F.voix[k] || "2";
+    let cpt = ""; for (let x = 0; x < u; x += pas) cpt += `<span class="${x % T ? "" : "t"}">${p.sig === "6/8" ? (x % 2 ? "" : x / 2 + 1) : x % T === 0 ? x / T + 1 : x % T === 2 ? "et" : "·"}</span>`;
+    const acc = M.acc.map(([x, a]) => `<span style="left:${x / u * 100}%" class="${a === "sans accord" ? "nc" : ""}">${esc(a)}</span>`).join("");
+    const lignes = []; const syl = M.ev.map(e => { const txt = e.c ? "" : e.x, w = Math.max(e.d / u * largeur - 3, txt ? txt.length * 8.6 + 18 : 6), g = Math.max(0, Math.min(Math.round(e.s) / u * largeur, largeur - w)); let l = lignes.findIndex(r => g >= r + 2); if (l < 0) { l = lignes.length; lignes.push(0); } lignes[l] = g + w;
+      return `<span class="syl${e.c ? " suite" : ""}" style="left:${g / largeur * 100}%;min-width:${Math.max(1, e.d / u * 100 - 1)}%;top:${l * 32}px">${esc(txt)}</span>`; }).join("");
+    const ent = M.ev.find(e => e.p); let md = ""; for (let x = 0; x < u; x += 2) { const s = F.main[(x / 2) % F.main.length] || "."; md += `<button data-main="${x / 2}" class="${s === "." ? "v" : ""}" aria-label="Main droite">${SIGNE[s]}</button>`; }
+    return `<section class="fm v${v}${F.boucle === k ? " boucle" : ""}" data-m="${k}"><div class="fm-t"><button class="fm-n" data-boucle="${k}" aria-label="Boucler la mesure ${k + 1}">${k + 1}</button>${M.ev.length ? `<button class="fm-v" data-voix="${k}">${VOIX[v]}</button>` : ""}${ent ? `<span class="fm-e">entrée ${fOu(ent.s, p)}</span>` : ""}</div>
+      <div class="fm-g"><i class="fm-col" style="width:${pas / u * 100}%"></i><div class="fm-c" style="grid-template-columns:repeat(${Math.ceil(u / pas)},minmax(0,1fr))">${cpt}</div><div class="fm-a">${acc}</div>
+      <div class="fm-s" style="height:${Math.max(1, lignes.length) * 32}px">${syl || `<span class="vide-m">silence</span>`}</div><div class="fm-d" style="grid-template-columns:repeat(${Math.ceil(u / 2)},minmax(0,1fr))">${md}</div></div></section>`; }).join("");
+  if ($("#exo")) $("#exo").scrollTop = haut; F.mi = -1; const [mi, u] = fPos(F.i); fCurseur(mi, u, true);
+}
+function fPos(i) { let k = F.off.length - 1; while (k > 0 && F.off[k] > i) k--; return [k, i - F.off[k]]; }
+function fCurseur(mi, u, fixe) { if (!Exo.el || !F.part) return; const M = F.part.mes[mi], sec = $(`.fm[data-m="${mi}"]`); if (!sec) return;
+  if (mi !== F.mi) { $$(".fm").forEach(x => { const k = +x.dataset.m; x.classList.toggle("passe", k < mi); x.classList.toggle("cours", k === mi); }); F.mi = mi; if (!fixe) sec.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  const col = $(".fm-col", sec), pas = parseFloat(col.style.width) / 100 * M.u; col.style.left = Math.floor(u / pas) * pas / M.u * 100 + "%";
+  $$(".syl", sec).forEach((s, j) => s.classList.toggle("vif", u >= Math.round(M.ev[j].s) && u < M.ev[j].s + M.ev[j].d)); }
+function fJouer() { const c = AC(); F.jeu = true; F.t = c.currentTime + .15; $("#f-go").textContent = "Pause"; if (F.i >= F.total) F.i = 0; F.h = setInterval(fTic, 25); }
+function fPause() { F.jeu = false; clearInterval(F.h); arreterLecture(); const b = $("#f-go"); if (b) b.textContent = "Suivre"; }
+function fTic() { const c = ctx; if (!Exo.el || !F.part) return fPause();
+  while (F.t < c.currentTime + .12) { const [mi, u] = fPos(F.i), M = F.part.mes[mi], t = F.t, T = fTemps(F.part);
+    if (u % T === 0) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = u ? 880 : 1320; g.gain.setValueAtTime(u ? .12 : .22, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .06); }
+    if (F.son) M.ev.forEach(e => { if (!e.t && Math.round(e.s) === u) jouer(e.m, Math.max(.12, (e.ds || e.d) * fUnite() * .95), Math.max(0, t - c.currentTime), .15); });
+    setTimeout(() => F.jeu && fCurseur(mi, u), Math.max(0, (t - c.currentTime) * 1000));
+    F.i++; F.t += fUnite();
+    if (F.boucle !== null && F.i >= F.off[F.boucle] + F.part.mes[F.boucle].u) F.i = F.off[F.boucle];
+    else if (F.i >= F.total) { F.i = 0; setTimeout(fPause, Math.max(0, (F.t - c.currentTime) * 1000)); return; } } }
+
+/* ───────── Infobulles ───────── */
+const AIDES = {
+  tessiture: ["Tessiture", "L'étendue des notes qu'une voix chante sans forcer. La barre pleine montre le confort, le trait fin les notes extrêmes."],
+  do4: ["do4", "Le chiffre indique l'octave. do4 est le do du milieu du piano ; do3 est une octave plus bas, do5 une octave plus haut."],
+  intervalles: ["Octave, sixte, tierce", "L'écart entre vos deux voix. Octave : la même note, plus haut ou plus bas. Tierce : deux notes d'écart, très fondu. Sixte : cinq notes d'écart, plus aéré."],
+  test: ["Le test", "Il écoute ta voix au micro et retient la note la plus grave, puis la plus aiguë, que tu tiens une demi-seconde. Le résultat remplace la tessiture affichée et sert à l'assistant d'harmonie."],
+  valves: ["Les valves", "Le tableau d'affichage commun. Le dernier mot épinglé s'affiche aussi sur l'accueil de chacun."],
+  feu: ["🔥 et « Pas pour moi »", "Chacun donne son avis sur les chansons proposées. Quand tout le monde est chaud, la chanson est bonne pour le programme."],
+  liste: ["Prêt pour mardi", "Une liste à cocher qui repart de zéro chaque semaine. Chacun voit où en est l'autre."],
+  mesure: ["La mesure", "4/4 : quatre temps égaux par mesure. 6/8 : six croches groupées en deux grands temps, un balancement de valse lente."],
+  capo: ["Le capo", "La pince posée sur le manche. Capo 3 : on joue des formes d'accords simples, et tout sonne trois demi-tons plus haut."],
+  depart: ["Note de départ", "La première note que tu chantes. Appuie pour l'entendre avant d'attaquer, c'est le meilleur moyen de partir juste."],
+  tempo: ["Le tempo", "Le nombre de temps par minute. Ces valeurs sont des points de départ : ajustez à l'oreille."],
+  montee: ["Monter en vitesse", "Le métronome accélère d'un pas toutes les quelques mesures. On commence lentement et proprement, et on s'arrête dès que ça accroche."],
+  justesse: ["Juste ou pas", "Le trait montre l'écart avec la note visée. Dans la zone claire, l'écart est de moins d'un quart de demi-ton : c'est juste à l'oreille."],
+  latence: ["Calibrer", "Un téléphone met quelques centièmes de seconde à jouer et à écouter. La calibration mesure ce retard pour ne pas te le compter. Pose le téléphone, sans écouteurs, et laisse-le cliquer."],
+  musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Importe-le ici : il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
+  harmonie: ["Les verdicts", "« Tient tel quel » : les deux lignes restent dans vos tessitures. « Tient en transposant » : il faut changer de ton. « Dépasse » : une des voix sortirait de son confort."],
+  feuille: ["Lire la feuille", "Chaque mesure est une grille de temps : ce qui est aligné tombe ensemble. Une pastille qui s'étire est une syllabe tenue. Le drapeau dit où la phrase entre. Touche le numéro pour boucler la mesure, le nom pour changer qui chante, une flèche pour changer le geste (bas, haut, étouffé, rien)."],
+  enr: ["Les enregistrements", "Le fichier est rangé sous le nom de la chanson, la date et un numéro de prise : v1, v2, v3… Les prises sont classées par participants, puis par date, et se filtrent par type. Chacun peut les écouter, les télécharger et les commenter. Limite : 50 Mo par fichier, donc plutôt une prise par chanson qu'une séance entière."],
+  ton: ["Changer de ton", "Toute la chanson est jouée plus haut ou plus bas pour convenir aux voix. Les accords proposés pour les guitares en tiennent compte."] };
+const aide = k => `<button class="aide" data-aide="${k}" aria-label="Explication : ${AIDES[k][0]}">?</button>`;
+const bulle = document.createElement("div"); bulle.id = "bulle"; bulle.setAttribute("role", "tooltip"); document.body.appendChild(bulle);
+document.addEventListener("click", e => { const b = e.target.closest(".aide");
+  if (!b || bulle.dataset.k === b.dataset.aide && bulle.style.display === "block") { bulle.style.display = "none"; if (!b) return; bulle.dataset.k = ""; return; }
+  e.preventDefault(); e.stopPropagation(); const [t, x] = AIDES[b.dataset.aide] || ["", ""]; bulle.dataset.k = b.dataset.aide; bulle.innerHTML = `<b>${t}</b>${x}`; bulle.style.display = "block";
+  const r = b.getBoundingClientRect(), w = Math.min(300, innerWidth - 24); bulle.style.width = w + "px";
+  bulle.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + scrollX + "px";
+  const haut = r.bottom + bulle.offsetHeight + 12 > innerHeight && r.top > bulle.offsetHeight + 12;
+  bulle.style.top = (haut ? r.top - bulle.offsetHeight - 8 : r.bottom + 8) + scrollY + "px"; }, true);
+addEventListener("keydown", e => { if (e.key === "Escape") { bulle.style.display = "none"; if (tour.i >= 0) tourFin(); else fermerExo(); } });
+
+/* ───────── Visite guidée ───────── */
+const TOUR = [
+  ["#scene", "#affiche", "Votre scène", "L'accueil annonce le prochain rendez-vous. Les cinq onglets du bas mènent partout ; les petits « ? » expliquent les mots du métier."],
+  ["#scene", "#acc-rdv", "Tu viens ?", "Réponds d'un geste. Ta réponse s'affiche chez tout le monde, ici et dans l'agenda."],
+  ["#chansons", "#encours .chanson", "Les chansons en chantier", "Ton, accords, grille et répartition des voix. « Ma note de départ » joue la note sur laquelle tu commences."],
+  ["#chansons", "#s-titre", "Proposer une chanson", "Un titre suffit. Chacun répond par 🔥 ou « Pas pour moi »."],
+  ["#agenda", "#rdvs .rdv", "L'agenda", "Chaque mardi est déjà inscrit. « Modifier » change l'heure ou le lieu, ajoute une note, ou annule."],
+  ["#agenda", "#v-texte", "Les valves", "Une idée, un empêchement, un lien. Le dernier mot s'affiche aussi sur l'accueil de chacun."],
+  ["#voix", "#clavier", "Vos voix", "Où chacun chante à l'aise, sur un clavier. Là où deux barres se recouvrent, ces deux voix peuvent chanter les mêmes notes."],
+  ["#voix", "#test", "Le test de tessiture", "Deux notes au micro, une minute. Le résultat met à jour ta barre et tout ce qui en dépend."],
+  ["#atelier/metro", "#m-go", "Le métronome", "Tempo, mesure, et le tempo de vos chansons en un geste. « Monter en vitesse » accélère tout seul."],
+  ["#atelier/chant", "#o-chant .onglets", "Préparer la voix", "Échauffement guidé, travail de la chanson, justesse, placement rythmique, vitesse, et la liste « Prêt pour mardi ». Le même atelier existe pour la guitare."],
+  ["#atelier/harmo", "#wiz", "L'Harmoniste", "Trois questions : quelle chanson, qui chante la mélodie, quelle harmonie. Il dit ce qui tient dans vos voix, dans quel ton, et comment répartir deux guitares."],
+  ["#scene", "#visite", "C'est à vous", "Cette visite se relance ici quand tu veux. Bon mardi."]];
+const tour = { i: -1, voile: null, cadre: null, carte: null };
+function tourAller(i) {
+  if (i >= TOUR.length) return tourFin(); tour.i = Math.max(0, i); const [h, sel, titre, texte] = TOUR[tour.i];
+  if (!tour.carte) { ["voile", "cadre", "carte"].forEach(k => { tour[k] = document.createElement("div"); tour[k].id = "tour-" + k; document.body.appendChild(tour[k]); }); tour.carte.setAttribute("role", "dialog"); tour.carte.setAttribute("aria-live", "polite");
+    tour.carte.addEventListener("click", e => { const a = e.target.dataset.t; if (a === "s") tourAller(tour.i + 1); else if (a === "p") tourAller(tour.i - 1); else if (a === "q") tourFin(); }); }
+  bulle.style.display = "none"; if (location.hash !== h && !(h === "#scene" && !location.hash)) location.hash = h;
+  setTimeout(() => { if (tour.i < 0) return; const el = $(sel); let bas = false;
+    if (el) { const grand = el.getBoundingClientRect().height > innerHeight * .45; el.scrollIntoView({ block: grand ? "start" : "center" }); if (grand) scrollBy(0, -12);
+      const r = el.getBoundingClientRect(), y = Math.max(8, r.top), ht = Math.min(r.height + 12, innerHeight * .44);
+      Object.assign(tour.cadre.style, { display: "block", top: y - 6 + scrollY + "px", left: Math.max(4, r.left - 6) + "px", width: Math.min(innerWidth - 8, r.width + 12) + "px", height: ht + "px" }); bas = y + ht / 2 > innerHeight / 2; }
+    else tour.cadre.style.display = "none";
+    tour.carte.classList.toggle("haut", bas);
+    tour.carte.innerHTML = `<h3>${titre}</h3><p>${texte}</p><div class="ligne espace"><small>${tour.i + 1} sur ${TOUR.length}</small><span class="ligne">${tour.i ? `<button data-t="p">Précédent</button>` : `<button data-t="q">Passer</button>`}<button class="plein" data-t="s">${tour.i === TOUR.length - 1 ? "Terminer" : "Suivant"}</button></span></div>`;
+    $("button.plein", tour.carte).focus({ preventScroll: true }); }, 160);
+}
+function tourFin() { tour.i = -1; mem.set("tour", 1); ["voile", "cadre", "carte"].forEach(k => { tour[k] && tour[k].remove(); tour[k] = null; }); if (location.hash && location.hash !== "#scene") location.hash = "#scene"; else scrollTo(0, 0); }
+$("#visite").addEventListener("click", () => tourAller(0));
+
+/* ───────── Navigation ───────── */
+function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreEnrs(); peindreVoix(); }
+function router() {
+  const [vue, outil] = (location.hash.slice(1) || "scene").split("/"), v = document.getElementById(vue) ? vue : "scene";
+  fermerExo(); arreterEcoute(); stopEchauf(); if (Micro.an && T.etape && v !== "voix") { Micro.off(); T.etape = 0; }
+  $$("section.vue").forEach(s => s.classList.toggle("on", s.id === v)); $$("nav.bas a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+  if (v === "atelier") { const o = ["metro", "chant", "guitare", "harmo"].includes(outil) ? outil : "metro";
+    $$("#atelier .onglets[role] button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === o)); $$(".outil").forEach(z => z.classList.toggle("on", z.id === "o-" + o));
+    if (o === "chant" || o === "guitare") peindrePrep(o); if (o === "harmo") peindreWiz(); else arreterLecture(); if (o !== "metro" && Metro.actif && !Metro.montee) Metro.arreter(); }
+  else if (Metro.actif) Metro.arreter();
+  if (v === "voix") peindreVoix();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", router);
+$("#qui").addEventListener("click", e => { const m = e.target.dataset.moi; if (!m) return; moi = m; mem.set("moi", m); $("#qui").classList.remove("on"); peindreTout(); router(); if (!mem.get("tour", 0)) tourAller(0); });
+$("#changer").addEventListener("click", () => $("#qui").classList.add("on"));
+const img = new Image(); img.onload = () => { $("#affiche .photo").style.backgroundImage = "url(scene.jpg)"; $("#affiche").classList.add("photo-ok"); }; img.src = "scene.jpg";
+
+(async () => {
+  if (!moi) $("#qui").classList.add("on");
+  peindreMetro(); peindreTout(); router();
+  try { await charger(); peindreTout(); if ($("#atelier").classList.contains("on")) router(); } catch { dire("Impossible de charger l'agenda et les messages. Les outils marchent quand même."); }
+  if (moi && !mem.get("tour", 0) && tour.i < 0 && (!location.hash || location.hash === "#scene")) tourAller(0);
+})();
+</script>
+</body>
+</html>
