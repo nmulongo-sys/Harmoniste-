@@ -199,7 +199,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
     <label for="s-mot">Pourquoi celle-ci ? (facultatif)</label><input id="s-mot" maxlength="400">
     <p style="margin-top:14px"><button class="plein" id="s-ok">Proposer</button></p>
   </div>
-  <p><a class="btn" href="../nathalie/">Ouvrir le carnet complet du duo</a></p>
+  <p class="ligne"><a class="btn" href="https://drive.google.com/drive/folders/1OkiZoa_T-mktV7_hL3APA01NusK93MGv" target="_blank" rel="noopener">Dossier des partitions</a><a class="btn" href="../nathalie/">Carnet complet du duo</a></p>
 </section>
 
 <section class="vue" id="agenda">
@@ -791,6 +791,7 @@ function peindreWiz() {
   let h = `<p class="chapo" style="margin-bottom:6px">Trois questions, et je te dis ce que chaque harmonie donnerait avec vos deux voix.</p>
     <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
     ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button>${aide("musicxml")}</div>
+    <p class="dim" style="margin:8px 0 0">Les fichiers sont dans le <a href="https://drive.google.com/drive/folders/1OkiZoa_T-mktV7_hL3APA01NusK93MGv" target="_blank" rel="noopener">dossier des partitions</a> : télécharge, puis importe ici.</p>
     <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button>` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
     <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${nom(p)}</button>`).join("")}</div>
     <p class="wpas">3. Quelle harmonie tenter ?${aide("harmonie")}</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
@@ -840,7 +841,7 @@ const AIDES = {
   montee: ["Monter en vitesse", "Le métronome accélère d'un pas toutes les quelques mesures. On commence lentement et proprement, et on s'arrête dès que ça accroche."],
   justesse: ["Juste ou pas", "Le trait montre l'écart avec la note visée. Dans la zone claire, l'écart est de moins d'un quart de demi-ton : c'est juste à l'oreille."],
   latence: ["Calibrer", "Un téléphone met quelques centièmes de seconde à jouer et à écouter. La calibration mesure ce retard pour ne pas te le compter. Pose le téléphone, sans écouteurs, et laisse-le cliquer."],
-  musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
+  musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Télécharge-le depuis le dossier des partitions, puis importe-le : il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
   harmonie: ["Les verdicts", "« Tient tel quel » : les deux lignes restent dans vos tessitures. « Tient en transposant » : il faut changer de ton. « Dépasse » : une des voix sortirait de son confort."],
   ton: ["Changer de ton", "Toute la chanson est jouée plus haut ou plus bas pour convenir aux voix. Les accords proposés pour les guitares en tiennent compte."] };
 const aide = k => `<button class="aide" data-aide="${k}" aria-label="Explication : ${AIDES[k][0]}">?</button>`;

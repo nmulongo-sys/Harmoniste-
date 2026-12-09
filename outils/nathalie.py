@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construit nathalie/index.html : le carnet du duo Nathalie + Jean (projet à part du groupe).
+"""Construit nathalie/index.html : le carnet du duo Nathalie + Noël (projet à part du groupe).
 
 Principe : la tonalité se transpose, la largeur d'une voix non. Pour chaque chanson on compare
 l'ambitus de la mélodie aux fenêtres où les deux voix tiennent ensemble, formule par formule
@@ -23,7 +23,7 @@ JEAN_EXTREMES = (36, 60)   # do2 – do4
 NOMS = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"]
 def note(m): return f"{NOMS[m % 12]}{m // 12 - 1}"
 
-# Fenêtre de la mélodie (chantée par Nathalie) pour que Jean, en dessous, reste dans son confort.
+# Fenêtre de la mélodie (chantée par Nathalie) pour que Noël, en dessous, reste dans son confort.
 def fenetre(ecart_min, ecart_max):
     bas = max(NATH_POITRINE[0], JEAN_CONFORT[0] + ecart_max)
     haut = min(NATH_POITRINE[1], JEAN_CONFORT[1] + ecart_min)
@@ -63,63 +63,63 @@ DOTS = {1: "2 ou 3 accords ouverts", 2: "accords ouverts courants", 3: "un barr�
 CARNET = [
  ("blues", "Question-réponse", "Blues",
   "Douze mesures, trois accords, et on se répond plus qu'on ne chante ensemble : chacun reste dans sa zone.",
-  ["Une phrase chacun", "Jean double la basse à la voix", "Refrain à l'octave"],
-  [("Hit the Road Jack", "Ray Charles", 1961, 12, 2, "Le dialogue est déjà écrit : Nathalie congédie, Jean plaide. Quatre accords qui tournent en boucle."),
-   ("Fever", "Peggy Lee", 1958, 10, 1, "Jean chante la ligne de basse, Nathalie pose la mélodie par-dessus. Claquements de doigts, presque pas de guitare."),
+  ["Une phrase chacun", "Noël double la basse à la voix", "Refrain à l'octave"],
+  [("Hit the Road Jack", "Ray Charles", 1961, 12, 2, "Le dialogue est déjà écrit : Nathalie congédie, Noël plaide. Quatre accords qui tournent en boucle."),
+   ("Fever", "Peggy Lee", 1958, 10, 1, "Noël chante la ligne de basse, Nathalie pose la mélodie par-dessus. Claquements de doigts, presque pas de guitare."),
    ("Sweet Home Chicago", "Robert Johnson", 1936, 12, 2, "Le blues en douze mesures type : un couplet chacun, le refrain à deux à l'octave."),
-   ("Kansas City", "Wilbert Harrison", 1959, 12, 2, "Shuffle tranquille. Jean mène, Nathalie répond en fin de phrase puis prend un couplet."),
+   ("Kansas City", "Wilbert Harrison", 1959, 12, 2, "Shuffle tranquille. Noël mène, Nathalie répond en fin de phrase puis prend un couplet."),
    ("Stormy Monday", "T-Bone Walker", 1947, 12, 3, "Blues lent : de la place pour respirer, se relayer à chaque couplet et finir ensemble."),
-   ("Ain't No Sunshine", "Bill Withers", 1971, 12, 1, "Mélodie grave et étroite : Jean la chante, Nathalie la tierce au-dessus sur les reprises.")]),
+   ("Ain't No Sunshine", "Bill Withers", 1971, 12, 1, "Mélodie grave et étroite : Noël la chante, Nathalie la tierce au-dessus sur les reprises.")]),
  ("jazz", "Ballades et médiums", "Standards de jazz",
-  "Des mélodies qui tiennent dans une octave ou à peine plus, à prendre lentement. Nathalie à l'air, Jean en dessous.",
+  "Des mélodies qui tiennent dans une octave ou à peine plus, à prendre lentement. Nathalie à l'air, Noël en dessous.",
   ["Sixte en dessous", "Octave sur les fins de phrase", "Un couplet seul chacun"],
-  [("Summertime", "George Gershwin", 1935, 12, 2, "Berceuse en mineur : Nathalie chante l'air, Jean tient des notes longues en dessous."),
+  [("Summertime", "George Gershwin", 1935, 12, 2, "Berceuse en mineur : Nathalie chante l'air, Noël tient des notes longues en dessous."),
    ("Dream a Little Dream of Me", "Ella Fitzgerald & Louis Armstrong", 1950, 14, 3, "La version de référence est déjà un duo voix de femme et voix grave : un couplet chacun, le pont à deux."),
-   ("Blue Moon", "Rodgers & Hart", 1934, 12, 2, "Quatre accords en boucle. Jean fait la basse chantée à la manière doo-wop, Nathalie la mélodie."),
+   ("Blue Moon", "Rodgers & Hart", 1934, 12, 2, "Quatre accords en boucle. Noël fait la basse chantée à la manière doo-wop, Nathalie la mélodie."),
    ("Moon River", "Henry Mancini", 1961, 13, 3, "Valse lente. Unisson à l'octave au début, sixtes sur la dernière reprise."),
    ("Fly Me to the Moon", "Frank Sinatra", 1964, 14, 4, "Médium swing : la mélodie descend par marches, facile à doubler à la sixte."),
    ("Les Feuilles mortes", "Kosma & Prévert", 1945, 14, 3, "Autumn Leaves : couplet en français pour l'un, en anglais pour l'autre, refrain à deux.")]),
  ("duos", "Écrits pour deux", "Duos voix grave et voix de femme",
   "Des chansons pensées pour un homme au registre bas et une femme : les couplets alternent, chacun dans sa tonalité de confort.",
-  ["Couplets alternés", "Refrain à deux", "Jean reste sous la3"],
+  ["Couplets alternés", "Refrain à deux", "Noël reste sous la3"],
   [("Jackson", "Johnny Cash & June Carter", 1967, 12, 1, "Trois accords et une dispute joyeuse : chacun ses répliques, refrain en tierces."),
-   ("Summer Wine", "Nancy Sinatra & Lee Hazlewood", 1967, 12, 2, "Le modèle exact de votre duo : couplets parlés-chantés très graves pour Jean, refrain clair pour Nathalie."),
-   ("Something Stupid", "Frank & Nancy Sinatra", 1967, 12, 3, "Deux voix parallèles du premier au dernier mot, Jean à la sixte en dessous."),
+   ("Summer Wine", "Nancy Sinatra & Lee Hazlewood", 1967, 12, 2, "Le modèle exact de votre duo : couplets parlés-chantés très graves pour Noël, refrain clair pour Nathalie."),
+   ("Something Stupid", "Frank & Nancy Sinatra", 1967, 12, 3, "Deux voix parallèles du premier au dernier mot, Noël à la sixte en dessous."),
    ("Baby, It's Cold Outside", "Ella Fitzgerald & Louis Jordan", 1949, 14, 4, "Dialogue en phrases qui se chevauchent : beaucoup de jeu, peu de notes tenues."),
    ("Where the Wild Roses Grow", "Nick Cave & Kylie Minogue", 1995, 12, 2, "Ballade sombre : lui raconte dans le grave, elle répond, le refrain revient à Nathalie seule."),
-   ("Stand by Me", "Ben E. King", 1961, 12, 2, "Jean chante la ligne de basse célèbre en intro, puis l'air ; Nathalie entre à la tierce au-dessus.")]),
+   ("Stand by Me", "Ben E. King", 1961, 12, 2, "Noël chante la ligne de basse célèbre en intro, puis l'air ; Nathalie entre à la tierce au-dessus.")]),
  ("pop", "Trois ou quatre accords", "Pop et folk anglophones",
   "Des airs que tout le monde connaît, faciles à la guitare, où la deuxième voix n'entre qu'au refrain.",
-  ["Couplet seul, refrain à deux", "Tierce au-dessus de Jean", "Octave si ça monte"],
+  ["Couplet seul, refrain à deux", "Tierce au-dessus de Noël", "Octave si ça monte"],
   [("Knockin' on Heaven's Door", "Bob Dylan", 1973, 9, 1, "Mélodie de quelques notes : c'est la seule du carnet où l'unisson réel tient pour vous deux."),
    ("Lean on Me", "Bill Withers", 1972, 12, 1, "La mélodie monte et descend par degrés : idéale pour apprendre à tenir une tierce parallèle."),
-   ("Jolene", "Dolly Parton", 1973, 12, 1, "Nathalie mène, Jean double le prénom du refrain à l'octave en dessous."),
-   ("Fields of Gold", "Sting", 1993, 12, 2, "Ballade posée. Jean prend les couplets dans le grave, Nathalie le rejoint sur chaque fin de strophe."),
+   ("Jolene", "Dolly Parton", 1973, 12, 1, "Nathalie mène, Noël double le prénom du refrain à l'octave en dessous."),
+   ("Fields of Gold", "Sting", 1993, 12, 2, "Ballade posée. Noël prend les couplets dans le grave, Nathalie le rejoint sur chaque fin de strophe."),
    ("Killing Me Softly with His Song", "Roberta Flack", 1973, 13, 3, "Refrain à deux a cappella pour commencer, puis Nathalie seule sur les couplets."),
    ("Make You Feel My Love", "Adele", 2008, 14, 3, "Un couplet chacun, le pont à deux à l'octave. La grille descend toute seule sous les doigts."),
-   ("Mad World", "Gary Jules", 2001, 12, 1, "Mélodie répétitive et lente : Nathalie chante l'air, Jean tient des notes longues dans le grave, une par accord."),
+   ("Mad World", "Gary Jules", 2001, 12, 1, "Mélodie répétitive et lente : Nathalie chante l'air, Noël tient des notes longues dans le grave, une par accord."),
    ("The Sound of Silence", "Simon & Garfunkel", 1964, 15, 2, "Le modèle du duo harmonisé. Les tierces de l'original sont trop serrées pour vous : gardez la ligne du bas, à la sixte."),
-   ("Scarborough Fair / Canticle", "Simon & Garfunkel", 1966, 14, 2, "Nathalie chante l'air, Jean glisse le contre-chant en décalé, comme dans l'original."),
+   ("Scarborough Fair / Canticle", "Simon & Garfunkel", 1966, 14, 2, "Nathalie chante l'air, Noël glisse le contre-chant en décalé, comme dans l'original."),
    ("Wicked Game", "Chris Isaak", 1989, 19, 1, "Trois accords en boucle. Sans les envolées aiguës de l'original, la mélodie retombe à une octave et tout devient possible."),
-   ("Everybody Hurts", "R.E.M.", 1992, 14, 3, "Arpège régulier, mélodie posée : Jean entre à l'octave sur les refrains, puis en sixtes sur le final.")]),
+   ("Everybody Hurts", "R.E.M.", 1992, 14, 3, "Arpège régulier, mélodie posée : Noël entre à l'octave sur les refrains, puis en sixtes sur le final.")]),
  ("francais", "Seconde voix grave", "Chanson française",
-  "Nathalie garde la mélodie, Jean construit une vraie seconde ligne en dessous : sixtes, notes communes, mouvements contraires.",
+  "Nathalie garde la mélodie, Noël construit une vraie seconde ligne en dessous : sixtes, notes communes, mouvements contraires.",
   ["Sixte en dessous", "Notes tenues sur l'accord", "Tierces seulement dans le grave"],
   [("Le vent nous portera", "Noir Désir", 2001, 10, 1, "Une boucle de quelques accords : le terrain d'essai idéal pour chercher plusieurs secondes voix sans penser à la guitare."),
    ("La Tendresse", "Bourvil", 1963, 12, 2, "Intime, sans besoin de puissance. Tierces et sixtes parallèles, phrase après phrase."),
-   ("Le Sud", "Nino Ferrer", 1975, 14, 2, "Tempo tranquille et beaucoup d'espace : Jean double les fins de phrase, puis tout le refrain à la sixte."),
-   ("Si maman si", "France Gall", 1977, 14, 3, "Couplet à Nathalie seule, Jean entre sur le refrain. La partition est déjà dans le projet Harmoniste."),
+   ("Le Sud", "Nino Ferrer", 1975, 14, 2, "Tempo tranquille et beaucoup d'espace : Noël double les fins de phrase, puis tout le refrain à la sixte."),
+   ("Si maman si", "France Gall", 1977, 14, 3, "Couplet à Nathalie seule, Noël entre sur le refrain. La partition est déjà dans le projet Harmoniste."),
    ("Les Passantes", "Georges Brassens", 1972, 12, 3, "Mélodie régulière en valse lente : une strophe chacun, la dernière à deux."),
-   ("Il y a", "Vanessa Paradis", 2011, 12, 2, "Mélodie étroite et murmurée : Jean à l'octave en dessous, presque parlé."),
+   ("Il y a", "Vanessa Paradis", 2011, 12, 2, "Mélodie étroite et murmurée : Noël à l'octave en dessous, presque parlé."),
    ("La Javanaise", "Serge Gainsbourg", 1963, 12, 4, "Valse jazz : la voix tient facilement, c'est la grille de guitare qui demande du travail."),
-   ("Les Mots bleus", "Christophe", 1974, 15, 2, "Couplets graves pour Jean, refrain à Nathalie : le refrain monte trop pour une seconde voix serrée."),
+   ("Les Mots bleus", "Christophe", 1974, 15, 2, "Couplets graves pour Noël, refrain à Nathalie : le refrain monte trop pour une seconde voix serrée."),
    ("Jardin d'hiver", "Henri Salvador", 2000, 12, 5, "Bossa feutrée parfaite pour vos timbres, mais grille de guitare exigeante : à garder pour plus tard.")]),
  ("bresil", "Douceur et balancement", "Brésil",
   "Des mélodies chantantes à mi-voix, où la seconde voix peut suivre en sixtes ou répondre en écho.",
   ["Sixtes parallèles", "Écho en fin de phrase", "Sans forcer"],
   [("Peixe Vivo", "Traditionnel brésilien", "trad.", 9, 1, "Ronde très simple, trois accords : idéale pour caler tierces et sixtes avant d'attaquer le reste."),
    ("O Leãozinho", "Caetano Veloso", 1977, 12, 3, "Mélodie douce, guitare en arpèges : la seconde voix peut être très chantante, à la sixte."),
-   ("Cajuína", "Caetano Veloso", 1979, 12, 4, "Baião lent. Nathalie mène, Jean répond sur les reprises ; la grille demande quelques accords enrichis.")]),
+   ("Cajuína", "Caetano Veloso", 1979, 12, 4, "Baião lent. Nathalie mène, Noël répond sur les reprises ; la grille demande quelques accords enrichis.")]),
 ]
 COULEUR = {"blues": "--pb", "jazz": "--fp", "duos": "--fj", "pop": "--pj", "francais": "--fb", "bresil": "--bj"}
 
@@ -131,6 +131,9 @@ def avis(src):
         ("/rest/v1/harmo_avis", "/rest/v1/duo_avis"),
         ('const membres = h2.textContent.split("+").map(s => s.trim()).filter(Boolean);', 'const membres = ["Nathalie", "Jean"];'),
         ("tout le monde est chaud", "chauds tous les deux"),
+        # La clé enregistrée reste « Jean » (votes existants, alerte des 🔥) ; seul l'affichage dit « Noël ».
+        ('g.innerHTML = `<span class="av-n">${p}</span>`;', 'g.innerHTML = `<span class="av-n">${p === "Jean" ? "Noël" : p}</span>`;'),
+        ('b.setAttribute("aria-label", `${p} : ', 'b.setAttribute("aria-label", `${p === "Jean" ? "Noël" : p} : '),
         ("Impossible de charger les avis du groupe.", "Impossible de charger vos avis."),
     ]:
         assert avant in bloc, avant
@@ -142,30 +145,30 @@ NAV = {"jazz": "Jazz", "duos": "Duos écrits", "pop": "Pop et folk", "francais":
 # Un conseil de travail par chanson (clé : titre).
 CONSEIL = {
  "Hit the Road Jack": "Commencez sans guitare, en claquant des doigts : le dialogue doit tenir tout seul.",
- "Fever": "Jean : apprends d'abord la ligne de basse seule, sur « doum », avant d'ajouter les paroles.",
+ "Fever": "Noël : apprends d'abord la ligne de basse seule, sur « doum », avant d'ajouter les paroles.",
  "Sweet Home Chicago": "Calez d'abord la grille de douze mesures à la guitare seule ; la voix se pose ensuite facilement.",
  "Kansas City": "Même grille que Sweet Home Chicago : travaillez les deux à la suite.",
  "Stormy Monday": "Très lent : comptez les mesures à voix haute au début pour ne pas presser.",
  "Ain't No Sunshine": "Le long passage répété du milieu se partage à deux, en alternance, pour reprendre son souffle.",
- "Summertime": "Jean : ne change de note que quand l'accord change. C'est la meilleure école de la note tenue.",
+ "Summertime": "Noël : ne change de note que quand l'accord change. C'est la meilleure école de la note tenue.",
  "Dream a Little Dream of Me": "Le pont change de couleur : travaillez-le à part, à la guitare d'abord.",
- "Blue Moon": "Jean : une syllabe par accord (« boum », « dou ») suffit pour la basse chantée.",
+ "Blue Moon": "Noël : une syllabe par accord (« boum », « dou ») suffit pour la basse chantée.",
  "Moon River": "Comptez à trois temps en vous balançant : la valse doit rester souple.",
  "Fly Me to the Moon": "Apprenez la grille par cœur avant de chanter, et commencez en bossa lente plutôt qu'en swing.",
  "Les Feuilles mortes": "Même famille de grille que Fly Me to the Moon : à travailler juste après.",
  "Jackson": "Jouez la comédie : c'est le ton qui fait la chanson, plus que la justesse parfaite.",
- "Summer Wine": "Jean : reste presque parlé dans le grave, sans chercher à projeter.",
+ "Summer Wine": "Noël : reste presque parlé dans le grave, sans chercher à projeter.",
  "Something Stupid": "Travaillez chacun votre ligne seul avec l'enregistrement avant de les assembler.",
  "Baby, It's Cold Outside": "Parlez d'abord le texte en rythme à deux ; ne chantez qu'ensuite.",
  "Where the Wild Roses Grow": "Décidez à l'avance qui prend quel couplet et notez-le sur la feuille de paroles.",
  "Stand by Me": "Même boucle de quatre accords que Blue Moon : enchaînez les deux.",
- "Knockin' on Heaven's Door": "Votre morceau d'échauffement : à l'unisson d'abord, puis Jean descend à l'octave.",
+ "Knockin' on Heaven's Door": "Votre morceau d'échauffement : à l'unisson d'abord, puis Noël descend à l'octave.",
  "Lean on Me": "Chantez le couplet sur les noms des notes pour sentir la tierce, puis remettez les paroles.",
  "Jolene": "Un capodastre aide à amener la mélodie dans le médium de Nathalie.",
  "Fields of Gold": "En fin de strophe, visez une note commune tenue plutôt qu'une tierce.",
  "Killing Me Softly with His Song": "Le refrain a cappella expose tout : travaillez-le au ralenti, note de départ donnée à la guitare.",
  "Make You Feel My Love": "Guitare en accords plaqués, un par mesure, pour laisser toute la place aux voix.",
- "Mad World": "Jean : trouve la fondamentale de chaque accord et tiens-la ; n'ajoute des mouvements qu'ensuite.",
+ "Mad World": "Noël : trouve la fondamentale de chaque accord et tiens-la ; n'ajoute des mouvements qu'ensuite.",
  "The Sound of Silence": "Apprenez la ligne du bas avec l'enregistrement : elle s'y entend bien.",
  "Scarborough Fair / Canticle": "Commencez sans le contre-chant, à l'octave ; ajoutez-le quand l'air est solide.",
  "Wicked Game": "Remplacez les sauts aigus par la même phrase à l'octave du bas, et gardez le tempo lent.",
@@ -177,7 +180,7 @@ CONSEIL = {
  "Les Passantes": "Beaucoup de texte : lisez-le à voix haute en rythme avant de le chanter.",
  "Il y a": "Restez dans le murmure : la chanson ne supporte pas la puissance.",
  "La Javanaise": "Simplifiez la grille au début (accords de base, sans les 7e), puis enrichissez.",
- "Les Mots bleus": "Fixez la tonalité sur le refrain de Nathalie, puis vérifiez que les couplets restent chantables pour Jean.",
+ "Les Mots bleus": "Fixez la tonalité sur le refrain de Nathalie, puis vérifiez que les couplets restent chantables pour Noël.",
  "Jardin d'hiver": "Chantez-la d'abord sur un accompagnement enregistré, le temps que la guitare suive.",
  "Peixe Vivo": "Apprenez-la d'oreille, phrase par phrase, en vous répondant.",
  "O Leãozinho": "Travaillez la prononciation du portugais en parlant le texte lentement.",
@@ -220,7 +223,7 @@ def construire():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Duos Nathalie &amp; Jean</title>
+<title>Duos Nathalie &amp; Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -229,23 +232,23 @@ def construire():
 <body>
 <div class="wrap" id="haut">
   <header>
-    <div class="eyebrow">Nathalie · Jean</div>
-    <h1>Duos Nathalie &amp; Jean</h1>
+    <div class="eyebrow">Nathalie · Noël</div>
+    <h1>Duos Nathalie &amp; Noël</h1>
     <p class="lede">{total} chansons pour une voix de femme grave et une basse : blues, jazz, pop anglophone, chanson française et Brésil, rangées de la plus simple à la plus difficile pour la guitare et pour la voix. Chacune a sa piste d'arrangement et un conseil de travail.</p>
   </header>
 
   <div class="ranges" aria-label="Tessitures des deux voix">
     <h2>Vos deux tessitures</h2>
     <div class="r-row"><div class="r-name">Nathalie</div><div class="r-track"><div class="r-bar ext" style="left:{pct(NATH_POITRINE[0])}%;width:{pct(NATH_TETE) - pct(NATH_POITRINE[0])}%"></div><div class="r-bar" style="left:{pct(NATH_POITRINE[0])}%;width:{pct(NATH_POITRINE[1]) - pct(NATH_POITRINE[0])}%"></div></div></div>
-    <div class="r-row"><div class="r-name">Jean</div><div class="r-track"><div class="r-bar ext" style="left:{pct(JEAN_EXTREMES[0])}%;width:{pct(JEAN_EXTREMES[1]) - pct(JEAN_EXTREMES[0])}%"></div><div class="r-bar" style="left:{pct(JEAN_CONFORT[0])}%;width:{round(pct(JEAN_CONFORT[1]) - pct(JEAN_CONFORT[0]), 2)}%"></div></div></div>
+    <div class="r-row"><div class="r-name">Noël</div><div class="r-track"><div class="r-bar ext" style="left:{pct(JEAN_EXTREMES[0])}%;width:{pct(JEAN_EXTREMES[1]) - pct(JEAN_EXTREMES[0])}%"></div><div class="r-bar" style="left:{pct(JEAN_CONFORT[0])}%;width:{round(pct(JEAN_CONFORT[1]) - pct(JEAN_CONFORT[0]), 2)}%"></div></div></div>
     <div class="r-axis"><span style="left:0">do2</span><span style="left:25%">do3</span><span style="left:50%">do4</span><span style="left:75%">do5</span><span style="left:100%">do6</span></div>
-    <p class="r-note">Nathalie {note(NATH_POITRINE[0])}–{note(NATH_POITRINE[1])} en voix de poitrine, jusqu'à {note(NATH_TETE)} en voix de tête (bilan vocal, do grave à confirmer) · Jean {note(JEAN_CONFORT[0])}–{note(JEAN_CONFORT[1])} en confort ({note(JEAN_EXTREMES[0])}–{note(JEAN_EXTREMES[1])} en poussant). Le do4 est le do du milieu du piano.</p>
+    <p class="r-note">Nathalie {note(NATH_POITRINE[0])}–{note(NATH_POITRINE[1])} en voix de poitrine, jusqu'à {note(NATH_TETE)} en voix de tête (bilan vocal, do grave à confirmer) · Noël {note(JEAN_CONFORT[0])}–{note(JEAN_CONFORT[1])} en confort ({note(JEAN_EXTREMES[0])}–{note(JEAN_EXTREMES[1])} en poussant). Le do4 est le do du milieu du piano.</p>
   </div>
 
   <div class="vx-leg">
     <h2>Comment chanter à deux</h2>
-    <ul><li><b>À l'octave</b> : mélodie de Nathalie entre {note(F_OCTAVE[0])} et {note(F_OCTAVE[1])}, Jean la même une octave plus bas.</li><li><b>En sixtes</b> : mélodie entre {note(F_SIXTE[0])} et {note(F_SIXTE[1])}, Jean six notes en dessous.</li><li><b>En tierces</b> : mélodie entre {note(F_TIERCE[0])} et {note(F_TIERCE[1])} seulement. Ou l'inverse : Jean chante l'air, Nathalie la tierce au-dessus.</li><li><b>À l'unisson réel</b> : entre {note(NATH_POITRINE[0])} et {note(JEAN_CONFORT[1])}, donc presque jamais.</li></ul>
-    <p>Jean reste dans sa zone de confort dans tous ces calculs.</p>
+    <ul><li><b>À l'octave</b> : mélodie de Nathalie entre {note(F_OCTAVE[0])} et {note(F_OCTAVE[1])}, Noël la même une octave plus bas.</li><li><b>En sixtes</b> : mélodie entre {note(F_SIXTE[0])} et {note(F_SIXTE[1])}, Noël six notes en dessous.</li><li><b>En tierces</b> : mélodie entre {note(F_TIERCE[0])} et {note(F_TIERCE[1])} seulement. Ou l'inverse : Noël chante l'air, Nathalie la tierce au-dessus.</li><li><b>À l'unisson réel</b> : entre {note(NATH_POITRINE[0])} et {note(JEAN_CONFORT[1])}, donc presque jamais.</li></ul>
+    <p>Noël reste dans sa zone de confort dans tous ces calculs.</p>
   </div>
 
   <div class="vx-leg">
