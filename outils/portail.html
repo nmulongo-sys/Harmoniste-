@@ -204,6 +204,13 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 .accords.grands{justify-content:center;align-items:center;gap:14px}
 .accords.grands svg{width:104px;height:130px} .accords.grands figcaption{font-size:24px}
 .fleche{font-size:28px;color:var(--laiton)}
+.suivi{display:flex;align-items:flex-end;justify-content:center;gap:22px;margin:10px 0 2px}
+.suivi small{display:block;text-align:center;color:var(--fumee);font-size:14px;margin-bottom:2px}
+.suivi .accords{overflow:visible;padding:0;justify-content:center} .su-b{opacity:.72;padding-bottom:6px}
+.su-nom{font-family:var(--titre);font-size:60px;line-height:1.2;text-align:center;min-width:104px} .su-b .su-nom{font-size:34px;min-width:62px}
+.su-pts{display:flex;gap:8px;justify-content:center;min-height:15px;margin:8px 0 4px}.su-pts i{width:15px;height:15px;border-radius:50%;border:1px solid var(--laiton)}.su-pts i.f{background:var(--ambre);border-color:var(--ambre);box-shadow:0 0 10px var(--ambre)}
+.su-fil{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}.su-fil span{flex:none;border:1px solid var(--trait);border-radius:6px;padding:4px 10px;font-family:var(--titre);font-size:19px}
+.su-fil span.ici{background:var(--laiton);color:#1b1310;border-color:var(--laiton)}.su-fil small{font-family:Jost,sans-serif;font-size:13px;color:inherit;opacity:.85;margin-left:5px}
 .lance button{margin-top:4px}
 @media (prefers-reduced-motion:reduce){.anneau .arc,.barre i{transition:none}}
 .f-outils{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:54px;z-index:3;background:rgba(18,11,16,.9);backdrop-filter:blur(8px);padding:8px 0;margin:-6px 0 0}
@@ -799,9 +806,9 @@ const ECHAUF = {
     ["Cinq notes en « mmm »", "Suis le piano : cinq notes qui montent et redescendent, un demi-ton plus haut à chaque fois.", 90, "gamme"], ["Voyelles", "« Ma, mé, mi, mo, mu » sur une seule note, mâchoire souple.", 60, "tenue"],
     ["Octave glissée", "« Ou » du grave à l'octave, en glissant. Laisse passer en voix de tête si ça serre.", 60, "octave"], ["Première phrase", "La première phrase de la chanson du jour, doucement, comme si tu la disais.", 60, null]],
   guitare: [["Mains", "Secoue les mains, étire chaque doigt, tourne les poignets.", 30, null], ["Araignée", "Doigts 1-2-3-4 sur quatre cases, corde après corde, une note par clic.", 60, 60],
-    ["Main droite", "Cordes à vide, bas-haut régulier, le poignet seul bouge.", 60, 70], ["Les accords du jour", "Un accord par mesure, dans l'ordre de la grille. Pose tous les doigts ensemble.", 90, 60],
-    ["Le changement difficile", "Seulement les deux accords qui accrochent, aller-retour, sans regarder la main droite.", 60, 60]] };
-const P = { chant: { song: "sunshine", mode: "echauf" }, guitare: { song: "sunshine", mode: "echauf" } };
+    ["Main droite", "Cordes à vide, bas-haut régulier, le poignet seul bouge.", 60, 70], ["Les accords du jour", "Suis la grille : l'accord à jouer est en grand, le suivant à côté. Pose tous les doigts ensemble.", 90, 60, "grille"],
+    ["Le changement difficile", "Seulement ces deux accords, aller-retour, une mesure chacun, sans regarder la main droite.", 60, 60, "paire"]] };
+const P = { chant: { song: CHANSONS[0].id, mode: "echauf" }, guitare: { song: CHANSONS[0].id, mode: "echauf" } };
 const MODES = { chant: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Justesse"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]],
   guitare: [["echauf", "Échauffement"], ["chanson", "La chanson"], ["justesse", "Accordeur"], ["rythme", "Placement"], ["vitesse", "Vitesse"], ["liste", "Prêt pour mardi"]] };
 function peindrePrep(qui) {
@@ -811,7 +818,7 @@ function peindrePrep(qui) {
   const carte = (titre, texte, exo, bouton, plus = "") => `<div class="bloc lance"><h3>${titre}</h3><p>${texte}</p><button class="plein" data-exo="${exo}">${bouton}</button>${plus}</div>`;
   if (st.mode === "echauf") h += carte(qui === "chant" ? "Six minutes avant de chanter" : "Cinq minutes avant de jouer", qui === "chant" ? "Une consigne à la fois, plein écran. Le piano joue dans ta tessiture." : "Une consigne à la fois, plein écran. Le métronome se lance quand il faut.", "echauf", "Commencer l'échauffement")
     + ECHAUF[qui].map((e, i) => `<div class="etape"><b>${i + 1}</b><div><strong style="color:var(--ivoire)">${e[0]}</strong> <small>${e[2]} s</small><br>${e[1]}</div></div>`).join("");
-  else if (st.mode === "chanson") h += ficheChanson(c, qui) + `<div class="bloc n"><h3>À travailler</h3><p style="margin:0">${qui === "chant" ? c.travail : "Jouer la grille entière au métronome sans s'arrêter, même si un accord sonne mal : le rythme passe avant la propreté."}</p></div>` + (qui === "guitare" ? `<div class="bloc"><h3>À deux guitares</h3>${ideesGuitares(c.reels, c.sig, CFG.grave)}</div>` : "");
+  else if (st.mode === "chanson") h += (qui === "guitare" ? carte("Suivre la grille", "L'accord à jouer en grand, le suivant à côté, et le nombre de temps de chacun, au métronome.", "grille", "Ouvrir l'exercice") : "") + ficheChanson(c, qui) + `<div class="bloc n"><h3>À travailler</h3><p style="margin:0">${qui === "chant" ? c.travail : "Jouer la grille entière au métronome sans s'arrêter, même si un accord sonne mal : le rythme passe avant la propreté."}</p></div>` + (qui === "guitare" ? `<div class="bloc"><h3>À deux guitares</h3>${ideesGuitares(c.reels, c.sig, CFG.grave)}</div>` : "");
   else if (st.mode === "justesse") h += qui === "chant"
     ? carte("Chanter juste", `Les notes de la chanson, dans ta voix. Ta voix dessine une trace : garde-la sur la ligne du milieu trois secondes pour valider chaque note.${aide("justesse")}`, "justesse", "Ouvrir l'exercice")
     : carte("Accorder la guitare", "Joue une corde à vide : l'accordeur reconnaît laquelle et te dit de tendre ou de détendre.", "justesse", "Ouvrir l'accordeur");
@@ -825,6 +832,35 @@ function peindrePrep(qui) {
 function cibles(c) { const k = moi || CLES[0], [a, b] = plage(k), dep = (c.depart || {})[k], r = []; for (let m = a; m <= b && r.length < 8; m++) if (c.gamme.includes(m % 12) && (dep == null || m >= dep - 5)) r.push(m); return r.length ? r : [dep ?? a + 5]; }
 function paires(c) { const a = c.accords, r = []; for (let i = 0; i < a.length - 1 && r.length < 4; i++) r.push(a[i] + " ↔ " + a[i + 1]); return r; }
 
+/* Suivi d'accords : l'accord à jouer, le suivant, et le nombre de temps de chacun */
+function etapes(c, gi) { const S = SIGS[c.sig], tm = S.n / S.div, r = [];
+  ((c.grilles[gi] || c.grilles[0] || [0, c.accords])[1]).forEach(cell => { const A = String(cell).trim().split(/\s+/), n = A.length, petit = Math.max(1, Math.floor(tm / n));
+    A.forEach((a, k) => { const t = k ? petit : Math.max(1, tm - petit * (n - 1)); if (r.length && r.at(-1)[0] === a) r.at(-1)[1] += t; else r.push([a, t]); }); });
+  if (r.length > 1 && r[0][0] === r.at(-1)[0] && r.length % 2) { /* la grille boucle sur le même accord : on laisse tel quel */ }
+  return r; }
+const filHtml = (E, i) => E.map(([a, t], k) => `<span class="${k === i ? "ici" : ""}">${a}<small>×${t}</small></span>`).join("");
+const suiviHtml = () => `<div class="suivi"><div><small>Maintenant</small><div id="su-now" class="accords grands"></div></div><div class="su-b"><small>Ensuite</small><div id="su-next" class="accords"></div></div></div>
+  <p class="grand centre-t" id="su-n" style="margin:4px 0 0"></p><div class="su-pts" id="su-pts"></div><div class="su-fil" id="su-fil"></div>`;
+function suiviCreer(E, sig) { const div = SIGS[sig].div, des = a => diagramme(a) || `<div class="su-nom">${a}</div>`;
+  const o = { E, i: 0, b: -1, peindre() { if (!$("#su-now")) return; const [a, t] = E[o.i], s = E[(o.i + 1) % E.length], b = Math.max(0, o.b);
+      $("#su-now").innerHTML = des(a); $("#su-next").innerHTML = E.length > 1 ? des(s[0]) : ""; $(".su-b").style.visibility = E.length > 1 ? "" : "hidden";
+      $("#su-n").textContent = o.b < 0 ? `${a} : ${t} temps` : t - b - 1 > 0 ? `${a} : encore ${t - b - 1} temps` : E.length > 1 ? `Change pour ${s[0]}` : a;
+      $("#su-pts").innerHTML = t <= 12 ? Array.from({ length: t }, (_, k) => `<i class="${o.b >= 0 && k <= b ? "f" : ""}"></i>`).join("") : "";
+      $("#su-fil").innerHTML = filHtml(E, o.i); const ici = $("#su-fil .ici"); if (ici && o.b <= 0) $("#su-fil").scrollLeft = ici.offsetLeft - $("#su-fil").offsetLeft - 60; },
+    tic(k) { if (k % div) return; o.b++; if (o.b >= E[o.i][1]) { o.i = (o.i + 1) % E.length; o.b = 0; } o.peindre(); } };
+  return o; }
+function exoGrille(qui) { const c = chanson(P[qui].song), v = verSel(c), ref = (v && v.bpm) || c.bpm; let gi = 0, bpm = Math.round(ref * .8), su;
+  ouvrirExo("Suivre la grille", `${c.grilles.length > 1 ? `<div class="puces">${c.grilles.map(([t], k) => `<button data-g="${k}" aria-pressed="${!k}">${t.split(" (")[0].length > 24 ? "Partie " + (k + 1) : t.split(" (")[0]}</button>`).join("")}</div>` : ""}
+    ${suiviHtml()}<div class="pouls gros-p" id="x-pouls">${pointsTemps(c.sig)}</div>
+    <div class="ligne centre" style="align-items:center"><button id="g-moins" aria-label="Plus lent">−</button><b class="grand" id="g-bpm" style="min-width:52px;text-align:center">${bpm}</b><button id="g-plus" aria-label="Plus vite">+</button><button class="plein" id="g-go">Démarrer</button></div>
+    <p class="dim centre-t">Tempo de la chanson : ${ref}. Le chiffre après chaque accord est son nombre de temps : commence par un coup vers le bas sur chaque temps.</p>`);
+  const neuf = () => { su = suiviCreer(etapes(c, gi), c.sig); su.peindre(); }, stop = () => { if (Metro.actif) Metro.arreter(); Metro.onTic = null; battre(-1); $("#g-go").textContent = "Démarrer"; };
+  neuf();
+  if ($(".puces", Exo.el)) $(".puces", Exo.el).addEventListener("click", e => { const g = e.target.dataset.g; if (g === undefined) return; stop(); gi = +g; $$(".puces button", Exo.el).forEach(b => b.setAttribute("aria-pressed", b === e.target)); neuf(); });
+  const tempo = d => { bpm = Math.max(30, Math.min(220, bpm + d)); $("#g-bpm").textContent = bpm; if (Metro.actif) Metro.regler(bpm); };
+  $("#g-moins").onclick = () => tempo(-4); $("#g-plus").onclick = () => tempo(4);
+  $("#g-go").onclick = () => { if (Metro.actif) { stop(); return neuf(); } neuf(); Metro.regler(bpm, c.sig); Metro.onTic = k => { battre(k); su.tic(k); }; Metro.demarrer(); $("#g-go").textContent = "Arrêter"; };
+}
 /* ───────── Exercices plein écran ───────── */
 const Exo = { el: null, h: null, verrou: null };
 const anneau = id => `<svg class="anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fond"/><circle id="${id}" cx="60" cy="60" r="52" class="arc" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>`;
@@ -855,23 +891,29 @@ function motif(type, tour) { if (!ech) return; const [a, b] = plage(moi || CLES[
   const el = $("#e-aide"); if (el) el.textContent = `Le piano part de ${note(base)}. Il monte d'un demi-ton à chaque tour.`;
   ech.son = setTimeout(() => motif(type, tour + 1), (seq.length * pas + 1.6) * 1000); }
 function exoEchauf(qui) {
-  const E = ECHAUF[qui]; let i = 0, reste = 0, pause = false;
-  ouvrirExo(qui === "chant" ? "Échauffement de la voix" : "Échauffement des mains", `<div class="pas-points">${E.map(() => "<i></i>").join("")}</div>
-    <div class="anneau-z">${anneau("e-arc")}<b id="e-sec"></b></div><h2 id="e-titre"></h2><p class="grand" id="e-texte"></p><p class="dim" id="e-aide"></p>
-    <div class="pouls" id="x-pouls"></div><div class="ligne centre"><button id="e-prec">Précédent</button><button class="plein" id="e-pause">Pause</button><button id="e-suiv">Passer</button></div><p class="dim centre-t" id="e-apres"></p>`);
-  const aides = () => { stopEchauf(); arreterLecture(); if (Metro.actif) Metro.arreter(); $("#x-pouls").innerHTML = ""; $("#e-aide").textContent = "";
+  const E = ECHAUF[qui]; let i = 0, reste = 0, pause = false, parti = false, su = null, c = chanson(P[qui].song);
+  ouvrirExo(qui === "chant" ? "Échauffement de la voix" : "Échauffement des mains", `<div id="e-choix"><h2>Quelle chanson aujourd'hui ?</h2><div class="ligne centre" id="e-songs">${CHANSONS.map(x => `<button data-es="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.titre)}</button>`).join("")}</div><div id="e-apercu"></div><div class="ligne centre" style="margin-top:16px"><button class="plein" id="e-go">Commencer l'échauffement</button></div></div>
+    <div id="e-corps" hidden><div class="pas-points">${E.map(() => "<i></i>").join("")}</div>
+    <div class="anneau-z">${anneau("e-arc")}<b id="e-sec"></b></div><h2 id="e-titre"></h2><p class="grand" id="e-texte"></p><div id="e-suivi"></div><p class="dim" id="e-aide"></p>
+    <div class="pouls" id="x-pouls"></div><div class="ligne centre"><button id="e-prec">Précédent</button><button class="plein" id="e-pause">Pause</button><button id="e-suiv">Passer</button></div><p class="dim centre-t" id="e-apres"></p></div>`);
+  const apercu = () => { $("#e-apercu").innerHTML = qui === "guitare" ? `<p class="dim centre-t" style="margin:16px 0 4px">Les accords que tu vas jouer, dans l'ordre de la grille</p><div class="accords" style="justify-content:center;flex-wrap:wrap">${c.accords.map(diagramme).join("")}</div><div class="su-fil">${filHtml(etapes(c, 0), -1)}</div><p class="dim centre-t" style="margin:0">Le chiffre indique le nombre de temps sur chaque accord.</p>`
+    : `<p class="dim centre-t" style="margin:16px 0 0">En ${c.ton}, mesure à ${c.sig}.${c.depart && c.depart[moi] != null ? ` Ta note de départ : ${note(c.depart[moi])}.` : ""}</p>`; }; apercu();
+  $("#e-songs").onclick = e => { const id = e.target.dataset.es; if (!id) return; P[qui].song = id; c = chanson(id); $$("#e-songs button").forEach(b => b.setAttribute("aria-pressed", b === e.target)); apercu(); peindrePrep(qui); };
+  const aides = () => { stopEchauf(); arreterLecture(); if (Metro.actif) Metro.arreter(); $("#x-pouls").innerHTML = ""; $("#e-aide").textContent = ""; $("#e-suivi").innerHTML = ""; su = null;
     if (pause || i >= E.length) return; const a = E[i][3]; ech = { i };
-    if (qui === "guitare" && a) { Metro.regler(a, "4/4"); $("#x-pouls").innerHTML = pointsTemps("4/4"); Metro.onTic = battre; Metro.demarrer(); $("#e-aide").textContent = `Métronome à ${a}.`; }
+    if (qui === "guitare" && a) { const m = E[i][4], sig = m ? c.sig : "4/4", tm = SIGS[sig].n / SIGS[sig].div; Metro.regler(a, sig); $("#x-pouls").innerHTML = pointsTemps(sig);
+      if (m) { const pr = (paires(c)[0] || c.accords[0] + " ↔ " + c.accords[0]).split(" ↔ "); su = suiviCreer(m === "grille" ? etapes(c, 0) : pr.map(x => [x, tm]), sig); $("#e-suivi").innerHTML = suiviHtml(); su.peindre(); }
+      Metro.onTic = k => { battre(k); su && su.tic(k); }; Metro.demarrer(); $("#e-aide").textContent = `Métronome à ${a}${m ? ", " + c.titre : ""}.`; }
     if (qui === "chant" && a) motif(a, 0); };
   const aller = n => { i = Math.max(0, n); $$(".pas-points i").forEach((p, j) => p.className = j < i ? "fait" : j === i ? "cours" : "");
     if (i >= E.length) { clearInterval(Exo.h); pause = true; aides(); arc("e-arc", 1); $("#e-sec").textContent = "✓"; $("#e-titre").textContent = "Tu es prêt" + (fem(moi) ? "e" : "");
       $("#e-texte").textContent = "Échauffement terminé. Je l'ai coché dans « Prêt pour mardi »."; $("#e-apres").textContent = ""; $("#e-pause").textContent = "Fermer"; $("#e-pause").onclick = fermerExo; $("#e-suiv").hidden = $("#e-prec").hidden = true; cocher(ITEMS[0]); return; }
-    reste = E[i][2]; $("#e-titre").textContent = E[i][0]; $("#e-texte").textContent = E[i][1]; $("#e-apres").textContent = E[i + 1] ? "Ensuite : " + E[i + 1][0].toLowerCase() : "Dernière étape";
+    reste = E[i][2]; $("#e-titre").textContent = E[i][0]; $("#e-texte").textContent = E[i][1].replace("de la chanson du jour", `de « ${c.titre} »`); $("#e-apres").textContent = E[i + 1] ? "Ensuite : " + E[i + 1][0].toLowerCase() : "Dernière étape";
     $("#e-sec").textContent = reste; arc("e-arc", 1); aides(); };
   $("#e-suiv").onclick = () => aller(i + 1); $("#e-prec").onclick = () => aller(i - 1);
   $("#e-pause").onclick = () => { pause = !pause; $("#e-pause").textContent = pause ? "Reprendre" : "Pause"; aides(); };
-  Exo.h = setInterval(() => { if (pause) return; reste--; $("#e-sec").textContent = Math.max(0, reste); arc("e-arc", reste / E[i][2]); if (reste <= 0) aller(i + 1); }, 1000);
-  AC(); aller(0);
+  Exo.h = setInterval(() => { if (pause || !parti) return; reste--; $("#e-sec").textContent = Math.max(0, reste); arc("e-arc", reste / E[i][2]); if (reste <= 0) aller(i + 1); }, 1000);
+  $("#e-go").onclick = () => { parti = true; $("#e-choix").hidden = true; $("#e-corps").hidden = false; AC(); aller(0); };
 }
 
 /* Justesse et accordeur : la voix dessine sa trace, la cible est la ligne du milieu */
@@ -954,14 +996,16 @@ function exoVitesse(qui) {
   ouvrirExo("Monter en vitesse", `<div class="puces"><button data-v="${bas},${c.bpm}" aria-pressed="true">De ${bas} à ${c.bpm}</button><button data-v="${c.bpm},${haut}" aria-pressed="false">De ${c.bpm} à ${haut}</button></div>
     <div class="tempo geant"><b id="v-bpm">${bas}</b><span class="dim">${SIGS[c.sig].unite}</span></div><div class="pouls gros-p" id="x-pouls">${pointsTemps(c.sig)}</div>
     <div class="barre"><i id="v-barre"></i></div><div class="ligne espace dim"><span id="v-de">${bas}</span><span id="v-palier">+4 toutes les 4 mesures</span><span id="v-a">${c.bpm}</span></div>
-    <p class="grand centre-t" id="v-msg">${qui === "chant" ? "Dis le texte en rythme, sans chanter." : "Enchaîne les accords de la grille."}</p>
+    ${qui === "guitare" ? suiviHtml() : ""}<p class="grand centre-t" id="v-msg">${qui === "chant" ? "Dis le texte en rythme, sans chanter." : "Enchaîne les accords de la grille."}</p>
     <div class="ligne centre"><button class="plein" id="v-go2">Démarrer</button><button id="v-stop" hidden>Je décroche ici</button></div>
     <p class="dim centre-t" id="v-rec">${mem.get("travail", {})[cle] ? `Ton dernier tempo de travail : ${mem.get("travail", {})[cle]}.` : "Arrête dès qu'un passage arrive en retard : ce sera ton tempo de travail."}</p>`);
+  let su = qui === "guitare" ? suiviCreer(etapes(c, 0), c.sig) : null; su && su.peindre();
   const maj = () => { $("#v-bpm").textContent = Metro.bpm; $("#v-barre").style.width = Math.max(0, Math.min(100, (Metro.bpm - de) / (a - de) * 100)) + "%"; };
   const fin = msg => { Metro.onTic = null; if (Metro.actif) Metro.arreter(); battre(-1); $("#v-msg").textContent = msg; $("#v-go2").hidden = false; $("#v-go2").textContent = "Recommencer"; $("#v-stop").hidden = true; };
   $(".puces", Exo.el).addEventListener("click", e => { const v = e.target.dataset.v; if (!v || Metro.actif) return; [de, a] = v.split(",").map(Number); $$(".puces button", Exo.el).forEach(b => b.setAttribute("aria-pressed", b === e.target)); $("#v-bpm").textContent = de; $("#v-de").textContent = de; $("#v-a").textContent = a; $("#v-barre").style.width = "0"; });
   $("#v-go2").onclick = () => { Metro.regler(de, c.sig); Metro.montee = { a, pas: 4, mes: 4 }; $("#v-go2").hidden = true; $("#v-stop").hidden = false; $("#v-msg").textContent = qui === "chant" ? "Dis le texte en rythme, sans chanter." : "Enchaîne les accords de la grille.";
-    Metro.onTic = k => { battre(k); maj(); if (!Metro.montee && Metro.bpm >= a) { const r = mem.get("travail", {}); r[cle] = a; mem.set("travail", r); fin(`Arrivé à ${a} sans décrocher. Bravo.`); } }; Metro.demarrer(); maj(); };
+    if (su) { su = suiviCreer(etapes(c, 0), c.sig); su.peindre(); }
+    Metro.onTic = k => { battre(k); su && su.tic(k); maj(); if (!Metro.montee && Metro.bpm >= a) { const r = mem.get("travail", {}); r[cle] = a; mem.set("travail", r); fin(`Arrivé à ${a} sans décrocher. Bravo.`); } }; Metro.demarrer(); maj(); };
   $("#v-stop").onclick = () => { const t = Math.max(de, Metro.bpm - 4), r = mem.get("travail", {}); r[cle] = t; mem.set("travail", r); fin(`Ton tempo de travail : ${t}. Reste dessus jusqu'à ce que ce soit facile.`); $("#v-rec").textContent = ""; };
 }
 function exoChangements(qui) {
@@ -969,7 +1013,7 @@ function exoChangements(qui) {
   const dessins = () => paire.split(" ↔ ").map(diagramme).join('<span class="fleche">↔</span>');
   ouvrirExo("Changements en une minute", `<div class="puces">${P2.map((p, k) => `<button data-p="${p}" aria-pressed="${!k}">${p}</button>`).join("")}</div>
     <div class="accords grands" id="c-diag">${dessins()}</div><div class="anneau-z">${anneau("c-arc")}<b id="c-sec">60</b></div>
-    <button class="plein tape" id="c-tape">Démarrer</button><p class="grand centre-t" id="c-msg">Une minute. Touche le bouton à chaque changement propre.</p><p class="dim centre-t" id="c-rec"></p>`);
+    <button class="plein tape" id="c-tape">Démarrer</button><p class="grand centre-t" id="c-msg">Une minute. Un seul coup par accord, puis change. Touche le bouton à chaque changement propre.</p><p class="dim centre-t" id="c-rec"></p>`);
   const rec = () => { const r = mem.get("chg", {})[paire]; $("#c-rec").textContent = r ? `Ton record sur ${paire} : ${r}. Vise 30 avant de monter le tempo.` : "Vise 30 changements avant de monter le tempo."; }; rec(); arc("c-arc", 1);
   $(".puces", Exo.el).addEventListener("click", e => { const p = e.target.dataset.p; if (!p || actif) return; paire = p; $$(".puces button", Exo.el).forEach(b => b.setAttribute("aria-pressed", b === e.target)); $("#c-diag").innerHTML = dessins(); rec(); });
   $("#c-tape").onclick = () => { if (!actif) { actif = true; n = 0; reste = 60; $("#c-tape").textContent = "0"; $("#c-msg").textContent = "C'est parti.";
@@ -977,7 +1021,7 @@ function exoChangements(qui) {
         $("#c-msg").textContent = `${n} changements${n >= best && n ? ", c'est ton record" : ""}.`; $("#c-tape").textContent = "Recommencer"; rec(); } }, 1000); return; }
     n++; $("#c-tape").textContent = n; };
 }
-const EXOS = { echauf: exoEchauf, justesse: exoJustesse, rythme: exoRythme, vitesse: exoVitesse, chg: exoChangements };
+const EXOS = { echauf: exoEchauf, justesse: exoJustesse, rythme: exoRythme, vitesse: exoVitesse, chg: exoChangements, grille: exoGrille };
 
 $("#atelier").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const zone = e.target.closest("#o-chant,#o-guitare"), qui = zone ? zone.id.slice(2) : null, d = b.dataset;
