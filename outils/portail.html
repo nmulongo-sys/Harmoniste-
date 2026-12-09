@@ -253,6 +253,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 .enr{border-top:1px solid var(--trait);padding:12px 0}
 .enr b{font-family:var(--titre);font-size:20px;font-weight:500}
 .enr audio{width:100%;height:40px;margin:8px 0 4px;display:block}
+.ver-d{border-left:2px solid var(--laiton);padding:2px 0 2px 14px;margin-top:12px}.ver-d p{margin:0 0 6px}.ver-qui{font-family:var(--titre);font-size:22px}.vers button.fixe{border-color:var(--laiton)}.vers button.fixe[aria-pressed=false]{color:var(--ambre)}
 .enr-q{font-size:25px;font-style:italic;margin:26px 0 0;padding-top:12px;border-top:2px solid var(--laiton)}
 .enr-q small{font-family:var(--texte);font-style:normal}
 .coms{margin-top:10px;padding-left:12px;border-left:1px solid var(--trait)} .coms p{margin:0 0 8px}
@@ -311,7 +312,8 @@ select option{color:#1b1310}
   <div class="bloc" id="r-form" hidden>
     <h3>Ranger l'enregistrement</h3>
     <label for="r-chanson">Chanson</label><select id="r-chanson"></select>
-    <div id="r-autre-z" hidden><label for="r-autre">Titre</label><input id="r-autre" maxlength="80" autocomplete="off"></div>
+    <div id="r-ver-z" hidden><label for="r-ver">Version</label><select id="r-ver"></select></div>
+      <div id="r-autre-z" hidden><label for="r-autre">Titre</label><input id="r-autre" maxlength="80" autocomplete="off"></div>
     <label>Qui joue (touche un prénom pour le retirer)</label><div class="ligne" id="r-qui"></div>
     <label>Ce qu'on entend</label><div class="ligne" id="r-genre"><button data-g="instru" aria-pressed="false">Instrumental</button><button data-g="vocal" aria-pressed="false">Vocal</button><button data-g="mixte" aria-pressed="true">Les deux</button></div>
     <label for="r-jour">Date de l'enregistrement</label><input type="date" id="r-jour">
@@ -451,13 +453,13 @@ function mardis(n) { const d = auj(); d.setDate(d.getDate() + ((2 - d.getDay() +
 function dans(j) { const n = Math.round((deIso(j) - auj()) / 864e5); return n === 0 ? "ce soir" : n === 1 ? "demain" : `dans ${n} jours`; }
 
 /* ───────── Données partagées ───────── */
-let presences = {}, agenda = {}, valve = [], suggs = [], avis = {}, prep = [], enrs = [], coms = [];
+let presences = {}, agenda = {}, valve = [], suggs = [], avis = {}, prep = [], enrs = [], coms = [], versions = [];
 async function charger() {
   const t = iso(auj());
-  const [a, v, s, av, te, pr, en, co, ps] = await Promise.all([
+  const [a, v, s, av, te, pr, en, co, ps, vs] = await Promise.all([
     api(`${TB}_agenda?jour=gte.${t}&order=jour`), api(TB + "_valve?order=cree_le.desc&limit=40"), api(TB + "_suggestions?order=cree_le.desc"),
-    api(AV + "?select=chanson,personne,avis"), api(TB + "_tessitures"), api(`${TB}_prep?semaine=eq.${mardis(1)[0]}`), api(TB + "_enregistrements?order=jour.desc,cree_le.desc&limit=120").catch(() => []), api(TB + "_enr_commentaires?order=cree_le&limit=500").catch(() => []), api(`${TB}_presences?jour=gte.${t}`).catch(() => [])]);
-  enrs = en; coms = co; presences = {}; ps.forEach(r => (presences[r.jour] = presences[r.jour] || {})[r.personne] = r.reponse);
+    api(AV + "?select=chanson,personne,avis"), api(TB + "_tessitures"), api(`${TB}_prep?semaine=eq.${mardis(1)[0]}`), api(TB + "_enregistrements?order=jour.desc,cree_le.desc&limit=120").catch(() => []), api(TB + "_enr_commentaires?order=cree_le&limit=500").catch(() => []), api(`${TB}_presences?jour=gte.${t}`).catch(() => []), api(TB + "_versions?order=cree_le").catch(() => [])]);
+  versions = vs; enrs = en; coms = co; presences = {}; ps.forEach(r => (presences[r.jour] = presences[r.jour] || {})[r.personne] = r.reponse);
   agenda = Object.fromEntries(a.map(r => [r.jour, r])); valve = v; suggs = s; prep = pr;
   avis = {}; av.forEach(r => avis[r.chanson + "\u0001" + r.personne] = r.avis);
   mesures = Object.fromEntries(te.map(r => [r.personne, r]));
@@ -513,13 +515,56 @@ function diagramme(nom) {
     else s += `<circle cx="${x}" cy="${16 + (+c - .5) * 14}" r="4" fill="#f0c27a"/>`; });
   return `<figure>${s}</svg><figcaption>${nom}</figcaption></figure>`;
 }
-function ficheChanson(c, pour) {
+const V = { sel: mem.get("ver", {}), edit: null, arch: {} };
+const versDe = c => versions.filter(v => v.chanson === c.id && !v.archivee), verSel = c => versDe(c).find(v => v.id === V.sel[c.id]) || null, verId = id => versions.find(v => v.id === +id);
+const quiCourt = q => { const a = String(q).split("+").filter(k => CLES.includes(k)); return a.length >= CLES.length ? CFG.tousNom : liste(a.map(nom)); };
+function blocVersions(c) { const L = versDe(c), v = verSel(c), A = versions.filter(x => x.chanson === c.id && x.archivee), e = V.edit && V.edit.c === c.id ? V.edit : null, m = e && e.id ? verId(e.id) : null, src = m || {};
+  const qui = e ? (m ? m.qui.split("+") : CLES) : [];
+  return `<div class="vers"><p class="dim" style="margin:16px 0 6px">Versions${aide("versions")}</p>
+    <div class="ligne">${L.map(x => `<button data-ver="${x.id}" class="${x.fixee ? "fixe" : ""}" aria-pressed="${!!v && v.id === x.id}">${esc(x.nom)}</button>`).join("")}<button class="discret" data-ver-new="${c.id}">Nouvelle version</button></div>
+    ${e ? `<div class="ver-d"><label>Qui l'interprète (touche un prénom pour le retirer)</label><div class="ligne" id="ver-qui">${MB.map(k => `<button type="button" data-ver-q="${k.k}" aria-pressed="${qui.includes(k.k)}">${k.n}</button>`).join("")}</div>
+      <label for="ver-nom">Nom de la version</label><input id="ver-nom" maxlength="60" autocomplete="off" placeholder="À 2, à 3, a cappella…" value="${esc(src.nom || "")}">
+      <label for="ver-rep">Qui fait quoi</label><textarea id="ver-rep" maxlength="600" placeholder="Qui chante la mélodie, qui fait la seconde voix, qui joue">${esc(src.repartition || "")}</textarea>
+      <label for="ver-ton">Tonalité</label><input id="ver-ton" maxlength="30" autocomplete="off" value="${esc(m ? m.ton || "" : c.ton)}">
+      <div class="ligne"><div style="flex:1"><label for="ver-capo">Capo</label><input id="ver-capo" type="number" min="0" max="12" inputmode="numeric" value="${m ? m.capo ?? "" : c.capo || 0}"></div><div style="flex:1"><label for="ver-bpm">Tempo</label><input id="ver-bpm" type="number" min="30" max="240" inputmode="numeric" value="${m ? m.bpm ?? "" : c.bpm}"></div></div>
+      <label for="ver-notes">Notes (facultatif)</label><textarea id="ver-notes" maxlength="600">${esc(src.notes || "")}</textarea>
+      <div class="ligne" style="margin-top:10px"><button class="plein" data-ver-ok="1">Enregistrer</button><button data-ver-non="1">Annuler</button></div></div>`
+    : v ? `<div class="ver-d"><p class="ver-qui">${MB.filter(k => v.qui.split("+").includes(k.k)).map(k => `<span class="${cl(k.k)}">${k.n}</span>`).join(", ")}${v.fixee ? ` <span class="pastille">Fixée</span>` : ""}</p>
+      ${v.repartition ? `<p>${esc(v.repartition)}</p>` : ""}<p class="dim">${[v.ton ? "En " + esc(v.ton) : "", v.capo ? "capo " + v.capo : "", v.bpm ? "tempo " + v.bpm : ""].filter(Boolean).join(", ")}</p>${v.notes ? `<p class="dim">${esc(v.notes)}</p>` : ""}
+      <p class="dim">Créée par ${nom(v.auteur)} ${quand(v.cree_le)}.${v.fixee ? " Elle ne change plus tant qu'elle est fixée." : ""}</p>
+      <div class="ligne">${v.fixee ? `<button data-ver-fix="${v.id}">Déverrouiller</button>` : `<button class="plein" data-ver-fix="${v.id}">Fixer cette version</button><button data-ver-edit="${v.id}">Modifier</button><button data-ver-arch="${v.id}">Archiver</button>`}<button data-ver-dup="${v.id}">Dupliquer</button></div></div>`
+    : L.length ? "" : `<p class="dim" style="margin:8px 0 0">Aucune version pour l'instant. Crées-en une par formation : à 2, à 3…</p>`}
+    ${A.length ? `<p style="margin:10px 0 0"><button class="discret" data-ver-voir="${c.id}">${V.arch[c.id] ? "Masquer les archives" : `Archives (${A.length})`}</button></p>${V.arch[c.id] ? A.map(x => `<p class="dim" style="margin:6px 0 0">${esc(x.nom)}, ${quiCourt(x.qui)} <button class="discret" data-ver-rest="${x.id}">Restaurer</button></p>`).join("") : ""}` : ""}</div>`; }
+const verPatch = async (id, l) => { const r = await api(`${TB}_versions?id=eq.${id}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ ...l, maj: new Date().toISOString() }) }); Object.assign(verId(id), r[0]); };
+const verPost = async l => { const r = await api(TB + "_versions", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(l) }); versions.push(r[0]); return r[0]; };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-ver],[data-ver-new],[data-ver-q],[data-ver-ok],[data-ver-non],[data-ver-fix],[data-ver-edit],[data-ver-arch],[data-ver-dup],[data-ver-voir],[data-ver-rest]"); if (!b) return; const d = b.dataset;
+  const choisir = (c, id) => { V.sel[c] = id; mem.set("ver", V.sel); };
+  try {
+    if (d.verQ) { const on = b.getAttribute("aria-pressed") !== "true"; if (!on && $$("#ver-qui [aria-pressed=true]").length < 2) return dire("Il faut au moins une personne."); return b.setAttribute("aria-pressed", on); }
+    if (d.ver) { const v = verId(d.ver); choisir(v.chanson, V.sel[v.chanson] === v.id ? null : v.id); V.edit = null; }
+    else if (d.verNew) { if (!moi) return; V.edit = { c: d.verNew, id: null }; }
+    else if (d.verEdit) { const v = verId(d.verEdit); V.edit = { c: v.chanson, id: v.id }; }
+    else if (d.verNon) V.edit = null;
+    else if (d.verVoir) V.arch[d.verVoir] = !V.arch[d.verVoir];
+    else if (d.verOk) { const nomV = $("#ver-nom").value.trim(), n = k => { const x = parseInt($(k).value, 10); return isNaN(x) ? null : x; }; if (!nomV) return dire("Donne un nom à la version.");
+      const l = { nom: nomV, qui: $$("#ver-qui [aria-pressed=true]").map(x => x.dataset.verQ).join("+"), repartition: $("#ver-rep").value.trim() || null, ton: $("#ver-ton").value.trim() || null, capo: n("#ver-capo"), bpm: n("#ver-bpm"), notes: $("#ver-notes").value.trim() || null };
+      if (l.capo != null && (l.capo < 0 || l.capo > 12)) return dire("Capo entre 0 et 12."); if (l.bpm != null && (l.bpm < 30 || l.bpm > 240)) return dire("Tempo entre 30 et 240.");
+      b.disabled = true; const E = V.edit; if (E.id) await verPatch(E.id, l); else choisir(E.c, (await verPost({ ...l, chanson: E.c, auteur: moi })).id); V.edit = null; dire("Version enregistrée."); }
+    else if (d.verFix) { const v = verId(d.verFix); await verPatch(v.id, { fixee: !v.fixee }); dire(v.fixee ? "Version fixée." : "Version déverrouillée."); }
+    else if (d.verArch) { const v = verId(d.verArch); await verPatch(v.id, { archivee: true }); choisir(v.chanson, null); dire("Archivée. Elle reste récupérable dans les archives."); }
+    else if (d.verRest) await verPatch(d.verRest, { archivee: false });
+    else if (d.verDup) { const v = verId(d.verDup), n = await verPost({ chanson: v.chanson, nom: (v.nom + " (copie)").slice(0, 60), qui: v.qui, repartition: v.repartition, ton: v.ton, capo: v.capo, bpm: v.bpm, notes: v.notes, auteur: moi || v.auteur }); choisir(n.chanson, n.id); V.edit = { c: n.chanson, id: n.id }; }
+  } catch { b.disabled = false; return rater(); }
+  peindreChansons(); if (typeof rVer === "function") rVer(true);
+});
+function ficheChanson(c, pour) { const ver = verSel(c), bpm = (ver && ver.bpm) || c.bpm;
   const g = c.grilles.map(([t, m]) => `<p class="dim" style="margin:12px 0 0">${t}</p><div class="grille">${m.map(x => `<span>${x}</span>`).join("")}</div>`).join("");
   return `<div class="bloc chanson"><h3>${esc(c.titre)}</h3><p class="dim">${esc(c.artiste)}. En ${c.ton}, mesure à ${c.sig}${aide("mesure")}${c.capo ? `, capo ${c.capo}${aide("capo")}` : ""}.</p>
     ${pour !== "guitare" ? `<p>${c.voix}</p><p class="dim">${c.conseil}</p>
     ${c.depart && c.depart[moi] != null ? `<div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi])}</button>${autres().filter(k => c.depart[k] != null).map(k => `<button data-depart="${c.id}" data-qui="${k}">Celle de ${nom(k)}</button>`).join("")}${aide("depart")}</div>` : ""}` : ""}
     ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
-    <div class="ligne" style="margin-top:14px"><button class="plein" data-feuille="${c.id}">Feuille</button><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
+    ${pour ? "" : blocVersions(c)}
+    <div class="ligne" style="margin-top:14px"><button class="plein" data-feuille="${c.id}">Feuille${ver ? " (" + esc(ver.nom) + ")" : ""}</button><button data-tempo="${c.id}">Métronome à ${bpm}</button>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a>
     ${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
 }
@@ -551,7 +596,7 @@ document.addEventListener("click", async e => {
     try { await api(`${TB}_suggestions?id=eq.${b.dataset.supprS}`, { method: "DELETE" }); suggs = suggs.filter(s => s.id !== b.dataset.supprS); peindreChansons(); } catch { rater(); } }
   else if ((b = e.target.closest("[data-depart]"))) { const c = chanson(b.dataset.depart); jouer(c.depart[b.dataset.qui || moi], 1.6); }
   else if ((b = e.target.closest("[data-feuille]"))) feuillePour(chanson(b.dataset.feuille));
-  else if ((b = e.target.closest("[data-tempo]"))) { const c = chanson(b.dataset.tempo); Metro.regler(c.bpm, c.sig); location.hash = "#atelier/metro"; }
+  else if ((b = e.target.closest("[data-tempo]"))) { const c = chanson(b.dataset.tempo), v = verSel(c); Metro.regler((v && v.bpm) || c.bpm, c.sig); location.hash = "#atelier/metro"; }
 });
 
 /* ───────── Agenda et valves ───────── */
@@ -599,7 +644,9 @@ const rTitre = () => $("#r-chanson").value === "autre" ? $("#r-autre").value.tri
 const rExt = () => { const e = (R.f.name.match(/\.([A-Za-z0-9]{2,4})$/) || [])[1]; return (e && MIME[e.toLowerCase()] ? e.toLowerCase() : EXT[R.f.type]) || "m4a"; };
 function rVersion(titre, jour) { return 1 + enrs.filter(e => e.chanson === titre && e.jour === jour).reduce((m, e) => Math.max(m, +(e.chemin.match(/_v(\d+)\./) || [0, 0])[1]), 0); }
 const rNom = (v) => `${slug(rTitre())}_${$("#r-jour").value}_v${v || rVersion(rTitre(), $("#r-jour").value)}.${rExt()}`;
-const rMaj = () => { $("#r-autre-z").hidden = $("#r-chanson").value !== "autre"; if (R.f && $("#r-jour").value) $("#r-nom").textContent = rNom(); };
+function rVer(force) { const c = CHANSONS.find(x => x.titre === $("#r-chanson").value), L = c ? versDe(c) : []; if (!force && R.verPour === (c ? c.id : "")) return; R.verPour = c ? c.id : "";
+  $("#r-ver-z").hidden = !L.length; $("#r-ver").innerHTML = `<option value="">Sans précision</option>` + L.map(v => `<option value="${v.id}"${c && V.sel[c.id] === v.id ? " selected" : ""}>${esc(v.nom)}, ${quiCourt(v.qui)}</option>`).join(""); }
+const rMaj = () => { rVer(); $("#r-autre-z").hidden = $("#r-chanson").value !== "autre"; if (R.f && $("#r-jour").value) $("#r-nom").textContent = rNom(); };
 $("#r-chanson").innerHTML = CHANSONS.map(c => `<option>${esc(c.titre)}</option>`).join("") + `<option>Séance entière</option><option value="autre">Autre chanson</option>`;
 $("#r-choisir").addEventListener("click", () => $("#r-fichier").click());
 $("#r-fichier").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -614,12 +661,12 @@ function rEnvoyer(nom) { return new Promise((ok, non) => { const x = new XMLHttp
 $("#r-ok").addEventListener("click", async () => { if (!R.f || !$("#r-jour").value) return dire("Indique la date."); const titre = rTitre(), jour = $("#r-jour").value; let v = rVersion(titre, jour), nom = rNom(v);
   $("#r-ok").disabled = true; $("#r-barre-z").hidden = false; $("#r-barre").style.width = "0";
   try { try { await rEnvoyer(nom); } catch (e) { if (e !== "existe") throw e; nom = rNom(++v); await rEnvoyer(nom); }
-    const r = await api(TB + "_enregistrements", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ chemin: nom, jour, chanson: titre, note: $("#r-note").value.trim() || null, auteur: moi, taille: R.f.size, qui: R.qui, genre: R.genre }) });
+    const r = await api(TB + "_enregistrements", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ chemin: nom, jour, chanson: titre, note: $("#r-note").value.trim() || null, auteur: moi, taille: R.f.size, qui: R.qui, genre: R.genre, version_id: +$("#r-ver").value || null }) });
     enrs.unshift(r[0]); enrs.sort((a, b) => b.jour.localeCompare(a.jour) || b.cree_le.localeCompare(a.cree_le)); R.f = null; $("#r-form").hidden = true; peindreEnrs(); peindreAccueil(); dire(`Rangé : ${nom}`); }
   catch (e) { $("#r-ok").disabled = false; dire(e === "reseau" ? "Envoi interrompu. Vérifie ta connexion et réessaie." : e === 413 ? "Fichier trop lourd pour être envoyé." : "L'envoi a échoué. Réessaie dans un instant."); } });
 const rUrl = e => STO + "public/" + SEAU + "/" + encodeURIComponent(e.chemin);
 function ligneEnr(e) { const v = (e.chemin.match(/_v(\d+)\./) || [0, 1])[1];
-  return `<div class="enr"><b>${esc(e.chanson || "Enregistrement")}</b> <span class="pastille">prise ${v}</span> <span class="pastille">${GENRE[e.genre] || GENRE.mixte}</span><p class="dim" style="margin:2px 0 0">Ajoutée par <span class="${cl(e.auteur)}">${nom(e.auteur)}</span>${e.taille ? `, ${(e.taille / 1048576).toFixed(1).replace(".", ",")} Mo` : ""}${e.note ? ` : « ${esc(e.note)} »` : ""}</p>
+  return `<div class="enr"><b>${esc(e.chanson || "Enregistrement")}</b> ${e.version_id && verId(e.version_id) ? `<span class="pastille">${esc(verId(e.version_id).nom)}</span> ` : ""}<span class="pastille">prise ${v}</span> <span class="pastille">${GENRE[e.genre] || GENRE.mixte}</span><p class="dim" style="margin:2px 0 0">Ajoutée par <span class="${cl(e.auteur)}">${nom(e.auteur)}</span>${e.taille ? `, ${(e.taille / 1048576).toFixed(1).replace(".", ",")} Mo` : ""}${e.note ? ` : « ${esc(e.note)} »` : ""}</p>
     <audio controls preload="none" src="${esc(rUrl(e))}"></audio><div class="ligne"><a class="btn" href="${esc(rUrl(e))}?download=${encodeURIComponent(e.chemin)}">Télécharger</a><small style="word-break:break-all;flex:1">${esc(e.chemin)}</small>${e.auteur === moi ? `<button class="discret" data-suppr-e="${e.id}">Retirer</button>` : ""}</div>
     <div class="coms">${coms.filter(c => c.enr === e.id).map(c => `<p><span class="${cl(c.auteur)}">${nom(c.auteur)}</span> <small>${quand(c.cree_le)}</small>${c.auteur === moi ? ` <button class="discret" data-suppr-c="${c.id}">Retirer</button>` : ""}<br>${esc(c.texte)}</p>`).join("")}
     <div class="ligne"><input maxlength="600" placeholder="Ajouter un commentaire" data-com="${e.id}" style="flex:1 1 160px"><button data-com-ok="${e.id}">Commenter</button></div></div></div>`; }
@@ -1098,29 +1145,31 @@ function fOu(s, p) { const T = fTemps(p), u = Math.round(s), n = Math.floor(u / 
   if (p.sig === "6/8") return r === 0 ? `sur le temps ${n}` : `sur la croche ${Math.floor(u / 2) + 1}`;
   return r === 0 ? `sur le ${n}` : r === 2 ? `sur le « et » du ${n}` : r === 1 ? `juste après le ${n}` : `juste avant le ${n + 1 > fPleine(p) / T ? 1 : n + 1}`; }
 function feuillePour(c) { const p = W.parts.find(x => c.mots.some(m => x.titre.toLowerCase().includes(m)));
-  if (p) return ouvrirFeuille(p, c.bpm);
+  const v = verSel(c); if (p) return ouvrirFeuille(p, (v && v.bpm) || c.bpm, v);
   dire(c.xml ? "Importe d'abord la partition de cette chanson : bouton « Fichier pour l'Harmoniste », puis « Importer une partition »." : "La feuille se construit à partir de la partition : importe d'abord son fichier MusicXML avec « Importer une partition »."); location.hash = "#atelier/harmo"; }
-async function ouvrirFeuille(p, bpm) {
+const fCle = () => F.part.cle + (F.ver ? "#v" + F.ver.id : ""), fFige = () => !!(F.ver && F.ver.fixee) && (dire("Version fixée : déverrouille-la pour changer la feuille."), true);
+async function ouvrirFeuille(p, bpm, ver) {
   if (!p.mes) return dire("Cette partition a été importée avant l'arrivée des feuilles : réimporte-la une fois.");
-  const loc = mem.get("f-" + p.cle, {}), n8 = fPleine(p) / 2;
-  Object.assign(F, { part: p, voix: loc.voix || "", main: loc.main || (MOTIFS[n8] || ["D.D."])[0], i: 0, jeu: false, boucle: null, bpm: bpm || p.bpm, mi: -1, off: [] });
+  const loc = ver ? mem.get("f-" + p.cle + "#v" + ver.id, null) || mem.get("f-" + p.cle, {}) : mem.get("f-" + p.cle, {}), n8 = fPleine(p) / 2;
+  Object.assign(F, { part: p, ver: ver || null, voix: loc.voix || "", main: loc.main || (MOTIFS[n8] || ["D.D."])[0], i: 0, jeu: false, boucle: null, bpm: bpm || p.bpm, mi: -1, off: [] });
   let o = 0; p.mes.forEach(M => { F.off.push(o); o += M.u; }); F.total = o;
-  ouvrirExo(p.titre, `<div class="f-outils"><button class="plein" id="f-go">Suivre</button><button id="f-moins" aria-label="Plus lent">−</button><b id="f-bpm">${F.bpm}</b><button id="f-plus" aria-label="Plus vite">+</button>
+  ouvrirExo(p.titre + (ver ? ", " + esc(ver.nom) : ""), `<div class="f-outils"><button class="plein" id="f-go">Suivre</button><button id="f-moins" aria-label="Plus lent">−</button><b id="f-bpm">${F.bpm}</b><button id="f-plus" aria-label="Plus vite">+</button>
     <button id="f-son" aria-pressed="true">Mélodie</button><button id="f-motif">Motif</button><button id="f-impr">Imprimer</button>${aide("feuille")}</div><p class="f-legende">Tempo ${F.bpm}. ${MB.map(m => `<span class="l${m.l}">${m.n}</span>`).join(" ")} <span class="l2">${CFG.tous.toLowerCase()}</span>. Trait : syllabe tenue. ⚑ : entrée de la phrase. ↓ bas, ↑ haut, × étouffé, · la main passe.</p><div id="f-mes"></div>`);
   peindreFeuille();
   $("#f-go").onclick = () => F.jeu ? fPause() : fJouer(); $("#f-moins").onclick = () => fTempo(-4); $("#f-plus").onclick = () => fTempo(4);
   $("#f-impr").onclick = () => { if (F.jeu) fPause(); print(); };
   $("#f-son").onclick = e => { F.son = !F.son; e.currentTarget.setAttribute("aria-pressed", F.son); };
-  $("#f-motif").onclick = () => { const L = MOTIFS[n8] || MOTIFS[4]; F.main = L[(L.indexOf(F.main) + 1) % L.length]; fGarder(); peindreFeuille(); };
+  $("#f-motif").onclick = () => { if (fFige()) return; const L = MOTIFS[n8] || MOTIFS[4]; F.main = L[(L.indexOf(F.main) + 1) % L.length]; fGarder(); peindreFeuille(); };
   $("#f-mes").addEventListener("click", e => { const b = e.target.closest("button"), sec = e.target.closest(".fm"); if (!sec) return; const k = +sec.dataset.m;
+    if (b && (b.dataset.voix !== undefined || b.dataset.main !== undefined) && fFige()) return;
     if (b && b.dataset.voix !== undefined) { const v = (F.voix + "2".repeat(F.part.mes.length)).slice(0, F.part.mes.length).split(""); v[k] = ORDRE[(ORDRE.indexOf(v[k]) + 1) % ORDRE.length]; F.voix = v.join(""); fGarder(); peindreFeuille(); }
     else if (b && b.dataset.main !== undefined) { const m = F.main.split(""), j = +b.dataset.main % m.length; m[j] = { D: "U", U: "X", X: ".", ".": "D" }[m[j]]; F.main = m.join(""); fGarder(); peindreFeuille(); }
     else if (b && b.dataset.boucle !== undefined) { F.boucle = F.boucle === k ? null : k; F.i = F.off[k]; $$(".fm").forEach(x => x.classList.toggle("boucle", +x.dataset.m === F.boucle)); if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); }
     else { F.i = F.off[k]; if (F.jeu) F.t = ctx.currentTime + .08; else fCurseur(k, 0); } });
-  try { const r = await api(`${TB}_feuilles?cle=eq.${p.cle}`); if (r[0] && Exo.el && F.part === p && (r[0].voix !== F.voix || (r[0].main && r[0].main !== F.main))) { F.voix = r[0].voix || F.voix; F.main = r[0].main || F.main; mem.set("f-" + p.cle, { voix: F.voix, main: F.main }); peindreFeuille(); } } catch {}
+  try { const r = await api(`${TB}_feuilles?cle=eq.${encodeURIComponent(fCle())}`); if (r[0] && Exo.el && F.part === p && (r[0].voix !== F.voix || (r[0].main && r[0].main !== F.main))) { F.voix = r[0].voix || F.voix; F.main = r[0].main || F.main; mem.set("f-" + fCle(), { voix: F.voix, main: F.main }); peindreFeuille(); } } catch {}
 }
-function fGarder() { const p = F.part, l = { voix: F.voix, main: F.main }; mem.set("f-" + p.cle, l); clearTimeout(F.sauve);
-  F.sauve = setTimeout(() => upsert(TB + "_feuilles", "cle", { cle: p.cle, ...l, maj: new Date().toISOString() }).catch(() => {}), 900); }
+function fGarder() { const p = F.part, l = { voix: F.voix, main: F.main }; mem.set("f-" + fCle(), l); clearTimeout(F.sauve);
+  F.sauve = setTimeout(() => upsert(TB + "_feuilles", "cle", { cle: fCle(), ...l, maj: new Date().toISOString() }).catch(() => {}), 900); }
 function fTempo(d) { F.bpm = Math.max(30, Math.min(200, F.bpm + d)); $("#f-bpm").textContent = F.bpm; }
 function peindreFeuille() {
   const p = F.part, T = fTemps(p), largeur = Math.min(620, innerWidth) - 52, haut = $("#exo") ? $("#exo").scrollTop : 0;
@@ -1153,6 +1202,7 @@ function fTic() { const c = ctx; if (!Exo.el || !F.part) return fPause();
 
 /* ───────── Infobulles ───────── */
 const AIDES = {
+  versions: ["Versions", "Une même chanson peut exister en plusieurs formations : à 2, à 3… Chaque version garde ses interprètes, qui fait quoi, sa tonalité, son tempo et sa propre feuille. « Fixer » la verrouille. Rien ne se supprime : on archive, et chaque modification est conservée."],
   tessiture: ["Tessiture", "L'étendue des notes qu'une voix chante sans forcer. La barre pleine montre le confort, le trait fin les notes extrêmes."],
   do4: ["do4", "Le chiffre indique l'octave. do4 est le do du milieu du piano ; do3 est une octave plus bas, do5 une octave plus haut."],
   intervalles: ["Octave, sixte, tierce", "L'écart entre vos deux voix. Octave : la même note, plus haut ou plus bas. Tierce : deux notes d'écart, très fondu. Sixte : cinq notes d'écart, plus aéré."],
