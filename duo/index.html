@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120b10">
 <meta name="robots" content="noindex">
-<title>Nathalie & Jean, le duo</title>
+<title>Nathalie & Noël, le duo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -148,6 +148,20 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 .choix[aria-pressed="true"] small{color:#3a2c14}
 .verdict{font-family:var(--titre);font-size:24px;font-style:italic;margin:4px 0 8px}
 .ok{color:#9fd39a} .bof{color:var(--ambre)} .ko{color:var(--non)}
+.aide{width:24px;height:24px;min-height:24px;padding:0;margin:0 0 0 6px;border-radius:50%;font:600 13px/1 var(--texte);color:var(--ambre);border-color:var(--trait);vertical-align:middle;position:relative}
+.aide::after{content:"";position:absolute;inset:-10px}
+#bulle{position:absolute;z-index:45;max-width:300px;background:var(--ivoire);color:#1b1310;padding:12px 14px;border-radius:8px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+#bulle b{display:block;font-family:var(--titre);font-size:18px;font-weight:500;margin-bottom:2px}
+#tour-voile{position:fixed;inset:0;z-index:59}
+#tour-cadre{position:absolute;z-index:60;border:1px solid var(--ambre);border-radius:6px;box-shadow:0 0 0 200vmax rgba(8,4,6,.74);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s}
+#tour-carte{position:fixed;z-index:61;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:596px;margin:0 auto;background:var(--ivoire);color:#1b1310;border-radius:10px;padding:16px 16px 12px}
+#tour-carte.haut{bottom:auto;top:12px}
+#tour-carte h3{font-size:23px;font-style:italic;margin-bottom:4px}
+#tour-carte p{margin:0 0 10px}
+#tour-carte button{color:#1b1310;border-color:rgba(27,19,16,.3);min-height:42px;padding:8px 16px}
+#tour-carte button.plein{background:#1b1310;border-color:#1b1310;color:var(--ivoire)}
+#tour-carte small{color:#6b5a48}
+@media (prefers-reduced-motion:reduce){#tour-cadre{transition:none}}
 .wpas{color:var(--laiton);font-family:var(--titre);font-size:19px;margin:22px 0 8px}
 #frappes{width:100%;height:90px;display:block;margin:10px 0}
 @media (prefers-reduced-motion:reduce){.affiche::before{animation:none}.aiguille i{transition:none}}
@@ -159,15 +173,15 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 <section class="vue on" id="scene">
   <div class="affiche" id="affiche">
     <div class="photo"></div>
-    <h1><span>Nathalie</span><span class="et">&amp;</span><span class="b">Jean</span></h1>
+    <h1><span>Nathalie</span><span class="et">&amp;</span><span class="b">Noël</span></h1>
     <div class="bill"><b id="bill-quand">Mardi, 18 h</b><span id="bill-dans"></span></div>
   </div>
   <div class="sous">
     <div class="rang" id="acc-rdv"></div>
     <div class="rang"><h3>Au programme <a href="#chansons">Tout voir</a></h3><div id="acc-prog"></div></div>
     <div class="rang"><h3>Aux valves <a href="#agenda">Écrire un mot</a></h3><div id="acc-valve"></div></div>
-    <div class="rang"><h3>Prêts pour mardi ? <a href="#atelier/chant">Préparer</a></h3><div id="acc-prep"></div></div>
-    <p class="dim" style="margin-top:8px">Tu es <b id="moi-nom"></b>. <button class="discret" id="changer">Changer</button></p>
+    <div class="rang"><h3><span>Prêts pour mardi ?<button class="aide" data-aide="liste" aria-label="Explication">?</button></span> <a href="#atelier/chant">Préparer</a></h3><div id="acc-prep"></div></div>
+    <p class="dim" style="margin-top:8px">Tu es <b id="moi-nom"></b>. <button class="discret" id="changer">Changer</button> <button class="discret" id="visite">Visite guidée</button></p>
   </div>
 </section>
 
@@ -175,7 +189,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
   <h2>Les chansons</h2>
   <p class="chapo">Deux titres en chantier. Le reste du carnet et vos idées attendent plus bas.</p>
   <div id="encours"></div>
-  <h3 style="margin-top:26px">Vos suggestions</h3>
+  <h3 style="margin-top:26px">Vos suggestions<button class="aide" data-aide="feu" aria-label="Explication">?</button></h3>
   <div id="suggs"></div>
   <div class="bloc" style="margin-top:14px">
     <h3>Proposer une chanson</h3>
@@ -197,7 +211,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
     <div class="ligne"><input type="date" id="a-jour" style="flex:1 1 150px"><input type="time" id="a-heure" value="18:00" style="flex:1 1 110px"></div>
     <p style="margin-top:12px"><button id="a-ok">Ajouter</button></p>
   </div>
-  <h3 style="margin-top:28px">Les valves</h3>
+  <h3 style="margin-top:28px">Les valves<button class="aide" data-aide="valves" aria-label="Explication">?</button></h3>
   <p class="dim">Un mot pour l'autre : une idée, un empêchement, un lien.</p>
   <textarea id="v-texte" maxlength="800" placeholder="Écris ton mot"></textarea>
   <p style="margin-top:10px"><button class="plein" id="v-ok">Épingler</button></p>
@@ -205,18 +219,18 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
 </section>
 
 <section class="vue" id="voix">
-  <h2>Nos voix</h2>
-  <p class="chapo">Où chacun est à l'aise. Le do4 est le do du milieu du piano.</p>
-  <svg id="clavier" viewBox="0 0 600 190" role="img" aria-label="Tessitures de Nathalie et de Jean sur un clavier"></svg>
+  <h2>Nos voix<button class="aide" data-aide="tessiture" aria-label="Explication">?</button></h2>
+  <p class="chapo">Où chacun est à l'aise. Le do4 est le do du milieu du piano.<button class="aide" data-aide="do4" aria-label="Explication">?</button></p>
+  <svg id="clavier" viewBox="0 0 600 190" role="img" aria-label="Tessitures de Nathalie et de Noël sur un clavier"></svg>
   <div id="tess-texte"></div>
   <div class="bloc" style="margin-top:18px">
-    <h3>Chanter ensemble</h3>
+    <h3>Chanter ensemble<button class="aide" data-aide="intervalles" aria-label="Explication">?</button></h3>
     <p>À l'octave ou en alternance : la mélodie de Nathalie tient entre <b>ré3 et la4</b>.</p>
     <p>En sixtes : entre <b>do3 et fa4</b>. En tierces : entre <b>do3 et do4</b>.</p>
-    <p class="dim" style="margin:0">Jean chante en dessous et reste dans son confort (ré2–la3).</p>
+    <p class="dim" style="margin:0">Noël chante en dessous et reste dans son confort (ré2–la3).</p>
   </div>
   <div class="bloc" id="test">
-    <h3>Test de tessiture</h3>
+    <h3>Test de tessiture<button class="aide" data-aide="test" aria-label="Explication">?</button></h3>
     <div id="test-corps"></div>
   </div>
 </section>
@@ -242,11 +256,11 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
     </div>
     <div class="ligne" id="m-sig" style="justify-content:center"></div>
     <div class="bloc" style="margin-top:18px">
-      <h3>Tempo de nos chansons</h3>
+      <h3>Tempo de nos chansons<button class="aide" data-aide="tempo" aria-label="Explication">?</button></h3>
       <div class="ligne" id="m-presets"></div>
     </div>
     <div class="bloc">
-      <h3>Monter en vitesse</h3>
+      <h3>Monter en vitesse<button class="aide" data-aide="montee" aria-label="Explication">?</button></h3>
       <p class="dim">Le tempo grimpe tout seul : tu restes propre, il accélère.</p>
       <div class="ligne">
         <span style="flex:1 1 90px"><label for="v-de">De</label><input id="v-de" type="number" inputmode="numeric" value="60"></span>
@@ -277,7 +291,7 @@ input[type=range]{padding:0;height:36px;accent-color:var(--laiton);border:0;back
   <a href="#atelier"><svg viewBox="0 0 24 24"><path d="M7 21h10L14 3h-4zM12 14l5-8"/></svg>Atelier</a>
 </nav>
 
-<div id="qui" role="dialog" aria-modal="true" aria-labelledby="qui-t"><div><h2 id="qui-t">Qui entre en scène ?</h2><button data-moi="Nathalie">Nathalie</button><button data-moi="Jean">Jean</button></div></div>
+<div id="qui" role="dialog" aria-modal="true" aria-labelledby="qui-t"><div><h2 id="qui-t">Qui entre en scène ?</h2><button data-moi="Nathalie">Nathalie</button><button data-moi="Jean">Noël</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -298,6 +312,7 @@ const rater = () => dire("Pas enregistré. Vérifie ta connexion et réessaie.")
 const mem = { get(k, d) { try { const v = localStorage.getItem("duo-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("duo-" + k, JSON.stringify(v)); } catch {} } };
 let moi = mem.get("moi", null);
 const autre = () => moi === "Jean" ? "Nathalie" : "Jean";
+const NOM = { Jean: "Noël", Nathalie: "Nathalie" }, nom = p => NOM[p] || p || "";
 const cl = p => p === "Jean" ? "jean" : "nath";
 
 const NOMS = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"];
@@ -311,7 +326,7 @@ const CHANSONS = [
   { id: "sunshine", titre: "Ain't No Sunshine", artiste: "Bill Withers", ton: "la mineur", sig: "4/4", bpm: 78, capo: 0,
     accords: ["Am7", "Em", "Em7", "Dm7"], reels: ["Am7", "Em", "Em7", "Dm7"], amb: [52, 67], tonique: 9, mineur: true, gamme: [9, 0, 2, 4, 7], depart: { Jean: 40, Nathalie: 52 },
     grilles: [["Les deux premières phrases", ["Am7  Em", "Am7", "Am7  Em", "Am7"]], ["« And she's always gone too long… »", ["Em7", "Dm7", "Am7  Em", "Am7"]]],
-    voix: "Jean chante la mélodie dans le grave (mi2 à sol3 : la partition monte au sol sur « leave the young thing alone »). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
+    voix: "Noël chante la mélodie dans le grave (mi2 à sol3 : la partition monte au sol sur « leave the young thing alone »). Nathalie la double une octave plus haut, ou pose la tierce au-dessus sur les fins de phrase.",
     conseil: "Les « I know » se partagent en alternance pour reprendre son souffle. La guitare s'y tait : la partition les note sans accord, sur cinq mesures.",
     travail: "La descente de « anytime she goes away » : la chanter lentement jusqu'au la, sans laisser tomber la note." },
   { id: "roses", titre: "Where the Wild Roses Grow", artiste: "Nick Cave & Kylie Minogue", ton: "sol mineur", sig: "6/8", bpm: 56, capo: 3,
@@ -360,12 +375,12 @@ function peindreAccueil() {
   const a = p[autre().toLowerCase()];
   $("#acc-rdv").innerHTML = `<h3>Tu viens ${dans(p.jour) === "ce soir" ? "ce soir" : "mardi"} ?</h3>
     <div class="ligne">${presence(p)}</div>
-    <p class="dim" style="margin:10px 0 0">${a === "oui" ? `${autre()} a dit oui.` : a === "non" ? `${autre()} ne peut pas.` : `${autre()} n'a pas encore répondu.`}${p.lieu ? " Lieu : " + esc(p.lieu) + "." : ""}</p>`;
+    <p class="dim" style="margin:10px 0 0">${a === "oui" ? `${nom(autre())} a dit oui.` : a === "non" ? `${nom(autre())} ne peut pas.` : `${nom(autre())} n'a pas encore répondu.`}${p.lieu ? " Lieu : " + esc(p.lieu) + "." : ""}</p>`;
   $("#acc-prog").innerHTML = CHANSONS.map(c => `<p style="margin:6px 0"><a href="#chansons" style="font-family:var(--titre);font-size:22px;font-style:italic;text-decoration:none">${esc(c.titre)}</a><br><small>${esc(c.artiste)}, en ${c.ton}${c.capo ? ", capo " + c.capo : ""}</small></p>`).join("");
   const m = valve[0];
-  $("#acc-valve").innerHTML = m ? `<p style="margin:0"><span class="${cl(m.auteur)}">${m.auteur}</span> <small>${quand(m.cree_le)}</small><br>${esc(m.texte).slice(0, 220)}</p>` : `<p class="vide">Rien d'épinglé pour l'instant.</p>`;
-  $("#acc-prep").innerHTML = ["Nathalie", "Jean"].map(q => { const n = prep.filter(r => r.personne === q && r.fait).length; return `<span class="pastille ${cl(q)}">${q} ${n}/${ITEMS.length}</span>`; }).join(" ");
-  $("#moi-nom").textContent = moi || "";
+  $("#acc-valve").innerHTML = m ? `<p style="margin:0"><span class="${cl(m.auteur)}">${nom(m.auteur)}</span> <small>${quand(m.cree_le)}</small><br>${esc(m.texte).slice(0, 220)}</p>` : `<p class="vide">Rien d'épinglé pour l'instant.</p>`;
+  $("#acc-prep").innerHTML = ["Nathalie", "Jean"].map(q => { const n = prep.filter(r => r.personne === q && r.fait).length; return `<span class="pastille ${cl(q)}">${nom(q)} ${n}/${ITEMS.length}</span>`; }).join(" ");
+  $("#moi-nom").textContent = nom(moi);
 }
 const presence = r => `<button data-pres="oui" data-jour="${r.jour}" aria-pressed="${r[moi?.toLowerCase()] === "oui"}">J'y serai</button><button class="non" data-pres="non" data-jour="${r.jour}" aria-pressed="${r[moi?.toLowerCase()] === "non"}">Pas possible</button>`;
 function quand(t) { const d = new Date(t), n = Math.round((auj() - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return n === 0 ? "aujourd'hui" : n === 1 ? "hier" : `le ${d.getDate()} ${MOIS[d.getMonth()]}`; }
@@ -392,9 +407,9 @@ function diagramme(nom) {
 }
 function ficheChanson(c, pour) {
   const g = c.grilles.map(([t, m]) => `<p class="dim" style="margin:12px 0 0">${t}</p><div class="grille">${m.map(x => `<span>${x}</span>`).join("")}</div>`).join("");
-  return `<div class="bloc chanson"><h3>${esc(c.titre)}</h3><p class="dim">${esc(c.artiste)}. En ${c.ton}, mesure à ${c.sig}${c.capo ? `, capo ${c.capo}` : ""}.</p>
+  return `<div class="bloc chanson"><h3>${esc(c.titre)}</h3><p class="dim">${esc(c.artiste)}. En ${c.ton}, mesure à ${c.sig}${aide("mesure")}${c.capo ? `, capo ${c.capo}${aide("capo")}` : ""}.</p>
     ${pour !== "guitare" ? `<p>${c.voix}</p><p class="dim">${c.conseil}</p>
-    <div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi] ?? c.depart.Jean)}</button><button data-depart="${c.id}" data-qui="${autre()}">Celle de ${autre()}</button></div>` : ""}
+    <div class="ligne"><button data-depart="${c.id}">Ma note de départ : ${note(c.depart[moi] ?? c.depart.Jean)}</button><button data-depart="${c.id}" data-qui="${autre()}">Celle de ${nom(autre())}</button>${aide("depart")}</div>` : ""}
     ${pour !== "chant" ? `<div class="accords">${c.accords.map(diagramme).join("")}</div>${g}` : ""}
     <div class="ligne" style="margin-top:14px"><button data-tempo="${c.id}">Métronome à ${c.bpm}</button>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a></div></div>`;
@@ -404,10 +419,10 @@ function peindreChansons() {
   $("#suggs").innerHTML = suggs.length ? suggs.map(s => { const cle = s.titre + "|" + (s.artiste || ""), a = q => avis[cle + "\u0001" + q];
     const lien = /^https?:\/\//i.test(s.lien || "") ? s.lien : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.titre + " " + (s.artiste || ""));
     return `<div class="sugg"><b>${esc(s.titre)}</b>${s.artiste ? ` <span class="dim">${esc(s.artiste)}</span>` : ""}
-      <p class="dim" style="margin:2px 0 8px">Proposée par <span class="${cl(s.auteur)}">${s.auteur}</span> ${quand(s.cree_le)}${s.mot ? ` : « ${esc(s.mot)} »` : ""}</p>
+      <p class="dim" style="margin:2px 0 8px">Proposée par <span class="${cl(s.auteur)}">${nom(s.auteur)}</span> ${quand(s.cree_le)}${s.mot ? ` : « ${esc(s.mot)} »` : ""}</p>
       <div class="ligne"><button data-avis="chaud" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "chaud"}">🔥 Chaud</button><button class="non" data-avis="aime_pas" data-cle="${esc(cle)}" aria-pressed="${a(moi) === "aime_pas"}">Pas pour moi</button>
       <a class="btn" target="_blank" rel="noopener" href="${esc(lien)}">Écouter</a>${s.auteur === moi ? `<button class="discret" data-suppr-s="${s.id}">Retirer</button>` : ""}</div>
-      <p class="dim" style="margin:8px 0 0">${a(autre()) === "chaud" ? `${autre()} est partant${autre() === "Nathalie" ? "e" : ""}.` : a(autre()) === "aime_pas" ? `${autre()} passe son tour.` : `${autre()} n'a pas encore donné son avis.`}</p></div>`; }).join("")
+      <p class="dim" style="margin:8px 0 0">${a(autre()) === "chaud" ? `${nom(autre())} est partant${autre() === "Nathalie" ? "e" : ""}.` : a(autre()) === "aime_pas" ? `${nom(autre())} passe son tour.` : `${nom(autre())} n'a pas encore donné son avis.`}</p></div>`; }).join("")
     : `<p class="vide">Aucune suggestion. Propose la première ci-dessous.</p>`;
 }
 $("#s-ok").addEventListener("click", async () => {
@@ -435,12 +450,12 @@ function peindreAgenda() {
     return `<div class="rdv${r.annule ? " annule" : ""}"><div class="jour"><span class="dim">${JOURS[d.getDay()].slice(0, 3)}.</span><b>${d.getDate()}</b><span class="dim">${MOIS[d.getMonth()].slice(0, 4)}${MOIS[d.getMonth()].length > 4 ? "." : ""}</span></div>
       <div><div class="ligne espace"><b style="font-family:var(--titre);font-size:22px;font-weight:500">${r.annule ? "Annulé" : heureFr(r.heure)}</b><span class="dim">${dans(r.jour)}</span></div>
       ${r.lieu ? `<p style="margin:2px 0">${esc(r.lieu)}</p>` : ""}${r.note ? `<p class="dim" style="margin:2px 0">${esc(r.note)}</p>` : ""}
-      ${r.annule ? "" : `<div class="ligne" style="margin:8px 0 4px">${presence(r)}</div><p class="dim" style="margin:0">${a === "oui" ? `${autre()} vient.` : a === "non" ? `${autre()} ne peut pas.` : `${autre()} n'a pas répondu.`}</p>`}
+      ${r.annule ? "" : `<div class="ligne" style="margin:8px 0 4px">${presence(r)}</div><p class="dim" style="margin:0">${a === "oui" ? `${nom(autre())} vient.` : a === "non" ? `${nom(autre())} ne peut pas.` : `${nom(autre())} n'a pas répondu.`}</p>`}
       <button class="discret" data-edit="${r.jour}" style="padding-left:0">Modifier</button>
       <div class="edit" id="e-${r.jour}" hidden><label>Heure</label><input type="time" value="${esc(r.heure)}" data-c="heure"><label>Lieu</label><input value="${esc(r.lieu || "")}" maxlength="120" data-c="lieu">
       <label>Note</label><input value="${esc(r.note || "")}" maxlength="400" data-c="note">
       <div class="ligne" style="margin-top:10px"><button class="plein" data-save="${r.jour}">Enregistrer</button><button data-annule="${r.jour}">${r.annule ? "Rétablir" : "Annuler ce rendez-vous"}</button></div></div></div></div>`; }).join("");
-  $("#valve").innerHTML = valve.length ? valve.map(m => `<div class="mot"><span class="${cl(m.auteur)}">${m.auteur}</span> <small>${quand(m.cree_le)}</small>${m.auteur === moi ? ` <button class="discret" data-suppr-v="${m.id}">Retirer</button>` : ""}<p>${esc(m.texte)}</p></div>`).join("") : `<p class="vide">Les valves sont vides.</p>`;
+  $("#valve").innerHTML = valve.length ? valve.map(m => `<div class="mot"><span class="${cl(m.auteur)}">${nom(m.auteur)}</span> <small>${quand(m.cree_le)}</small>${m.auteur === moi ? ` <button class="discret" data-suppr-v="${m.id}">Retirer</button>` : ""}<p>${esc(m.texte)}</p></div>`).join("") : `<p class="vide">Les valves sont vides.</p>`;
 }
 async function majRdv(j, champs) { const avant = agenda[j];
   agenda[j] = { jour: j, heure: "18:00", annule: false, ...(agenda[j] || {}), ...champs }; peindreTout();
@@ -497,10 +512,10 @@ function peindreVoix() {
     if (m % 12 === 0) s += `<text x="${x(m)}" y="180" font-size="13" text-anchor="middle" fill="${m === 60 ? "#f0c27a" : "#a497aa"}" font-family="Jost,sans-serif">do${m / 12 - 1}</text>`; }
   const barre = (p, y, coul) => { const [e1, e2] = TESS[p].extremes, [c1, c2] = plage(p);
     return `<rect x="${x(Math.min(e1, c1))}" y="${y + 9}" width="${x(Math.max(e2, c2)) - x(Math.min(e1, c1))}" height="4" fill="${coul}" opacity=".35"/><rect x="${x(c1)}" y="${y}" width="${x(c2) - x(c1)}" height="22" rx="2" fill="${coul}"/>
-      <text x="${x(c1) + 8}" y="${y + 16}" font-size="14" fill="#1b1310" font-family="Jost,sans-serif" font-weight="600">${p}</text>`; };
+      <text x="${x(c1) + 8}" y="${y + 16}" font-size="14" fill="#1b1310" font-family="Jost,sans-serif" font-weight="600">${nom(p)}</text>`; };
   $("#clavier").innerHTML = barre("Nathalie", 22, "#e6a3ae") + barre("Jean", 68, "#d89a46") + s;
   $("#tess-texte").innerHTML = ["Nathalie", "Jean"].map(p => { const m = mesures[p], [a, b] = plage(p);
-    return `<p><b class="${cl(p)}">${p}</b> : à l'aise de <b>${note(a)}</b> à <b>${note(b)}</b>. <span class="dim">${m ? `Mesuré ${quand(m.maj)}.` : p === "Jean" ? "Extrêmes do2 à do4 ; au-dessus de ré4, voix de tête." : "Voix de poitrine ; en voix de tête jusqu'à la5. Do grave à confirmer."}</span></p>`; }).join("");
+    return `<p><b class="${cl(p)}">${nom(p)}</b> : à l'aise de <b>${note(a)}</b> à <b>${note(b)}</b>. <span class="dim">${m ? `Mesuré ${quand(m.maj)}.` : p === "Jean" ? "Extrêmes do2 à do4 ; au-dessus de ré4, voix de tête." : "Voix de poitrine ; en voix de tête jusqu'à la5. Do grave à confirmer."}</span></p>`; }).join("");
   if (!ecoute) peindreTest();
 }
 const T = { etape: 0, grave: null, aigu: null, cur: null, tenue: 0 };
@@ -513,7 +528,7 @@ function peindreTest() {
     <div class="ligne"><button class="plein" id="t-val" disabled>Garder cette note</button><button id="t-raz">Recommencer</button><button class="discret" id="t-stop">Arrêter</button></div>`; }
   else z.innerHTML = `<p>Ta tessiture confortable : <b>${note(T.grave)}</b> à <b>${note(T.aigu)}</b>, soit ${T.aigu - T.grave} demi-tons.</p>
     <div class="ligne"><button data-adj="grave,-1">Grave −</button><button data-adj="grave,1">Grave +</button><button data-adj="aigu,-1">Aigu −</button><button data-adj="aigu,1">Aigu +</button></div>
-    <div class="ligne" style="margin-top:12px"><button class="plein" id="t-save">Enregistrer pour ${moi}</button><button id="t-ecoute">Écouter les deux notes</button><button class="discret" id="t-stop">Annuler</button></div>
+    <div class="ligne" style="margin-top:12px"><button class="plein" id="t-save">Enregistrer pour ${nom(moi)}</button><button id="t-ecoute">Écouter les deux notes</button><button class="discret" id="t-stop">Annuler</button></div>
     ${m ? `<p class="dim" style="margin:10px 0 0">Mesure précédente : ${note(m.grave)} à ${note(m.aigu)}.</p>` : ""}`;
 }
 function ecouteTest() { const g = T.etape === 1; T.best = null; T.cur = null; T.tenue = 0;
@@ -585,19 +600,19 @@ function peindrePrep(qui) {
     <p style="margin-top:14px"><button class="plein" data-ech="go">Lancer l'échauffement</button> <button data-ech="suiv">Étape suivante</button> <span class="dim" id="ech-t"></span></p>`;
   else if (st.mode === "chanson") h += ficheChanson(c, qui) + `<div class="bloc n"><h3>À travailler</h3><p style="margin:0">${qui === "chant" ? c.travail : "Jouer la grille entière au métronome sans s'arrêter, même si un accord sonne mal : le rythme passe avant la propreté."}</p></div>` + (qui === "guitare" ? `<div class="bloc"><h3>À deux guitares</h3>${ideesGuitares(c.reels, c.sig, "Jean")}</div>` : "");
   else if (st.mode === "justesse") h += qui === "chant"
-    ? `<p class="dim">Écoute la note, chante-la et tiens-la quatre secondes. Le trait doit rester dans la zone claire.</p><div class="ligne" id="j-notes">${cibles(c).map(m => `<button data-cible="${m}">${note(m)}</button>`).join("")}</div>
+    ? `<p class="dim">Écoute la note, chante-la et tiens-la quatre secondes. Le trait doit rester dans la zone claire.${aide("justesse")}</p><div class="ligne" id="j-notes">${cibles(c).map(m => `<button data-cible="${m}">${note(m)}</button>`).join("")}</div>
       <div class="gros" id="j-note">…</div><div class="aiguille"><i id="j-aig"></i></div><p id="j-res" class="dim">Choisis une note de la chanson.</p>`
     : `<p class="dim">Joue une corde à vide : l'accordeur reconnaît laquelle.</p><p><button class="plein" data-acc="go">Activer l'accordeur</button></p><div class="gros" id="j-note">…</div><div class="aiguille"><i id="j-aig"></i></div><p id="j-res" class="dim">Mi grave, la, ré, sol, si, mi aigu.</p>`;
   else if (st.mode === "rythme") h += `<p>${qui === "chant" ? "Dis « ta » sur chaque clic" : "Gratte un accord étouffé sur chaque clic"} pendant quatre mesures. Je mesure si tu es devant ou derrière le temps.</p>
-    <p class="dim">Mets des écouteurs à fil si tu peux : sans eux, le micro entend aussi le clic. La mesure est indicative, à quelques centièmes près, et faussée en Bluetooth.</p>
+    <p class="dim">Mets des écouteurs à fil si tu peux : sans eux, le micro entend aussi le clic. La mesure est indicative, à quelques centièmes près, et faussée en Bluetooth.${aide("latence")}</p>
     <div class="ligne"><button class="plein" data-ryt="go">Mesurer à ${c.bpm}</button><button data-ryt="cal">Calibrer ce téléphone</button></div>
     <svg id="frappes" viewBox="0 0 600 90" aria-hidden="true"></svg><p id="r-res" class="dim">${mem.get("lat", null) === null ? "Téléphone non calibré : le résultat peut être décalé." : `Calibré : ${Math.round(mem.get("lat", 0) * 1000)} ms de latence.`}</p>`;
   else if (st.mode === "vitesse") h += `<p>${qui === "chant" ? "Dis le texte en rythme, sans chanter, pendant que le tempo monte. Quand ça accroche, redescends de deux crans." : "Enchaîne les accords de la grille pendant que le tempo monte. Arrête-toi au premier tempo où un changement arrive en retard : c'est ton tempo de travail."}</p>
     <div class="ligne"><button class="plein" data-vit="${Math.round(c.bpm * .7)},${c.bpm}">De ${Math.round(c.bpm * .7)} à ${c.bpm}</button><button data-vit="${c.bpm},${Math.round(c.bpm * 1.15)}">De ${c.bpm} à ${Math.round(c.bpm * 1.15)}</button><button data-vit="stop">Arrêter</button></div>
     <div class="tempo" style="margin-top:14px"><b id="vit-bpm">${Metro.bpm}</b><span class="dim">${SIGS[c.sig].unite}</span></div>
     ${qui === "guitare" ? `<div class="bloc" style="margin-top:14px"><h3>Changements en une minute</h3><p class="dim">Deux accords, une minute, compte tes changements propres.</p><div class="ligne">${paires(c).map(p => `<button data-chg="${p}">${p}</button>`).join("")}</div><p id="chg-res" class="dim" style="margin:10px 0 0"></p></div>` : ""}`;
-  else h += `<p class="dim">Pour mardi ${deIso(mardis(1)[0]).getDate()} ${MOIS[deIso(mardis(1)[0]).getMonth()]}. ${autre()} voit ce que tu coches.</p>
-    ${ITEMS.map(it => { const f = q => prep.some(r => r.personne === q && r.item === it && r.fait); return `<label class="coche"><input type="checkbox" data-item="${esc(it)}" ${f(moi) ? "checked" : ""}><span style="color:var(--ivoire);font-size:17px">${esc(it)}</span><small class="${cl(autre())}">${f(autre()) ? autre() + " ✓" : ""}</small></label>`; }).join("")}`;
+  else h += `<p class="dim">Pour mardi ${deIso(mardis(1)[0]).getDate()} ${MOIS[deIso(mardis(1)[0]).getMonth()]}. ${nom(autre())} voit ce que tu coches.${aide("liste")}</p>
+    ${ITEMS.map(it => { const f = q => prep.some(r => r.personne === q && r.item === it && r.fait); return `<label class="coche"><input type="checkbox" data-item="${esc(it)}" ${f(moi) ? "checked" : ""}><span style="color:var(--ivoire);font-size:17px">${esc(it)}</span><small class="${cl(autre())}">${f(autre()) ? nom(autre()) + " ✓" : ""}</small></label>`; }).join("")}`;
   z.innerHTML = h;
 }
 function cibles(c) { const [a, b] = plage(moi || "Jean"), r = []; for (let m = a; m <= b && r.length < 8; m++) if (c.gamme.includes(m % 12) && m >= c.depart[moi || "Jean"] - 5) r.push(m); return r.length ? r : [c.depart[moi || "Jean"]]; }
@@ -753,7 +768,7 @@ function ideesGuitares(reels, sig, mel, t = 0) {
   const R = formes(reels, -t), [g1, g2] = capos(R), six = sig === "6/8", c = x => x.c ? `capo ${x.c}` : "sans capo";
   return `<p><b>Guitare 1</b>, ${c(g1)} : ${g1.f.join(", ")}. ${six ? "Une basse sur le 1 et le 4, l'accord léger entre les deux." : "Basse puis accord, régulier : c'est elle qui tient le tempo."}</p>
     <p><b>Guitare 2</b>, ${g2 ? `${c(g2)} : ${g2.f.join(", ")}` : "mêmes formes, mais seulement les trois cordes aiguës"}. ${six ? "Arpège en croches sur les cordes aiguës." : "Arpège ou contretemps étouffés, jamais le même geste que la guitare 1."}${g2 ? " Les mêmes accords joués plus haut sur le manche élargissent le son sans rien ajouter à apprendre." : ""}</p>
-    <p>${mel === "Jean" ? "La mélodie est dans le grave, là où sonnent aussi les basses : la guitare 1 joue doux et laisse de l'air sous la voix de Jean, la guitare 2 apporte l'aigu que personne n'occupe." : "La mélodie est dans le médium, la voix de Nathalie : la guitare 2 tient des notes longues pendant ses phrases et ne brode que dans les silences ; la guitare 1 porte le grave avec Jean."}</p>
+    <p>${mel === "Jean" ? "La mélodie est dans le grave, là où sonnent aussi les basses : la guitare 1 joue doux et laisse de l'air sous la voix de Noël, la guitare 2 apporte l'aigu que personne n'occupe." : "La mélodie est dans le médium, la voix de Nathalie : la guitare 2 tient des notes longues pendant ses phrases et ne brode que dans les silences ; la guitare 1 porte le grave avec Noël."}</p>
     <p class="dim" style="margin:0">Qui chante la mélodie prend la guitare la plus simple. Accords réels : ${R.join(", ")}.</p>`;
 }
 
@@ -775,10 +790,10 @@ function peindreWiz() {
   const src = sourceW(), z = $("#wiz"), verd = ty => { const [a0, b] = meilleur(src, ty); return !a0.total ? "ok" : !b.total ? "bof" : "ko"; };
   let h = `<p class="chapo" style="margin-bottom:6px">Trois questions, et je te dis ce que chaque harmonie donnerait avec vos deux voix.</p>
     <p class="wpas">1. Quelle chanson ?</p><div class="ligne">${CHANSONS.map(c => `<button data-w-src="${c.id}" aria-pressed="${W.src === c.id}">${esc(c.titre)}</button>`).join("")}
-    ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button></div>
+    ${W.parts.map((p, i) => `<button data-w-src="imp${i}" aria-pressed="${W.src === "imp" + i}">${esc(p.titre)}</button>`).join("")}<button data-w-imp="1">Importer une partition</button>${aide("musicxml")}</div>
     <p class="dim" style="margin:8px 0 0">${src.notes ? `Partition lue : ${src.notes.filter(n => n[0] !== null).length} notes, en ${tonNom(src, 0)}, mélodie de ${note(src.lo)} à ${note(src.hi)}. <button class="discret" data-w-del="1">Retirer cette partition</button>` : `Sans partition importée, je raisonne sur l'étendue de la mélodie (${src.hi - src.lo} demi-tons, en ${tonNom(src, 0)}) et il n'y a pas d'écoute. Importe le fichier MusicXML pour entendre les deux voix.`}</p>
-    <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${p}</button>`).join("")}</div>
-    <p class="wpas">3. Quelle harmonie tenter ?</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
+    <p class="wpas">2. Qui chante la mélodie ?</p><div class="ligne">${["Nathalie", "Jean"].map(p => `<button data-w-mel="${p}" aria-pressed="${W.mel === p}">${nom(p)}</button>`).join("")}</div>
+    <p class="wpas">3. Quelle harmonie tenter ?${aide("harmonie")}</p>${TYPES.map(ty => { const v = verd(ty); return `<button class="choix" data-w-type="${ty.id}" aria-pressed="${W.type === ty.id}"><b>${ty.nom}</b><small>${ty.court} <span class="${W.type === ty.id ? "" : v}">${v === "ok" ? "Tient tel quel." : v === "bof" ? "Tient en transposant." : "Dépasse vos voix."}</span></small></button>`; }).join("")}`;
   const ty = TYPES.find(x => x.id === W.type);
   if (ty) { const [a0, b] = meilleur(src, ty), a = a0.total ? b : a0, v = verd(ty), R = a.R, S = a.S, rel = ty.reponse ? "la même mélodie, à son tour" : ty.bourdon ? `un ${note(a.h.lo)} tenu` : RELATION[ty.id][a.h.k];
     const trop = (lo, hi, p) => { const [x, y] = plage(p); return hi > y ? `trop haut de ${hi - y} demi-ton${hi - y > 1 ? "s" : ""}` : lo < x ? `trop bas de ${x - lo} demi-ton${x - lo > 1 ? "s" : ""}` : ""; };
@@ -786,9 +801,9 @@ function peindreWiz() {
     h += `<div class="bloc" id="w-res" style="margin-top:18px"><h3>${ty.nom}</h3>
       <p class="verdict ${v}">${v === "ok" ? "Ça tient dans vos deux voix." : v === "bof" ? "Ça tient, à condition de changer de ton." : "Ça dépasse, même en transposant."}</p>
       <p>${ty.son}</p>
-      <p><b class="${cl(S)}">${S}</b> chante la mélodie de ${note(a.mlo)} à ${note(a.mhi)}${trop(a.mlo, a.mhi, S) ? ` <span class="ko">(${trop(a.mlo, a.mhi, S)})</span>` : ""}.<br>
-      <b class="${cl(R)}">${R}</b> chante ${rel}${ty.bourdon ? "" : `, de ${note(a.h.lo)} à ${note(a.h.hi)}`}${trop(a.h.lo, a.h.hi, R) ? ` <span class="ko">(${trop(a.h.lo, a.h.hi, R)})</span>` : ""}.</p>
-      ${a.t ? `<p><b>Ton conseillé : ${tonNom(src, a.t)}</b>, soit ${Math.abs(a.t)} demi-ton${Math.abs(a.t) > 1 ? "s" : ""} plus ${a.t > 0 ? "haut" : "bas"} que l'original${a0.total ? ` (dans le ton d'origine, on dépasse de ${a0.total} demi-ton${a0.total > 1 ? "s" : ""} au total)` : ""}.</p>` : `<p class="dim">Dans le ton d'origine, ${tonNom(src, 0)}.</p>`}
+      <p><b class="${cl(S)}">${nom(S)}</b> chante la mélodie de ${note(a.mlo)} à ${note(a.mhi)}${trop(a.mlo, a.mhi, S) ? ` <span class="ko">(${trop(a.mlo, a.mhi, S)})</span>` : ""}.<br>
+      <b class="${cl(R)}">${nom(R)}</b> chante ${rel}${ty.bourdon ? "" : `, de ${note(a.h.lo)} à ${note(a.h.hi)}`}${trop(a.h.lo, a.h.hi, R) ? ` <span class="ko">(${trop(a.h.lo, a.h.hi, R)})</span>` : ""}.</p>
+      ${a.t ? `<p><b>Ton conseillé : ${tonNom(src, a.t)}</b>${aide("ton")}, soit ${Math.abs(a.t)} demi-ton${Math.abs(a.t) > 1 ? "s" : ""} plus ${a.t > 0 ? "haut" : "bas"} que l'original${a0.total ? ` (dans le ton d'origine, on dépasse de ${a0.total} demi-ton${a0.total > 1 ? "s" : ""} au total)` : ""}.</p>` : `<p class="dim">Dans le ton d'origine, ${tonNom(src, 0)}.</p>`}
       ${v === "ko" ? `<p>Chantez cette harmonie seulement sur les passages qui tiennent, ou essayez plutôt : ${autres.length ? autres.join(", ") : "question et réponse"}.</p>` : ""}
       ${src.mineur && ty.deg ? `<p class="dim">En mineur, quand la guitare joue l'accord majeur qui ramène à la tonique, une note de la seconde voix monte d'un demi-ton : si ça frotte à cet endroit, c'est elle.</p>` : ""}
       ${src.notes && !ty.reponse ? `<div class="ligne"><button class="plein" data-w-play="1">Écouter le début à deux voix</button><button data-w-play="0">Arrêter</button></div><p class="dim" style="margin:8px 0 0">Son de piano simple, pour juger l'écart entre les voix, pas le rendu final.</p>` : ""}
@@ -809,6 +824,68 @@ $("#w-fichier").addEventListener("change", async e => { const fs = [...e.target.
   if (lus) { mem.set("parts", W.parts); W.type = null; peindreWiz(); }
   dire(lus && !rates ? (lus > 1 ? `${lus} partitions importées sur cet appareil.` : "Partition importée sur cet appareil.") : lus ? `${lus} importée${lus > 1 ? "s" : ""}, ${rates} illisible${rates > 1 ? "s" : ""}.` : "Je n'arrive pas à lire ce fichier. Il me faut du MusicXML non compressé (.xml ou .musicxml) avec une ligne de chant."); });
 
+/* ───────── Infobulles ───────── */
+const AIDES = {
+  tessiture: ["Tessiture", "L'étendue des notes qu'une voix chante sans forcer. La barre pleine montre le confort, le trait fin les notes extrêmes."],
+  do4: ["do4", "Le chiffre indique l'octave. do4 est le do du milieu du piano ; do3 est une octave plus bas, do5 une octave plus haut."],
+  intervalles: ["Octave, sixte, tierce", "L'écart entre vos deux voix. Octave : la même note, plus haut ou plus bas. Tierce : deux notes d'écart, très fondu. Sixte : cinq notes d'écart, plus aéré."],
+  test: ["Le test", "Il écoute ta voix au micro et retient la note la plus grave, puis la plus aiguë, que tu tiens une demi-seconde. Le résultat remplace la tessiture affichée et sert à l'assistant d'harmonie."],
+  valves: ["Les valves", "Le tableau d'affichage du duo. Un mot épinglé ici s'affiche aussi sur l'accueil de l'autre."],
+  feu: ["🔥 et « Pas pour moi »", "Chacun donne son avis sur les chansons proposées. Quand vous êtes chauds tous les deux, la chanson est bonne pour le programme."],
+  liste: ["Prêt pour mardi", "Une liste à cocher qui repart de zéro chaque semaine. Chacun voit où en est l'autre."],
+  mesure: ["La mesure", "4/4 : quatre temps égaux par mesure. 6/8 : six croches groupées en deux grands temps, un balancement de valse lente."],
+  capo: ["Le capo", "La pince posée sur le manche. Capo 3 : on joue des formes d'accords simples, et tout sonne trois demi-tons plus haut."],
+  depart: ["Note de départ", "La première note que tu chantes. Appuie pour l'entendre avant d'attaquer, c'est le meilleur moyen de partir juste."],
+  tempo: ["Le tempo", "Le nombre de temps par minute. Ces valeurs sont des points de départ : ajustez à l'oreille."],
+  montee: ["Monter en vitesse", "Le métronome accélère d'un pas toutes les quelques mesures. On commence lentement et proprement, et on s'arrête dès que ça accroche."],
+  justesse: ["Juste ou pas", "Le trait montre l'écart avec la note visée. Dans la zone claire, l'écart est de moins d'un quart de demi-ton : c'est juste à l'oreille."],
+  latence: ["Calibrer", "Un téléphone met quelques centièmes de seconde à jouer et à écouter. La calibration mesure ce retard pour ne pas te le compter. Pose le téléphone, sans écouteurs, et laisse-le cliquer."],
+  musicxml: ["Partition MusicXML", "Un fichier .xml ou .musicxml exporté depuis Soundslice ou MuseScore. Il reste sur cet appareil et permet d'écouter les deux voix. Les fichiers .mxl compressés ne passent pas."],
+  harmonie: ["Les verdicts", "« Tient tel quel » : les deux lignes restent dans vos tessitures. « Tient en transposant » : il faut changer de ton. « Dépasse » : une des voix sortirait de son confort."],
+  ton: ["Changer de ton", "Toute la chanson est jouée plus haut ou plus bas pour convenir aux voix. Les accords proposés pour les guitares en tiennent compte."] };
+const aide = k => `<button class="aide" data-aide="${k}" aria-label="Explication : ${AIDES[k][0]}">?</button>`;
+const bulle = document.createElement("div"); bulle.id = "bulle"; bulle.setAttribute("role", "tooltip"); document.body.appendChild(bulle);
+document.addEventListener("click", e => { const b = e.target.closest(".aide");
+  if (!b || bulle.dataset.k === b.dataset.aide && bulle.style.display === "block") { bulle.style.display = "none"; if (!b) return; bulle.dataset.k = ""; return; }
+  e.preventDefault(); e.stopPropagation(); const [t, x] = AIDES[b.dataset.aide] || ["", ""]; bulle.dataset.k = b.dataset.aide; bulle.innerHTML = `<b>${t}</b>${x}`; bulle.style.display = "block";
+  const r = b.getBoundingClientRect(), w = Math.min(300, innerWidth - 24); bulle.style.width = w + "px";
+  bulle.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + scrollX + "px";
+  const haut = r.bottom + bulle.offsetHeight + 12 > innerHeight && r.top > bulle.offsetHeight + 12;
+  bulle.style.top = (haut ? r.top - bulle.offsetHeight - 8 : r.bottom + 8) + scrollY + "px"; }, true);
+addEventListener("keydown", e => { if (e.key === "Escape") { bulle.style.display = "none"; if (tour.i >= 0) tourFin(); } });
+
+/* ───────── Visite guidée ───────── */
+const TOUR = [
+  ["#scene", "#affiche", "Votre scène", "L'accueil annonce le prochain rendez-vous. Les cinq onglets du bas mènent partout ; les petits « ? » expliquent les mots du métier."],
+  ["#scene", "#acc-rdv", "Tu viens ?", "Réponds d'un geste. L'autre voit ta réponse ici et dans l'agenda."],
+  ["#chansons", "#encours .chanson", "Les chansons en chantier", "Ton, accords, grille et répartition des voix. « Ma note de départ » joue la note sur laquelle tu commences."],
+  ["#chansons", "#s-titre", "Proposer une chanson", "Un titre suffit. L'autre répond par 🔥 ou « Pas pour moi »."],
+  ["#agenda", "#rdvs .rdv", "L'agenda", "Chaque mardi est déjà inscrit. « Modifier » change l'heure ou le lieu, ajoute une note, ou annule."],
+  ["#agenda", "#v-texte", "Les valves", "Un mot pour l'autre : une idée, un empêchement, un lien. Il s'affiche aussi sur son accueil."],
+  ["#voix", "#clavier", "Vos deux voix", "Où chacun chante à l'aise, sur un clavier. La zone où les barres se recouvrent est celle où vous pouvez chanter les mêmes notes."],
+  ["#voix", "#test", "Le test de tessiture", "Deux notes au micro, une minute. Le résultat met à jour ta barre et tout ce qui en dépend."],
+  ["#atelier/metro", "#m-go", "Le métronome", "Tempo, mesure, et le tempo de vos chansons en un geste. « Monter en vitesse » accélère tout seul."],
+  ["#atelier/chant", "#o-chant .onglets", "Préparer la voix", "Échauffement guidé, travail de la chanson, justesse, placement rythmique, vitesse, et la liste « Prêt pour mardi ». Le même atelier existe pour la guitare."],
+  ["#atelier/harmo", "#wiz", "L'Harmoniste", "Trois questions : quelle chanson, qui chante la mélodie, quelle harmonie. Il dit ce qui tient dans vos voix, dans quel ton, et comment répartir deux guitares."],
+  ["#scene", "#visite", "C'est à vous", "Cette visite se relance ici quand tu veux. Bon mardi."]];
+const tour = { i: -1, voile: null, cadre: null, carte: null };
+function tourAller(i) {
+  if (i >= TOUR.length) return tourFin(); tour.i = Math.max(0, i); const [h, sel, titre, texte] = TOUR[tour.i];
+  if (!tour.carte) { ["voile", "cadre", "carte"].forEach(k => { tour[k] = document.createElement("div"); tour[k].id = "tour-" + k; document.body.appendChild(tour[k]); }); tour.carte.setAttribute("role", "dialog"); tour.carte.setAttribute("aria-live", "polite");
+    tour.carte.addEventListener("click", e => { const a = e.target.dataset.t; if (a === "s") tourAller(tour.i + 1); else if (a === "p") tourAller(tour.i - 1); else if (a === "q") tourFin(); }); }
+  bulle.style.display = "none"; if (location.hash !== h && !(h === "#scene" && !location.hash)) location.hash = h;
+  setTimeout(() => { if (tour.i < 0) return; const el = $(sel); let bas = false;
+    if (el) { const grand = el.getBoundingClientRect().height > innerHeight * .45; el.scrollIntoView({ block: grand ? "start" : "center" }); if (grand) scrollBy(0, -12);
+      const r = el.getBoundingClientRect(), y = Math.max(8, r.top), ht = Math.min(r.height + 12, innerHeight * .44);
+      Object.assign(tour.cadre.style, { display: "block", top: y - 6 + scrollY + "px", left: Math.max(4, r.left - 6) + "px", width: Math.min(innerWidth - 8, r.width + 12) + "px", height: ht + "px" }); bas = y + ht / 2 > innerHeight / 2; }
+    else tour.cadre.style.display = "none";
+    tour.carte.classList.toggle("haut", bas);
+    tour.carte.innerHTML = `<h3>${titre}</h3><p>${texte}</p><div class="ligne espace"><small>${tour.i + 1} sur ${TOUR.length}</small><span class="ligne">${tour.i ? `<button data-t="p">Précédent</button>` : `<button data-t="q">Passer</button>`}<button class="plein" data-t="s">${tour.i === TOUR.length - 1 ? "Terminer" : "Suivant"}</button></span></div>`;
+    $("button.plein", tour.carte).focus({ preventScroll: true }); }, 160);
+}
+function tourFin() { tour.i = -1; mem.set("tour", 1); ["voile", "cadre", "carte"].forEach(k => { tour[k] && tour[k].remove(); tour[k] = null; }); if (location.hash && location.hash !== "#scene") location.hash = "#scene"; else scrollTo(0, 0); }
+$("#visite").addEventListener("click", () => tourAller(0));
+
 /* ───────── Navigation ───────── */
 function peindreTout() { peindreAccueil(); peindreChansons(); peindreAgenda(); peindreVoix(); }
 function router() {
@@ -823,7 +900,7 @@ function router() {
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", router);
-$("#qui").addEventListener("click", e => { const m = e.target.dataset.moi; if (!m) return; moi = m; mem.set("moi", m); $("#qui").classList.remove("on"); peindreTout(); router(); });
+$("#qui").addEventListener("click", e => { const m = e.target.dataset.moi; if (!m) return; moi = m; mem.set("moi", m); $("#qui").classList.remove("on"); peindreTout(); router(); if (!mem.get("tour", 0)) tourAller(0); });
 $("#changer").addEventListener("click", () => $("#qui").classList.add("on"));
 const img = new Image(); img.onload = () => { $("#affiche .photo").style.backgroundImage = "url(scene.jpg)"; $("#affiche").classList.add("photo-ok"); }; img.src = "scene.jpg";
 
@@ -831,6 +908,7 @@ const img = new Image(); img.onload = () => { $("#affiche .photo").style.backgro
   if (!moi) $("#qui").classList.add("on");
   peindreMetro(); peindreTout(); router();
   try { await charger(); peindreTout(); if ($("#atelier").classList.contains("on")) router(); } catch { dire("Impossible de charger l'agenda et les messages. Les outils marchent quand même."); }
+  if (moi && !mem.get("tour", 0) && tour.i < 0 && (!location.hash || location.hash === "#scene")) tourAller(0);
 })();
 </script>
 </body>
