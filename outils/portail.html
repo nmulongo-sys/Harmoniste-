@@ -579,7 +579,7 @@ function ficheChanson(c, pour) { const ver = verSel(c), bpm = (ver && ver.bpm) |
     ${pour ? "" : blocVersions(c)}
     <div class="ligne" style="margin-top:14px"><button class="plein" data-feuille="${c.id}">Feuille${ver ? " (" + esc(ver.nom) + ")" : ""}</button><button data-tempo="${c.id}">Métronome à ${bpm}</button>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.titre + " " + c.artiste)}">Écouter</a>
-    ${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
+    ${c.seance ? `<a class="btn" href="${c.seance}">Séance de travail</a>` : ""}${c.pdf ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${c.pdf}/view">Partition</a>` : ""}${c.xml ? `<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id=${c.xml}">Fichier pour l'Harmoniste</a>${aide("musicxml")}` : ""}</div></div>`;
 }
 function peindreChansons() {
   $("#encours").innerHTML = CHANSONS.map(c => ficheChanson(c)).join("");
