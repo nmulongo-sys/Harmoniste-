@@ -17,6 +17,9 @@ audio{width:100%;margin:4px 0 10px}
 ol li,ul li{margin:.25em 0}
 .tag{display:inline-block;font-size:.75em;padding:1px 6px;border-radius:9px;background:#efe3cc;margin-right:4px}
 @media print{body{background:#fff;font-size:11.5pt;padding:0;max-width:none}.noprint{display:none}h2{break-after:avoid}.box,table,tr{break-inside:avoid}.key{background:#fff;color:#000;border:2px solid #000}.key b{color:#000}}
+.qui{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.qui button{font:inherit;font-size:.95em;padding:7px 14px;border-radius:20px;border:1px solid #b5893b;background:#fff;color:#1d1b18;cursor:pointer}.qui button.on{background:#b5893b;color:#fff}
+.perso{display:none;border:2px solid #b5893b;border-radius:10px;padding:10px 12px;background:#fff;margin:8px 0}.perso.on{display:block}.perso h3{margin:.1em 0 .4em;font-size:1.1em}.perso ul{margin:.3em 0;padding-left:1.2em}
+@media print{.qui{display:none}.perso{display:none!important}}
 </style></head><body>
 <h1>Hallelujah — séance à trois</h1>
 <div class="sub">Florence, Pierre et Jean · travail des entrées et des passages de relais · version Buckley</div>
@@ -26,6 +29,41 @@ ol li,ul li{margin:.25em 0}
 <b>Cordes à vide avec le capo 5</b> (grave → aigu) : <b>la2 · ré3 · sol3 · do4 · mi4 · la4</b><br>
 <b>Départs</b> : couplet, Pierre <b>do4</b> = 3e corde à vide, Jean <b>do3</b> (même corde, octave dessous) · montée, Florence <b>do4</b>, la même corde · refrain, Pierre <b>la3</b>, Jean <b>la2</b> = 6e corde à vide.
 </div>
+
+<div class="qui noprint" role="tablist" aria-label="Ma synthèse"><button data-q="tous" class="on">Tout le monde</button><button data-q="florence">Florence</button><button data-q="pierre">Pierre</button><button data-q="jean">Jean</button></div>
+<div class="perso" id="p-florence"><h3>Florence : ta synthèse</h3>
+<ul>
+<li><b>Tu chantes</b> la montée seule, de do4 à la4. Tu te tais au couplet et au refrain.</li>
+<li><b>Ton entrée</b> : « It goes like this » sur le <b>12</b> de la mesure de « do you? ». Ta note est <b>do4</b>, la même que celle que Pierre vient de tenir sur « you? » (3e corde à vide avec le capo).</li>
+<li><b>Tes notes</b> : It goes like this <span class="n">do4</span> · fourth <span class="n">ré4</span> · fifth <span class="n">mi4</span> · minor fall <span class="n">fa4</span> · major lift <span class="n">fa4 sol4</span> · baffled king <span class="n">sol4</span> · composing <span class="n">la4</span> · Hal-le-lu-jah <span class="n">la4 sol4 sol4 fa4</span></li>
+<li><b>Ta sortie</b> : tiens « jah » sur fa4 pendant que les garçons entrent sur « Hal-le ».</li>
+<li><b>Version dynamique</b> : au dernier refrain, tiens un <b>fa4</b> au-dessus des garçons, une note par mesure.</li>
+</ul>
+<p style="margin:4px 0 0"><b>Piste sans toi</b><br><audio controls preload="none" src="3-sans-florence.mp3"></audio></p><p style="margin:4px 0 0"><b>Piste dynamique sans toi</b><br><audio controls preload="none" src="8-dyn-sans-florence.mp3"></audio></p>
+<p class="sub">À travailler : exercices 2 et 3 (les deux relais).</p></div>
+<div class="perso" id="p-pierre"><h3>Pierre : ta synthèse</h3>
+<ul>
+<li><b>Tu chantes</b> la mélodie des débuts de couplet (sol3–ré4) et du refrain (la3–ré4, fin sur fa3). Tu te tais pendant la montée de Florence.</li>
+<li><b>« I've heard »</b> : <span class="n">do4</span> sur le 12 de la 2e mesure d'intro. Référence : 3e corde à vide.</li>
+<li><b>« mu-sic »</b> descend à <span class="n">sol3</span> = 4e corde à vide. « do you? » sur <span class="n">do4</span>, puis tu te tais.</li>
+<li><b>« Hal-le »</b> : <span class="n">la3–do4</span> sur le 10, pendant que Florence tient « jah ». Référence : la3 = 1re corde à vide une octave plus bas.</li>
+<li><b>Refrain</b> : « Hal-le » monte (la→do) avant « lu-jah » haut <span class="n">ré4</span>, descend (ré→do) avant « lu-jah » bas <span class="n">la3</span>.</li>
+<li><b>Fin</b> : <span class="n">la3 si♭3 la3 sol3 · fa3</span>. Attaque le fa3 franchement, sans glisser par en dessous.</li>
+<li><b>« Your faith »</b> : quinte vers le haut, fa3 → <span class="n">do4</span>.</li>
+</ul>
+<p style="margin:4px 0 0"><b>Piste sans toi</b><br><audio controls preload="none" src="4-sans-pierre.mp3"></audio></p><p style="margin:4px 0 0"><b>Piste dynamique sans toi</b><br><audio controls preload="none" src="9-dyn-sans-pierre.mp3"></audio></p>
+<p class="sub">Ton ré4 est la note la plus haute : il est au bord de ta voix de tête, prends-le léger. Exercices 1, 3, 4 et 5.</p></div>
+<div class="perso" id="p-jean"><h3>Jean : ta synthèse</h3>
+<ul>
+<li><b>Tu chantes</b> avec Pierre, une octave dessous : couplet sol2–ré3, refrain la2–ré3, fin sur fa2. Tu te tais pendant la montée.</li>
+<li><b>« I've heard »</b> : <span class="n">do3</span>. Référence : 3e corde à vide (do4), une octave plus bas.</li>
+<li><b>« secret chord », « pleased the Lord », « don't really care »</b> : <span class="n">ré3</span> = 5e corde à vide, note exacte. « mu-sic » : <span class="n">sol2</span> (4e corde, octave dessous).</li>
+<li><b>« Hal-le »</b> : <span class="n">la2–do3</span> sur le 10. Référence : <b>6e corde à vide</b>, note exacte.</li>
+<li><b>Refrain</b> : « lu-jah » haut <span class="n">ré3</span>, « lu-jah » bas <span class="n">la2</span>. Fin <span class="n">la2 si♭2 la2 sol2 · fa2</span>.</li>
+<li><b>Variante sixte</b> (et dernier refrain de la version dynamique) : Hal-le <span class="n">do3–mi3</span>, lu-jah haut <span class="n">fa3</span>, lu-jah bas <span class="n">do3</span>, fin <span class="n">do3 ré3 do3 · do3 · fa2</span>.</li>
+</ul>
+<p style="margin:4px 0 0"><b>Piste sans toi</b><br><audio controls preload="none" src="5-sans-jean.mp3"></audio></p><p style="margin:4px 0 0"><b>Piste dynamique sans toi (sixte au dernier refrain)</b><br><audio controls preload="none" src="10-dyn-sans-jean.mp3"></audio></p>
+<p class="sub">Tes points du 10 décembre : attaques par en dessous, et les notes du haut médium (ré3, mi♭3) qui baissent. Vise-les « au-dessus ». Exercices 1, 4 et 6.</p></div>
 <div class="box"><b>Capo 4 (mi) ou capo 6 (fa♯)</b> marchent aussi : tout descend ou monte d'un demi-ton, et les cordes de référence restent les mêmes, puisque le capo les déplace avec. <b>Éviter ré♭</b> : la montée de Florence y commencerait sur la♭3, sous sa voix.</div>
 
 <h2>1. Les accords (formes sous capo)</h2>
@@ -126,4 +164,11 @@ Même tonalité (fa, capo 5), même répartition. On construit une montée d'én
 <p><b>10. Sans Jean</b> (sixte au dernier refrain)<br><audio controls preload="none" src="10-dyn-sans-jean.mp3"></audio></p>
 </div>
 <p class="sub">Sources : partition Quickpartitions (en do, transposée en fa), tessitures mesurées du groupe, répartition validée par Jean le 17 décembre. Les pistes suivent la version à l'octave.</p>
-</body></html>
+<script>
+(function(){const bs=document.querySelectorAll('.qui button');
+function choisir(q){bs.forEach(b=>b.classList.toggle('on',b.dataset.q===q));document.querySelectorAll('.perso').forEach(d=>d.classList.toggle('on',d.id==='p-'+q));try{localStorage.setItem('hal-trio-qui',q)}catch(e){}
+if(q!=='tous'){history.replaceState(null,'','#'+q);document.getElementById('p-'+q).scrollIntoView({block:'start',behavior:'smooth'})}else history.replaceState(null,'',location.pathname)}
+bs.forEach(b=>b.onclick=()=>choisir(b.dataset.q));
+let q=location.hash.slice(1);if(!['florence','pierre','jean'].includes(q)){try{q=localStorage.getItem('hal-trio-qui')||'tous'}catch(e){q='tous'}}
+if(q!=='tous'){bs.forEach(b=>b.classList.toggle('on',b.dataset.q===q));document.getElementById('p-'+q).classList.add('on')}})();
+</script></body></html>
