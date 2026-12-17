@@ -32,17 +32,17 @@
   function coupletAutre(plan, n) {
     var off = n * 156, out = [], secs = [], vers = n === 0, P = plan === 'pierre';
     function grey(s) { out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '♪', m: null, nl: !!s[4], tags: [] }); }
-    secs.push({ e: off + 30, txt: 'Couplet ' + (n + 1) + (P ? ' · la mélodie, avec Jean à l\'octave' + (vers ? '' : ' · paroles : partition p. 4') : ' · les garçons chantent, tu comptes') });
+    secs.push({ e: off + 30, fond: 'couplet', txt: 'Couplet ' + (n + 1) + (P ? ' · la mélodie, avec Jean à l\'octave' + (vers ? '' : ' · paroles : partition p. 4') : ' · les garçons chantent, tu comptes') });
     COUPLET.forEach(function (s, i) {
       if (P) out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3] + 12, nl: !!s[4], tags: ['couplet'].concat(i === 0 ? ['entree'] : []) });
       else grey(s);
     });
-    secs.push({ e: off + 80, txt: P ? 'Montée : Florence chante, tu comptes 4 mesures' : 'Montée : à toi, seule ! Pars sur le do des garçons' });
+    secs.push({ e: off + 80, fond: 'montee', txt: P ? 'Montée : Florence chante, tu comptes 4 mesures' : 'Montée : à toi, seule ! Pars sur le do des garçons' });
     MONTEE.forEach(function (s, i) {
       if (P) grey(s);
       else out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3] + 12, nl: !!s[4], tags: ['montee'].concat(s[5] ? [s[5]] : []).concat(i === 0 ? ['entree'] : []).concat(i === MONTEE.length - 1 ? ['final'] : []), gold: s[5] === 'sommet' || i === MONTEE.length - 1 });
     });
-    secs.push({ e: off + 126, txt: P ? 'Refrain · la mélodie' : 'Refrain : les garçons, tu tiens ton « jah »' });
+    secs.push({ e: off + 126, fond: 'refrain', txt: P ? 'Refrain · la mélodie' : 'Refrain : les garçons, tu tiens ton « jah »' });
     REFRAIN.forEach(function (s, i) {
       if (!P) { grey([s[0], s[1], s[2], null, s[4]]); return; }
       var tags = ['refrain'];
@@ -60,23 +60,23 @@
     var off = n * 156, out = [], secs = [];
     var sx = plan === 'octave' ? 0 : 1, fin = (plan === 'defi' || plan === 'montee') ? 2 : sx;
     var vers = n === 0;
-    secs.push({ e: off + 30, txt: 'Couplet ' + (n + 1) + ' · octave sous Pierre' + (vers ? '' : ' · paroles : partition p. 4') });
+    secs.push({ e: off + 30, fond: 'couplet', txt: 'Couplet ' + (n + 1) + ' · octave sous Pierre' + (vers ? '' : ' · paroles : partition p. 4') });
     COUPLET.forEach(function (s, i) {
       out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3], nl: !!s[4], tags: ['couplet'].concat(i === 0 ? ['entree'] : []) });
     });
     if (plan === 'montee') {
-      secs.push({ e: off + 80, txt: 'Montée : avec Florence, une octave dessous' });
+      secs.push({ e: off + 80, fond: 'montee', txt: 'Montée : avec Florence, une octave dessous' });
       MONTEE.forEach(function (s) {
         out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3], nl: !!s[4], tags: ['montee'].concat(s[5] ? [s[5]] : []), gold: s[5] === 'sommet' });
       });
     } else {
-      secs.push({ e: off + 80, txt: plan === 'defi' ? 'Montée : tu tiens « ooo » sur do4, en voix de tête' : 'Montée : Florence chante, tu comptes 4 mesures' });
+      secs.push({ e: off + 80, fond: 'montee', txt: plan === 'defi' ? 'Montée : tu tiens « ooo » sur do4, en voix de tête' : 'Montée : Florence chante, tu comptes 4 mesures' });
       MONTEE.forEach(function (s) {
         out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '♪', m: null, nl: !!s[4], tags: [] });
       });
       if (plan === 'defi') out.push({ e: off + 83, d: 36, txt: 'ooo', m: DO4, tags: ['ooo'], gold: true, nolyr: true });
     }
-    secs.push({ e: off + 126, txt: 'Refrain · ' + (sx ? 'sixte sous Pierre' : 'octave sous Pierre') });
+    secs.push({ e: off + 126, fond: 'refrain', txt: 'Refrain · ' + (sx ? 'sixte sous Pierre' : 'octave sous Pierre') });
     REFRAIN.forEach(function (s, i) {
       var m = s[3][s[3].length === 3 ? fin : sx];
       var tags = ['refrain'];
@@ -84,7 +84,7 @@
       if (i === REFRAIN.length - 1) tags.push('final');
       out.push({ e: off + s[0], d: s[1], txt: s[2], m: m, nl: !!s[4], tags: tags, gold: i === REFRAIN.length - 1 });
     });
-    if (fin === 2) secs.push({ e: off + 166, txt: 'Fin : tierces sous Pierre, puis la3 au-dessus' });
+    if (fin === 2) secs.push({ e: off + 166, fond: 'refrain', txt: 'Fin : tierces sous Pierre, puis la3 au-dessus' });
     return { syl: out, secs: secs };
   }
 
@@ -142,13 +142,16 @@
   function build(plan, opts) {
     var p = PLANS[plan], lent = !!opts.lent && !!p.lent, E = lent ? 5 / 12 : 1 / 3, n = lent ? 1 : 3, syl = [], secs = [];
     for (var i = 0; i < n; i++) { var c = couplet(plan, i); syl = syl.concat(c.syl); secs = secs.concat(c.secs); }
+    var last = n * 156 - 156;
+    secs.push({ e: last + 166, fond: 'fin', txt: 'Dernier « Hallelujah »' });
+    secs.sort(function (a, b) { return a.e - b.e; });
     syl.forEach(function (s) { s.t = s.e * E; s.dur = s.d * E; });
     secs.forEach(function (s) { s.t = s.e * E; });
     var piste = lent ? p.lent : (opts.guide ? p.guide : p.sans);
     var coef = p.coef * (lent ? 0.9 : 1) * (!lent && !opts.guide ? 1.15 : 1);
     return {
       titre: 'Hallelujah à trois · ' + p.nom + (lent ? ' · lent' : ''), url: base + piste, piste: piste,
-      syl: syl, secs: secs, bonus: p.bonus, coef: coef, beat: 3 * E, lent: lent, guide: lent || !!opts.guide,
+      syl: syl, secs: secs, fonds: ['intro', 'couplet', 'montee', 'refrain', 'fin', 'victoire'].reduce(function (o, k, i) { o[k] = base + 'karaoke-fonds/' + (i + 1) + '-' + k + '.jpg'; return o; }, {}), bonus: p.bonus, coef: coef, beat: 3 * E, lent: lent, guide: lent || !!opts.guide,
       cle: 'hallelujah-trio:' + plan + (lent ? ':lent' : opts.guide ? ':guide' : ':sans')
     };
   }

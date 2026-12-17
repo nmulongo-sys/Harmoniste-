@@ -133,6 +133,7 @@
   function Karaoke(root) {
     this.root = root;
     root.innerHTML =
+      '<div class="k-bg" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="k-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
       '<div class="k-hud"><span class="k-avbox"></span><span class="k-sec"></span><span class="k-score">0</span></div>' +
       '<div class="k-lane"><canvas></canvas><div class="k-pop" aria-live="polite"></div></div>' +
@@ -140,7 +141,7 @@
       '<div class="k-combo"></div>';
     this.cv = root.querySelector('canvas'); this.pop = root.querySelector('.k-pop');
     this.lineEl = root.querySelector('.k-line'); this.nextEl = root.querySelector('.k-next'); this.ball = root.querySelector('.k-ball');
-    this.secEl = root.querySelector('.k-sec'); this.avEl = root.querySelector('.k-avbox'); this.scoreEl = root.querySelector('.k-score'); this.comboEl = root.querySelector('.k-combo');
+    this.secEl = root.querySelector('.k-sec'); this.avEl = root.querySelector('.k-avbox'); this.bgs = root.querySelectorAll('.k-bg i'); this.bgCur = null; this.bgI = 0; this.scoreEl = root.querySelector('.k-score'); this.comboEl = root.querySelector('.k-combo');
   }
   Karaoke.NIVEAUX = NIVEAUX; Karaoke.AVATARS = AVATARS; Karaoke.avatarImg = avatarImg; Karaoke.progression = progression; Karaoke.progGet = progGet; Karaoke.tirerDefi = tirerDefi; Karaoke.BUT = BUT;
   Karaoke.noteName = noteName;
@@ -158,6 +159,7 @@
     this.lo = lo; this.hi = hi; this.wsum = wsum;
     this.end = Math.max.apply(null, song.syl.map(function (s) { return s.t + s.dur; }));
     this.reset();
+    this.bgCur = null; if (song.fonds) { for (var fk in song.fonds) { var im = new Image(); im.src = song.fonds[fk]; } this.setFond('intro'); }
     this.renderLine(-1);
     this.drawLane(-3);
   };
@@ -220,7 +222,9 @@
       if (!tg.length || tg.every(function (x) { return x.res; })) this.lineDone[li] = 1;
     }
     // section en cours
-    var sec = ''; this.song.secs.forEach(function (x) { if (t >= x.t - 1.5) sec = x.txt; });
+    var sec = '', fond = 'intro'; this.song.secs.forEach(function (x) { if (t >= x.t - 1.5) { sec = x.txt; if (x.fond) fond = x.fond; } });
+    if (t > this.end + 0.5) fond = 'fin';
+    this.setFond(fond);
     var first = this.song.syl[0].t;
     if (t < first - 0.5) { var left = Math.ceil(first - t); sec = left <= 4 ? 'Ça part dans ' + left + '…' : 'Intro · ça part dans ' + left + ' s'; }
     if (this.secEl.textContent !== sec) this.secEl.textContent = sec;
@@ -234,6 +238,12 @@
     this.root.style.setProperty('--pulse', (1 - bp).toFixed(2));
   };
 
+  Karaoke.prototype.setFond = function (k) {
+    var u = this.song.fonds && this.song.fonds[k]; if (!u || u === this.bgCur) return;
+    this.bgCur = u; this.bgI = 1 - this.bgI;
+    var a = this.bgs[this.bgI], b = this.bgs[1 - this.bgI];
+    a.style.backgroundImage = 'url("' + u + '")'; a.classList.add('on'); b.classList.remove('on');
+  };
   Karaoke.prototype.renderLine = function (idx) {
     this.lineIdx = idx;
     var self = this;
@@ -388,7 +398,7 @@
 
   Karaoke.render = function (r, song, niv) {
     if (!r) return '<p class="status">Pas assez de chant pour donner un score.</p>';
-    var h = '';
+    var h = song.fonds && song.fonds.victoire ? '<div class="k-vic" style="background-image:url(&quot;' + song.fonds.victoire + '&quot;)"></div>' : '';
     if (r.apres) {
       var A = r.apres, up = r.avant && A.n > r.avant.n;
       h += '<div class="k-res-av' + (up ? ' k-evo' : '') + '">' + avatarImg(r.avatar, A.n) + '<div>' + (up ? '<b class="k-up">Évolution !</b><br>' : '') + '<b>Étape ' + A.n + '/10 : ' + A.nom + '</b><br><span class="hint">' + A.etoiles + ' étoile' + (A.etoiles > 1 ? 's' : '') + ' en tout, ' + A.chansons + ' chanson' + (A.chansons > 1 ? 's' : '') + ' sur ' + BUT + '. ' + (A.n >= 10 ? 'Couronné !' : A.suivant != null ? 'Étape suivante à ' + A.suivant + ' étoiles.' : 'La couronne : ' + BUT + ' chansons à 2 étoiles (' + A.deux + ' pour l\'instant).') + '</span></div></div>';
