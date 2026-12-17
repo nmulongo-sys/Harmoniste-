@@ -63,3 +63,48 @@ for nom in ('pierre', 'florence', 'octave'):
     nm = mido.MidiFile(ticks_per_beat=m.ticks_per_beat); nm.tracks.append(piste)
     nm.save(os.path.join(ICI, 'hallelujah-%s-paroles.mid' % ('jean' if nom == 'octave' else nom)))
     print(nom, sum(1 for _, x in out if x.type == 'lyrics'), 'syllabes')
+
+
+# --- Version dynamique (fiche de séance) : ♩. = 66, Jean à la sixte au dernier
+# refrain, Florence tient un fa4 par mesure au-dessus des garçons, fin sur « jah ».
+TEMPO_DYN = round(666667 * 60 / 66)
+DERNIER_REFRAIN = 2 * 156 + 129  # croche 441
+
+def notes_paroles(chemin):
+    m = mido.MidiFile(chemin); t = 0; out = []; lyr = None; on = {}
+    for msg in m.tracks[0]:
+        t += msg.time
+        if msg.type == 'lyrics':
+            lyr = msg.text
+        elif msg.type == 'note_on' and msg.velocity > 0:
+            on[msg.note] = (t, lyr, msg.velocity)
+        elif msg.type in ('note_off', 'note_on') and msg.note in on:
+            s, l, v = on.pop(msg.note); out.append([s, t - s, msg.note, l, v])
+    return out
+
+def ecrire(nom, notes, tpb=480):
+    ev = [(0, mido.MetaMessage('set_tempo', tempo=TEMPO_DYN)),
+          (0, mido.MetaMessage('time_signature', numerator=12, denominator=8))]
+    for s, d, n, l, v in sorted(notes):
+        ev += [(s, mido.MetaMessage('lyrics', text=l)), (s, mido.Message('note_on', note=n, velocity=v)),
+               (s + d, mido.Message('note_off', note=n, velocity=0))]
+    ev.sort(key=lambda x: (x[0], x[1].type == 'note_on'))
+    tr = mido.MidiTrack(); prev = 0
+    for t, msg in ev:
+        tr.append(msg.copy(time=t - prev)); prev = t
+    f = mido.MidiFile(ticks_per_beat=tpb); f.tracks.append(tr)
+    f.save(os.path.join(ICI, nom)); print(nom, len(notes), 'notes')
+
+P = lambda n: os.path.join(ICI, 'hallelujah-%s-paroles.mid' % n)
+oct_, pie, flo = notes_paroles(P('jean')), notes_paroles(P('pierre')), notes_paroles(P('florence'))
+six = {s: n for s, d, n, l, v in oct_}  # même rythme : on remplace seulement la hauteur
+m6 = mido.MidiFile(os.path.join(BIAB, 'voix-sixte.mid')); t = 0
+for msg in m6.tracks[0]:
+    t += msg.time
+    if msg.type == 'note_on' and msg.velocity > 0:
+        six[t] = msg.note
+jean_dyn = [[s, d, six[s] if s >= DERNIER_REFRAIN * 240 else n, l, v] for s, d, n, l, v in oct_]
+flo_dyn = flo + [[c * 240, (15 if c == 480 else 11) * 240 - 10, 65, 'ah', 80] for c in (444, 456, 468, 480)]
+ecrire('hallelujah-dyn-pierre.mid', pie)
+ecrire('hallelujah-dyn-jean.mid', jean_dyn)
+ecrire('hallelujah-dyn-florence.mid', flo_dyn)
