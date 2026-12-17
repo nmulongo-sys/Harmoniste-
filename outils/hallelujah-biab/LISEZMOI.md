@@ -37,7 +37,7 @@ Voix des autres en retrait (instruments : clarinette = Florence, cor = Pierre, b
 
 Style Band-in-a-Box : `_HAUNTS` « Haunts Creeping 12-8 Country » (RealTracks : guitare acoustique 12 cordes, basse électrique, balais), tempo 60, tonalité fa, fin 41 + fin de 2 mesures générée.
 Embellissement (demandé par Jean) : guitare acoustique en arpèges « Fingerpicking Hank Sw 085 » sur Utility#2 (devant la 12 cordes, baissée à 55 %),
-et soliste « Sax alto JazzBalladPhil Sw 085 » sur Utility#3, gardé seulement là où personne ne chante : intro (4,0 → 11,4 s) et fin (165,5 → 176 s), avec fondus.
+et soliste « Sax alto JazzBalladPhil Sw 085 » sur Utility#3, gardé seulement là où personne ne chante : intro (4,0 → 11,4 s) et fin (165,5 → 176 s), avec fondus. **Retiré des mix le 17/12** (Jean n'aimait pas ce son) : les 7 mp3 sont remixés à partir des pistes séparées, sans sax ; la piste `pistes/sax-alto-soliste.mp3` reste disponible.
 La pedal steel du style est rendue mais **exclue des mix** (trop « hantée ») ; batterie (balais) à 30 % après le décompte.
 Morceau : `hallelujah-fa.MGU` (grille + voix : cor = Pierre sur Melody, clarinette = Florence sur Soloist, basson = Jean octave sur Utility#1). `hallelujah-fa.SGU` = grille seule.
 Les voix ont été converties en 4/4 pour BiaB (noire pointée → noire, décompte retiré) : `pour-biab/*-4-4.mid`.
