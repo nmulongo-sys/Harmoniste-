@@ -90,7 +90,7 @@
 
   var PLANS = {
     pierre: {
-      nom: 'Pierre, la mélodie', coef: 1.0, guide: '2-tutti-trois-voix.mp3', sans: '4-sans-pierre.mp3', lent: null,
+      nom: 'Pierre, la mélodie', coef: 1.0, guide: 'biab/biab-guide-pierre.mp3', sans: 'biab/biab-sans-pierre.mp3', lent: null,
       bonus: [
         { nom: 'Relais réussis', desc: 'chaque « I\'ve » et chaque « Hal-le » d\'entrée attaqué juste', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
         { nom: 'Ré4 léger', desc: 'les « lu-jah » hauts sur ré4, justes', tag: 'sommet', mode: 'avg', min: 0.65, pts: 400 },
@@ -98,7 +98,7 @@
       ]
     },
     florence: {
-      nom: 'Florence, la montée', coef: 1.15, guide: '2-tutti-trois-voix.mp3', sans: '3-sans-florence.mp3', lent: null,
+      nom: 'Florence, la montée', coef: 1.15, guide: 'biab/biab-guide-florence.mp3', sans: 'biab/biab-sans-florence.mp3', lent: null,
       bonus: [
         { nom: 'Relais pris', desc: '« It goes » parti juste sur le do4 des garçons', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
         { nom: 'Sommet la4', desc: '« com-po- » sur la4, juste', tag: 'sommet', mode: 'all', min: 0.55, pts: 400 },
@@ -106,7 +106,7 @@
       ]
     },
     octave: {
-      nom: 'Octave', coef: 1.0, guide: '2-tutti-trois-voix.mp3', sans: '5-sans-jean.mp3', lent: null,
+      nom: 'Octave', coef: 1.0, guide: 'biab/biab-guide-jean.mp3', sans: 'biab/biab-sans-jean.mp3', lent: null,
       bonus: [
         { nom: 'Relais réussis', desc: 'chaque « I\'ve » et chaque « Hal-le » d\'entrée attaqué juste', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
         { nom: 'Couplet au cordeau', desc: 'couplets justes et tenus', tag: 'couplet', mode: 'avg', min: 0.7, pts: 300 },
@@ -114,7 +114,7 @@
       ]
     },
     sixte: {
-      nom: 'Sixte', coef: 1.1, guide: '11-sixte-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '13-sixte-guide-jean-lent.mp3',
+      nom: 'Sixte', coef: 1.1, guide: '11-sixte-guide-jean.mp3', sans: 'biab/biab-sans-jean.mp3', lent: '13-sixte-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Sixte tenue', desc: 'refrains à la sixte, justes et tenus', tag: 'refrain', mode: 'avg', min: 0.65, pts: 500 },
         { nom: 'Relais réussis', desc: 'chaque entrée attaquée juste', tag: 'entree', mode: 'all', min: 0.6, pts: 300 },
@@ -122,7 +122,7 @@
       ]
     },
     defi: {
-      nom: 'Défi', coef: 1.3, guide: '14-defi-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '15-defi-guide-jean-lent.mp3',
+      nom: 'Défi', coef: 1.3, guide: '14-defi-guide-jean.mp3', sans: 'biab/biab-sans-jean.mp3', lent: '15-defi-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Do4 de tête', desc: '« ooo » tenu sur do4 pendant la montée', tag: 'ooo', mode: 'avg', min: 0.6, pts: 600 },
         { nom: 'La3 final', desc: 'le « jah » final sur la3, au-dessus de Pierre', tag: 'final', mode: 'avg', min: 0.55, pts: 400 },
@@ -130,7 +130,7 @@
       ]
     },
     montee: {
-      nom: 'Montée', coef: 1.2, guide: '16-montee-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '17-montee-guide-jean-lent.mp3',
+      nom: 'Montée', coef: 1.2, guide: '16-montee-guide-jean.mp3', sans: 'biab/biab-sans-jean.mp3', lent: '17-montee-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Sommet la3', desc: '« com-po- » sur la3, juste', tag: 'sommet', mode: 'all', min: 0.55, pts: 500 },
         { nom: 'Montée complète', desc: 'la montée entière, de do3 à la3', tag: 'montee', mode: 'avg', min: 0.6, pts: 400 },
