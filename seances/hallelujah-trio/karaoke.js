@@ -28,8 +28,35 @@
     [165,2,'Hal-',[RE3,FA3]],[167,1,'le-',[DO3,MI3]],[168,4,'lu–',[LA2,DO3,FA3]],[172,1,'–',[SIB2,RE3,SOL3]],[173,1,'–',[LA2,DO3,FA3]],[174,4,'–',[SOL2,DO3,MI3]],[178,5,'jah',[FA2,FA2,LA3],1]
   ];
 
+  // Pierre (mélodie, une octave au-dessus de la ligne de base de Jean) et Florence (la montée)
+  function coupletAutre(plan, n) {
+    var off = n * 156, out = [], secs = [], vers = n === 0, P = plan === 'pierre';
+    function grey(s) { out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '♪', m: null, nl: !!s[4], tags: [] }); }
+    secs.push({ e: off + 30, txt: 'Couplet ' + (n + 1) + (P ? ' · la mélodie, avec Jean à l\'octave' + (vers ? '' : ' · paroles : partition p. 4') : ' · les garçons chantent, tu comptes') });
+    COUPLET.forEach(function (s, i) {
+      if (P) out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3] + 12, nl: !!s[4], tags: ['couplet'].concat(i === 0 ? ['entree'] : []) });
+      else grey(s);
+    });
+    secs.push({ e: off + 80, txt: P ? 'Montée : Florence chante, tu comptes 4 mesures' : 'Montée : à toi, seule ! Pars sur le do des garçons' });
+    MONTEE.forEach(function (s, i) {
+      if (P) grey(s);
+      else out.push({ e: off + s[0], d: s[1], txt: vers ? s[2] : '', m: s[3] + 12, nl: !!s[4], tags: ['montee'].concat(s[5] ? [s[5]] : []).concat(i === 0 ? ['entree'] : []).concat(i === MONTEE.length - 1 ? ['final'] : []), gold: s[5] === 'sommet' || i === MONTEE.length - 1 });
+    });
+    secs.push({ e: off + 126, txt: P ? 'Refrain · la mélodie' : 'Refrain : les garçons, tu tiens ton « jah »' });
+    REFRAIN.forEach(function (s, i) {
+      if (!P) { grey([s[0], s[1], s[2], null, s[4]]); return; }
+      var tags = ['refrain'];
+      if (i === 0 || i === 8) tags.push('entree');
+      if (s[3][0] === RE3 && (s[2] === 'lu-' || s[2] === 'jah,')) tags.push('sommet');
+      if (i === REFRAIN.length - 1) tags.push('final');
+      out.push({ e: off + s[0], d: s[1], txt: s[2], m: s[3][0] + 12, nl: !!s[4], tags: tags, gold: i === REFRAIN.length - 1 });
+    });
+    return { syl: out, secs: secs };
+  }
+
   function couplet(plan, n) {
-    // n = 0, 1, 2 ; plan = octave | sixte | defi | montee
+    // n = 0, 1, 2 ; plan = octave | sixte | defi | montee (Jean), pierre, florence
+    if (plan === 'pierre' || plan === 'florence') return coupletAutre(plan, n);
     var off = n * 156, out = [], secs = [];
     var sx = plan === 'octave' ? 0 : 1, fin = (plan === 'defi' || plan === 'montee') ? 2 : sx;
     var vers = n === 0;
@@ -62,8 +89,24 @@
   }
 
   var PLANS = {
+    pierre: {
+      nom: 'Pierre, la mélodie', coef: 1.0, guide: '2-tutti-trois-voix.mp3', sans: '4-sans-pierre.mp3', lent: null,
+      bonus: [
+        { nom: 'Relais réussis', desc: 'chaque « I\'ve » et chaque « Hal-le » d\'entrée attaqué juste', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
+        { nom: 'Ré4 léger', desc: 'les « lu-jah » hauts sur ré4, justes', tag: 'sommet', mode: 'avg', min: 0.65, pts: 400 },
+        { nom: 'Fa3 franc', desc: 'le « jah » final sur fa3, sans glisser', tag: 'final', mode: 'avg', min: 0.6, pts: 300 }
+      ]
+    },
+    florence: {
+      nom: 'Florence, la montée', coef: 1.15, guide: '2-tutti-trois-voix.mp3', sans: '3-sans-florence.mp3', lent: null,
+      bonus: [
+        { nom: 'Relais pris', desc: '« It goes » parti juste sur le do4 des garçons', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
+        { nom: 'Sommet la4', desc: '« com-po- » sur la4, juste', tag: 'sommet', mode: 'all', min: 0.55, pts: 400 },
+        { nom: 'Jah tenu', desc: 'le « jah » sur fa4, tenu pendant l\'entrée des garçons', tag: 'final', mode: 'avg', min: 0.6, pts: 300 }
+      ]
+    },
     octave: {
-      nom: 'Octave', coef: 1.0, guide: '2-tutti-trois-voix.mp3', lent: null,
+      nom: 'Octave', coef: 1.0, guide: '2-tutti-trois-voix.mp3', sans: '5-sans-jean.mp3', lent: null,
       bonus: [
         { nom: 'Relais réussis', desc: 'chaque « I\'ve » et chaque « Hal-le » d\'entrée attaqué juste', tag: 'entree', mode: 'all', min: 0.6, pts: 400 },
         { nom: 'Couplet au cordeau', desc: 'couplets justes et tenus', tag: 'couplet', mode: 'avg', min: 0.7, pts: 300 },
@@ -71,7 +114,7 @@
       ]
     },
     sixte: {
-      nom: 'Sixte', coef: 1.1, guide: '11-sixte-guide-jean.mp3', lent: '13-sixte-guide-jean-lent.mp3',
+      nom: 'Sixte', coef: 1.1, guide: '11-sixte-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '13-sixte-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Sixte tenue', desc: 'refrains à la sixte, justes et tenus', tag: 'refrain', mode: 'avg', min: 0.65, pts: 500 },
         { nom: 'Relais réussis', desc: 'chaque entrée attaquée juste', tag: 'entree', mode: 'all', min: 0.6, pts: 300 },
@@ -79,7 +122,7 @@
       ]
     },
     defi: {
-      nom: 'Défi', coef: 1.3, guide: '14-defi-guide-jean.mp3', lent: '15-defi-guide-jean-lent.mp3',
+      nom: 'Défi', coef: 1.3, guide: '14-defi-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '15-defi-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Do4 de tête', desc: '« ooo » tenu sur do4 pendant la montée', tag: 'ooo', mode: 'avg', min: 0.6, pts: 600 },
         { nom: 'La3 final', desc: 'le « jah » final sur la3, au-dessus de Pierre', tag: 'final', mode: 'avg', min: 0.55, pts: 400 },
@@ -87,7 +130,7 @@
       ]
     },
     montee: {
-      nom: 'Montée', coef: 1.2, guide: '16-montee-guide-jean.mp3', lent: '17-montee-guide-jean-lent.mp3',
+      nom: 'Montée', coef: 1.2, guide: '16-montee-guide-jean.mp3', sans: '5-sans-jean.mp3', lent: '17-montee-guide-jean-lent.mp3',
       bonus: [
         { nom: 'Sommet la3', desc: '« com-po- » sur la3, juste', tag: 'sommet', mode: 'all', min: 0.55, pts: 500 },
         { nom: 'Montée complète', desc: 'la montée entière, de do3 à la3', tag: 'montee', mode: 'avg', min: 0.6, pts: 400 },
@@ -101,7 +144,7 @@
     for (var i = 0; i < n; i++) { var c = couplet(plan, i); syl = syl.concat(c.syl); secs = secs.concat(c.secs); }
     syl.forEach(function (s) { s.t = s.e * E; s.dur = s.d * E; });
     secs.forEach(function (s) { s.t = s.e * E; });
-    var piste = lent ? p.lent : (opts.guide ? p.guide : '5-sans-jean.mp3');
+    var piste = lent ? p.lent : (opts.guide ? p.guide : p.sans);
     var coef = p.coef * (lent ? 0.9 : 1) * (!lent && !opts.guide ? 1.15 : 1);
     return {
       titre: 'Hallelujah à trois · ' + p.nom + (lent ? ' · lent' : ''), url: base + piste, piste: piste,
@@ -111,12 +154,14 @@
   }
 
   (window.KARAOKE_CHANSONS = window.KARAOKE_CHANSONS || []).push({
-    id: 'hallelujah-trio', titre: 'Hallelujah à trois (fa, capo 5), voix de Jean',
+    id: 'hallelujah-trio', titre: 'Hallelujah à trois (fa, capo 5)',
     plans: [
-      { id: 'octave', nom: 'Octave sous Pierre (de base)', lent: false },
-      { id: 'sixte', nom: 'Sixte au refrain', lent: true },
-      { id: 'montee', nom: 'Montée avec les paroles', lent: true },
-      { id: 'defi', nom: 'Défi : do4 en voix de tête, fin sur la3', lent: true }
+      { id: 'florence', nom: 'Florence : la montée', lent: false, qui: 'florence' },
+      { id: 'pierre', nom: 'Pierre : la mélodie', lent: false, qui: 'pierre' },
+      { id: 'octave', nom: 'Jean : octave sous Pierre (de base)', lent: false, qui: 'jean' },
+      { id: 'sixte', nom: 'Jean : sixte au refrain', lent: true, qui: 'jean' },
+      { id: 'montee', nom: 'Jean : montée avec les paroles', lent: true, qui: 'jean' },
+      { id: 'defi', nom: 'Jean : défi, do4 de tête et la3 final', lent: true, qui: 'jean' }
     ],
     build: build
   });
