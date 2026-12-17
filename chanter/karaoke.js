@@ -23,38 +23,55 @@
     L.desc = 'bien à ±' + L.bien + ' c, parfait à ±' + L.parfait + ' c · points × ' + L.coef.toFixed(2).replace('.', ',');
   });
 
-  // ---- Avatars : 4 personnages de départ, 10 étapes par chanson selon le score ----
+  // ---- Avatars : un personnage par chanteur du groupe, 10 étapes. La progression compte sur tout le répertoire :
+  // étoiles par chanson (meilleur score) + étoiles des défis surprise. Couronne (étape 10) : 15 chansons à 2 étoiles ou plus.
+  var BUT = 15;
+  var ETOILES = [3000, 6000, 9000];
   var ETAPES = [
-    [0, 'Murmure'], [1000, 'Fredonneur'], [2000, 'Chanteur de couloir'], [3000, 'Voix de cuisine'], [4500, 'Choriste'],
-    [6000, 'Soliste du dimanche'], [7500, 'Tête d\'affiche'], [9000, 'Star du quartier'], [11000, 'Idole'], [13000, 'Légende']
+    [0, 'Le trac'], [1, 'Fredonneur'], [3, 'Ténor de salle de bain'], [5, 'Chanteur de soirée'], [8, 'Sous le projecteur'],
+    [12, 'Roi du bar'], [17, 'Tête d\'affiche'], [23, 'Grande scène'], [30, 'Idole'], [null, 'Couronné']
   ];
-  function etape(score) { var k = 0; for (var i = 0; i < ETAPES.length; i++) if (score >= ETAPES[i][0]) k = i; return { n: k + 1, nom: ETAPES[k][1], seuil: ETAPES[k][0], suivant: ETAPES[k + 1] ? ETAPES[k + 1][0] : null }; }
   var AVATARS = [
-    { id: 'merle', nom: 'Le Merle', c: '#3d3d4a', c2: '#f2a30f' },
-    { id: 'note', nom: 'La Croche', c: '#6a4cd6', c2: '#ffd166' },
-    { id: 'micro', nom: 'Le Micro', c: '#2f8f83', c2: '#e8e8ee' },
-    { id: 'chat', nom: 'Le Chat', c: '#e07a3a', c2: '#ffe0c2' }
+    { id: 'pierre', nom: 'Pierre' }, { id: 'biagio', nom: 'Biagio' }, { id: 'florence', nom: 'Florence' }, { id: 'jean', nom: 'Jean' }
   ];
-  function avatarSVG(id, n) {
-    var A = AVATARS.filter(function (a) { return a.id === id; })[0] || AVATARS[0], c = A.c, c2 = A.c2, h = '';
-    var gold = n >= 10 ? '#ffcf3a' : null;
-    if (n >= 8) h += '<circle cx="50" cy="52" r="46" fill="' + (gold || '#ffe58a') + '" opacity=".35"/>';
-    if (n >= 4) h += '<g fill="#ff4fa3"><text x="6" y="30" font-size="16">♪</text><text x="80" y="40" font-size="14">♫</text></g>';
-    // corps
-    if (A.id === 'merle') h += '<ellipse cx="50" cy="60" rx="26" ry="24" fill="' + (gold || c) + '"/><circle cx="50" cy="38" r="17" fill="' + (gold || c) + '"/><path d="M64 38 l14 4 l-14 4z" fill="' + c2 + '"/>';
-    if (A.id === 'note') h += '<rect x="58" y="14" width="6" height="46" fill="' + (gold || c) + '"/><path d="M64 14 q16 8 12 26 q-2 -12 -12 -14z" fill="' + (gold || c) + '"/><ellipse cx="48" cy="62" rx="20" ry="16" fill="' + (gold || c) + '"/>';
-    if (A.id === 'micro') h += '<rect x="44" y="56" width="12" height="30" rx="4" fill="#555"/><circle cx="50" cy="42" r="22" fill="' + (gold || c) + '"/><path d="M32 40 h36 M32 48 h36" stroke="' + c2 + '" stroke-width="2" opacity=".6"/>';
-    if (A.id === 'chat') h += '<ellipse cx="50" cy="66" rx="24" ry="20" fill="' + (gold || c) + '"/><circle cx="50" cy="42" r="19" fill="' + (gold || c) + '"/><path d="M33 32 l4 -16 l10 10z M67 32 l-4 -16 l-10 10z" fill="' + (gold || c) + '"/><path d="M40 50 q10 6 20 0" stroke="' + c2 + '" stroke-width="2" fill="none"/>';
-    // visage
-    var ey = A.id === 'note' ? 60 : 40, ex = A.id === 'note' ? 42 : 43;
-    if (n >= 6) h += '<rect x="' + (ex - 8) + '" y="' + (ey - 5) + '" width="30" height="9" rx="3" fill="#111"/>';
-    else h += '<circle cx="' + ex + '" cy="' + ey + '" r="3" fill="#fff"/><circle cx="' + (ex + 14) + '" cy="' + ey + '" r="3" fill="#fff"/><circle cx="' + ex + '" cy="' + ey + '" r="1.5" fill="#111"/><circle cx="' + (ex + 14) + '" cy="' + ey + '" r="1.5" fill="#111"/>';
-    if (n >= 2) h += '<path d="M' + (ex + 1) + ' ' + (ey + 8) + ' q6 ' + (n >= 3 ? 7 : 4) + ' 12 0" stroke="#fff" stroke-width="2" fill="none"/>';
-    if (n >= 5) h += '<path d="M30 74 q20 10 40 0 l-4 8 q-16 6 -32 0z" fill="#e63946"/>';
-    if (n >= 7) h += '<g><rect x="80" y="54" width="5" height="22" rx="2" fill="#333"/><circle cx="82.5" cy="52" r="6" fill="#999"/></g>';
-    if (n >= 9) h += '<path d="M34 20 l6 -12 l6 8 l4 -10 l4 10 l6 -8 l6 12z" fill="#ffcf3a" stroke="#b8860b"/>';
-    if (n >= 10) h += '<g fill="#fff"><text x="10" y="90" font-size="12">✦</text><text x="84" y="18" font-size="12">✦</text></g>';
-    return '<svg viewBox="0 0 100 100" class="k-av" role="img" aria-label="' + A.nom + ', étape ' + n + '">' + h + '</svg>';
+  var here = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : '';
+  function etoiles(score) { var n = 0; ETOILES.forEach(function (x) { if (score >= x) n++; }); return n; }
+  // best = { chanson: meilleur score }, defis = étoiles gagnées aux défis
+  function progression(best, defis) {
+    var st = defis || 0, deux = 0, ch = 0;
+    Object.keys(best || {}).forEach(function (k) { var e = etoiles(best[k]); st += e; if (e) ch++; if (e >= 2) deux++; });
+    var n = 1;
+    for (var i = 1; i < 9; i++) if (st >= ETAPES[i][0]) n = i + 1;
+    if (deux >= BUT) n = 10;
+    var nxt = n < 9 ? ETAPES[n][0] : null;
+    return { n: n, nom: ETAPES[n - 1][1], etoiles: st, chansons: ch, deux: deux, suivant: nxt };
+  }
+  function avatarImg(id, n, cls) {
+    var A = AVATARS.filter(function (a) { return a.id === id; })[0] || AVATARS[3];
+    return '<img class="k-av' + (cls ? ' ' + cls : '') + '" src="' + here + 'avatars/' + A.id + '-' + n + '.jpg" alt="' + A.nom + ', étape ' + n + ' : ' + ETAPES[n - 1][1] + '" loading="lazy">';
+  }
+  var PROG = 'karaoke:prog:';
+  function progGet(p) { try { return JSON.parse(localStorage.getItem(PROG + p) || '{"best":{},"defis":0,"defisFaits":{}}'); } catch (e) { return { best: {}, defis: 0, defisFaits: {} }; } }
+  function progSet(p, v) { try { localStorage.setItem(PROG + p, JSON.stringify(v)); } catch (e) { } }
+
+  // Défis surprise : de temps en temps (1 chargement sur 3, un par chanson et par jour), une partie précise à réussir.
+  var DEFIS = {
+    refrain: 'les refrains', couplet: 'les couplets', montee: 'la montée', ooo: 'le « ooo » de tête', sommet: 'le sommet', final: 'la note finale', entree: 'toutes les entrées'
+  };
+  function tirerDefi(song) {
+    var jour = new Date().toISOString().slice(0, 10), cle = 'karaoke:defi:' + song.cle.split(':')[0] + ':' + jour, d = null;
+    try { d = JSON.parse(localStorage.getItem(cle) || 'null'); } catch (e) { }
+    if (d === null) {
+      d = { aucun: true };
+      if (Math.random() < 1 / 3) {
+        var tags = {}; song.syl.forEach(function (s) { if (s.m != null) (s.tags || []).forEach(function (t) { if (DEFIS[t]) tags[t] = 1; }); });
+        var l = Object.keys(tags); if (l.length) { var t = l[Math.floor(Math.random() * l.length)]; d = { tag: t, min: t === 'couplet' || t === 'refrain' ? 0.75 : 0.65, jour: jour }; }
+      }
+      try { localStorage.setItem(cle, JSON.stringify(d)); } catch (e) { }
+    }
+    if (d.aucun) return null;
+    d.cle = cle; d.txt = 'Défi surprise : ' + DEFIS[d.tag] + ' notés au moins ' + Math.round(d.min * 100) + ' %, sur ce plan. Gain : une étoile.';
+    return d;
   }
 
   var PHRASES = [
@@ -125,11 +142,11 @@
     this.lineEl = root.querySelector('.k-line'); this.nextEl = root.querySelector('.k-next'); this.ball = root.querySelector('.k-ball');
     this.secEl = root.querySelector('.k-sec'); this.avEl = root.querySelector('.k-avbox'); this.scoreEl = root.querySelector('.k-score'); this.comboEl = root.querySelector('.k-combo');
   }
-  Karaoke.NIVEAUX = NIVEAUX; Karaoke.AVATARS = AVATARS; Karaoke.avatarSVG = avatarSVG; Karaoke.etape = etape;
+  Karaoke.NIVEAUX = NIVEAUX; Karaoke.AVATARS = AVATARS; Karaoke.avatarImg = avatarImg; Karaoke.progression = progression; Karaoke.progGet = progGet; Karaoke.tirerDefi = tirerDefi; Karaoke.BUT = BUT;
   Karaoke.noteName = noteName;
 
-  Karaoke.prototype.load = function (song, niveau, avatar) {
-    this.song = song; this.niv = niveau; this.avatar = avatar || this.avatar || 'merle';
+  Karaoke.prototype.load = function (song, niveau, avatar, pseudo, defi) {
+    this.song = song; this.niv = niveau; this.avatar = avatar || this.avatar || 'jean'; this.pseudo = pseudo || ''; this.defi = defi || null;
     var lines = [], cur = [];
     song.syl.forEach(function (s, i) { s.i = i; s.res = null; if (s.nolyr) return; cur.push(s); if (s.nl) { lines.push(cur); cur = []; } });
     if (cur.length) lines.push(cur);
@@ -147,7 +164,7 @@
   Karaoke.prototype.reset = function () {
     this.frames = []; this.buf = null; this.bufN = 0; this.sinceHop = 0; this.next = 0; this.combo = 0; this.best = 0;
     this.points = 0; this.lineIdx = -1; this.lineDone = {}; this.running = false; this.pop.innerHTML = ''; this.comboEl.textContent = '';
-    this.scoreEl.textContent = '0'; this.etapeN = 0; this.showAvatar(0);
+    this.scoreEl.textContent = '0'; this.starsLive = 0; this.showAvatar();
     if (this.targets) this.targets.forEach(function (s) { s.res = null; });
   };
 
@@ -186,7 +203,7 @@
       if (s.res.score >= 0.65) { this.combo++; this.best = Math.max(this.best, this.combo); } else this.combo = 0;
       var live = Math.round(this.points * this.song.coef * this.niv.coef);
       this.scoreEl.textContent = live.toLocaleString('fr-BE');
-      this.showAvatar(live);
+      var e = etoiles(live); if (e > this.starsLive) { this.starsLive = e; this.popup('★'.repeat(e) + ' ' + (e === 1 ? '1re' : e + 'e') + ' étoile !', 'k-top', true); this.showAvatar(); }
       this.comboEl.textContent = this.combo >= 3 ? 'Série × ' + this.combo : '';
       this.markSyl(s);
       if (s.dur >= 0.9 || s.gold) this.popup(s.res.label + (s.res.sens ? ' · ' + s.res.sens : ''), s.res.cls, false);
@@ -259,12 +276,9 @@
     this.ball.style.transform = 'translate(' + (x - 7) + 'px,' + (y - 14) + 'px)';
   };
 
-  Karaoke.prototype.showAvatar = function (score) {
-    var e = etape(score);
-    if (e.n === this.etapeN) return;
-    var up = this.etapeN && e.n > this.etapeN; this.etapeN = e.n;
-    this.avEl.innerHTML = avatarSVG(this.avatar, e.n) + '<span>' + e.n + '/10 · ' + e.nom + '</span>';
-    if (up) { this.popup('Évolution ! ' + e.nom, 'k-top', true); this.avEl.classList.remove('k-evo'); void this.avEl.offsetWidth; this.avEl.classList.add('k-evo'); }
+  Karaoke.prototype.showAvatar = function () {
+    var P = progression(progGet(this.pseudo).best, progGet(this.pseudo).defis);
+    this.avEl.innerHTML = avatarImg(this.avatar, P.n) + '<span>' + P.n + '/10 · ' + P.nom + '<br><b class="k-stars">' + '★★★'.slice(0, this.starsLive || 0) + '<i>' + '★★★'.slice(0, 3 - (this.starsLive || 0)) + '</i></b>' + (this.defi ? '<br><small>Défi : ' + DEFIS[this.defi.tag] + '</small>' : '') + '</span>';
   };
   Karaoke.prototype.popup = function (txt, cls, big) {
     var d = document.createElement('div'); d.className = 'k-msg ' + cls + (big ? ' k-big' : ''); d.textContent = txt;
@@ -342,15 +356,30 @@
     var att = done.filter(function (s) { return s.res.attack; }), fr = att.filter(function (s) { return s.res.attack === 'franche'; }).length;
     bonus.push({ nom: 'Attaques franches', desc: 'au moins 3 attaques sur 4 sans glisser par en dessous (' + fr + ' sur ' + att.length + ')', pts: 300, ok: att.length >= 8 && fr / att.length >= 0.75 });
     bonus.push({ nom: 'Série', desc: 'plus longue série de syllabes « bien » ou mieux : ' + this.best, pts: this.best * 15, ok: this.best >= 3 });
+    var defiOk = null;
+    if (this.defi && complete) {
+      var dset = self.targets.filter(function (s) { return s.tags && s.tags.indexOf(self.defi.tag) >= 0; }), dsm = 0, dw = 0;
+      dset.forEach(function (s) { dsm += s.res.score * s.dur; dw += s.dur; });
+      defiOk = dw > 0 && dsm / dw >= this.defi.min;
+    }
     var bpts = bonus.reduce(function (a, b) { return a + (b.ok ? b.pts : 0); }, 0);
     var coef = this.song.coef * this.niv.coef;
     var total = Math.round((this.points + bpts) * coef);
     var counts = {}; done.forEach(function (s) { counts[s.res.label] = (counts[s.res.label] || 0) + 1; });
     var cents = done.filter(function (s) { return s.res.cents === s.res.cents; }).map(function (s) { return Math.abs(s.res.cents); });
+    var avant = null, apres = null, gagne = 0;
+    if (complete && this.pseudo) {
+      var pg = progGet(this.pseudo), ch = this.song.cle.split(':')[0];
+      avant = progression(pg.best, pg.defis);
+      if (!pg.best[ch] || total > pg.best[ch]) pg.best[ch] = total;
+      pg.defisFaits = pg.defisFaits || {};
+      if (defiOk && !pg.defisFaits[this.defi.cle]) { pg.defisFaits[this.defi.cle] = 1; pg.defis = (pg.defis || 0) + 1; gagne = 1; }
+      progSet(this.pseudo, pg); apres = progression(pg.best, pg.defis);
+    }
     var key = 'karaoke:' + this.song.cle + ':' + this.niv.id, record = 0;
     try { record = +localStorage.getItem(key) || 0; if (complete && total > record) localStorage.setItem(key, total); } catch (e) { }
     return {
-      avatar: this.avatar, total: total, base: Math.round(this.points), bonus: bonus, coef: coef,
+      avatar: this.avatar, avant: avant, apres: apres, defi: this.defi, defiOk: defiOk, defiGagne: gagne, etoiles: etoiles(total), total: total, base: Math.round(this.points), bonus: bonus, coef: coef,
       record: record, nouveau: complete && total > record, complete: complete, counts: counts, n: done.length, of: this.targets.length,
       medCents: cents.length ? Math.round(median(cents)) : null, pct25: cents.length ? Math.round(100 * cents.filter(function (c) { return c <= 25; }).length / cents.length) : null,
       lines: this.lines.filter(function (ln) { return ln.some(function (s) { return s.res; }); })
@@ -359,8 +388,14 @@
 
   Karaoke.render = function (r, song, niv) {
     if (!r) return '<p class="status">Pas assez de chant pour donner un score.</p>';
-    var E = etape(r.total);
-    var h = '<div class="k-res-av">' + avatarSVG(r.avatar || 'merle', E.n) + '<div><b>Étape ' + E.n + '/10 : ' + E.nom + '</b>' + (E.suivant ? '<br><span class="hint">Étape suivante à ' + E.suivant.toLocaleString('fr-BE') + ' points</span>' : '<br><span class="hint">Sommet atteint.</span>') + '</div></div>';
+    var h = '';
+    if (r.apres) {
+      var A = r.apres, up = r.avant && A.n > r.avant.n;
+      h += '<div class="k-res-av' + (up ? ' k-evo' : '') + '">' + avatarImg(r.avatar, A.n) + '<div>' + (up ? '<b class="k-up">Évolution !</b><br>' : '') + '<b>Étape ' + A.n + '/10 : ' + A.nom + '</b><br><span class="hint">' + A.etoiles + ' étoile' + (A.etoiles > 1 ? 's' : '') + ' en tout, ' + A.chansons + ' chanson' + (A.chansons > 1 ? 's' : '') + ' sur ' + BUT + '. ' + (A.n >= 10 ? 'Couronné !' : A.suivant != null ? 'Étape suivante à ' + A.suivant + ' étoiles.' : 'La couronne : ' + BUT + ' chansons à 2 étoiles (' + A.deux + ' pour l\'instant).') + '</span></div></div>';
+    } else if (!r.complete) h += '<p class="hint">Chante jusqu\'au bout pour faire avancer ton personnage.</p>';
+    else h += '<p class="hint">Écris ton nom dans le mode karaoké pour faire avancer ton personnage.</p>';
+    h += '<p class="k-starsbig">' + '★★★'.slice(0, r.etoiles) + '<i>' + '★★★'.slice(0, 3 - r.etoiles) + '</i></p>';
+    if (r.defi) h += '<p class="status">' + (r.defiOk ? '<b>Défi surprise réussi</b>' + (r.defiGagne ? ' : +1 étoile.' : ' (étoile déjà gagnée aujourd\'hui).') : 'Défi surprise (' + DEFIS[r.defi.tag] + ') : pas cette fois.') + '</p>';
     h += '<div class="k-total"><span class="k-big-num">' + r.total.toLocaleString('fr-BE') + '</span><span>points</span></div>';
     h += '<p class="k-rang">' + (r.nouveau ? '<b>Nouveau record !</b>' : r.record ? 'Ton record : ' + r.record.toLocaleString('fr-BE') : '') + '</p>';
     h += '<p class="hint">' + song.titre + ' · niveau ' + niv.nom + ' · ' + (song.guide ? 'avec guide' : 'sans filet') + (r.complete ? '' : ' · prise incomplète (' + r.n + ' syllabes sur ' + r.of + '), pas de record') + '</p>';
@@ -409,10 +444,12 @@
       function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function nm(n) { return (NIVEAUX.filter(function (x) { return x.id === n; })[0] || { nom: n }).nom; }
       function ligne(i, who, pts, info, hl) {
-        var av = avOf[who] || 'merle';
-        return '<li class="' + (hl ? 'k-me' : '') + '"><span class="k-rk">' + (i + 1) + '</span>' + avatarSVG(av, etape(pts).n) + '<span class="k-who">' + esc(who) + '</span><span class="k-dots"></span><span class="k-pts">' + pts.toLocaleString('fr-BE') + '</span>' + (info ? '<span class="k-inf">' + esc(info) + '</span>' : '') + '</li>';
+        var av = avOf[who] || 'jean';
+        return '<li class="' + (hl ? 'k-me' : '') + '"><span class="k-rk">' + (i + 1) + '</span>' + avatarImg(av, stOf[who] || 1) + '<span class="k-who">' + esc(who) + '</span><span class="k-dots"></span><span class="k-pts">' + pts.toLocaleString('fr-BE') + '</span>' + (info ? '<span class="k-inf">' + esc(info) + '</span>' : '') + '</li>';
       }
       var avOf = {}; rows.slice().reverse().forEach(function (r) { if (r.avatar) avOf[r.pseudo] = r.avatar; });
+      var bestOf = {}; rows.forEach(function (r) { var b = bestOf[r.pseudo] = bestOf[r.pseudo] || {}; if (!b[r.chanson] || b[r.chanson] < r.score) b[r.chanson] = r.score; });
+      var stOf = {}; Object.keys(bestOf).forEach(function (p) { var pg = progGet(p); stOf[p] = progression(bestOf[p], pg.defis).n; });
       var h = '', mine = rows.filter(function (r) { return r.chanson === chanson; }).slice(0, 10);
       h += '<div class="k-board"><h3>' + esc(titres[chanson] || chanson) + '</h3><ol>';
       mine.forEach(function (r, i) { h += ligne(i, r.pseudo, r.score, (titres[r.chanson + ':' + r.plan] || r.plan) + ' · ' + nm(r.niveau) + (r.piste === 'sans' ? ' · sans filet' : r.piste === 'lent' ? ' · lent' : ''), moi && r.pseudo === moi); });

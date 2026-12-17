@@ -78,8 +78,9 @@ td.n,th.n{text-align:right}
 .k-hud{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--soft);min-height:56px}
 .k-sec{flex:1;font-weight:600}
 .k-avbox{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
-.k-avbox .k-av{width:52px;height:52px}
-.k-avbox.k-evo .k-av{animation:kevo 1s ease-out}
+.k-avbox{line-height:1.25}.k-avbox .k-av{width:46px;height:auto;border-radius:6px;box-shadow:0 0 10px rgba(255,255,255,.25)}.k-avbox small{color:var(--gold);font-weight:600}
+.k-stars{color:var(--gold);letter-spacing:2px}.k-stars i,.k-starsbig i{font-style:normal;opacity:.25}
+.k-starsbig{font-size:40px;color:var(--gold);letter-spacing:6px;margin:0;line-height:1}
 @keyframes kevo{0%{transform:scale(1)}30%{transform:scale(1.6) rotate(-12deg)}60%{transform:scale(.9) rotate(8deg)}100%{transform:scale(1)}}
 .k-score{font-size:34px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,210,74,.5)}
 .k-lane{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(10,8,22,.45)}
@@ -103,10 +104,10 @@ td.n,th.n{text-align:right}
 .k-combo{font-weight:800;color:var(--gold);min-height:24px;font-size:20px}
 .k-pick{display:flex;gap:8px;flex-wrap:wrap}
 .k-pick button{flex-direction:column;min-height:auto;padding:6px 10px;gap:2px;font-size:13px}
-.k-pick button .k-av{width:56px;height:56px}
+.k-pick button .k-av{width:64px;height:auto;border-radius:6px}
 .k-pick button[aria-checked=true]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
-.k-res-av{display:flex;align-items:center;gap:12px}.k-res-av .k-av{width:84px;height:84px}
-.k-board .k-av{width:26px;height:26px;align-self:center}
+.k-res-av{display:flex;align-items:center;gap:14px}.k-res-av .k-av{width:110px;height:auto;border-radius:8px}.k-res-av.k-evo .k-av{animation:kevo 1.2s ease-out}.k-up{color:var(--accent);font-size:20px}
+.k-board .k-av{width:24px;height:auto;border-radius:3px;align-self:center}
 .k-top{color:var(--k-top)}.k-good{color:var(--k-good)}.k-mid{color:var(--k-mid)}.k-low{color:var(--k-low)}.k-bad{color:var(--k-bad)}
 .k-lyr{position:relative;padding:34px 4px 6px;min-height:118px}
 .k-ball{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--voice) 45%,#8a2c12 100%);box-shadow:0 2px 4px rgba(0,0,0,.3);will-change:transform}
@@ -161,7 +162,7 @@ details summary{cursor:pointer;color:var(--accent)}
     <p class="hint" id="kNivDesc"></p>
     <div class="row"><label for="kPseudo">Ton nom</label>
       <input type="text" id="kPseudo" maxlength="12" autocomplete="nickname" style="font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;width:150px"></div>
-    <div><p class="hint" style="margin-bottom:4px">Ton personnage : il évolue en 10 étapes dans chaque chanson, selon ton score.</p><div class="k-pick" id="kAvatars" role="radiogroup" aria-label="Personnage"></div></div>
+    <div><p class="hint" style="margin-bottom:4px">Ton personnage : il gagne des étoiles à chaque chanson (jusqu'à 3) et aux défis surprise, et évolue en 10 étapes. La couronne se gagne à 15 chansons.</p><div class="k-pick" id="kAvatars" role="radiogroup" aria-label="Personnage"></div></div>
     <div class="row"><button class="primary" id="kLoad">Charger la piste</button></div>
     <p class="status" id="kStatus" aria-live="polite"></p>
   </section>
@@ -417,10 +418,10 @@ function main(){
     fetch(song.url).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
       .then(function(ab){var c=getCtx();return new Promise(function(res,rej){c.decodeAudioData(ab,res,rej);});})
       .then(function(buf){
-        kSong=song;K.load(song,niv,kAv);
+        var defi=Karaoke.tirerDefi(song);kSong=song;K.load(song,niv,kAv,($('kPseudo').value||'').trim(),defi);
         $('countIn').value='0';$('clickDuring').checked=false;$('firstBeat').value='0';
         $('refFile').value='';
-        setStatus($('kStatus'),song.titre+' · niveau '+niv.nom+'. Mets ton casque et appuie sur Enregistrer, plus bas : la piste démarre avec ses clics.');
+        setStatus($('kStatus'),(defi?defi.txt+' ':'')+song.titre+' · niveau '+niv.nom+'. Mets ton casque et appuie sur Enregistrer, plus bas : la piste démarre avec ses clics.');
         $('kLoad').disabled=false;
         return useRef(buf,song.piste);
       }).catch(function(){$('kLoad').disabled=false;kSong=null;$('stage').hidden=true;setStatus($('kStatus'),'La piste ne se charge pas. Ouvre la page depuis le portail (en https), pas depuis un fichier.',true);});
@@ -428,12 +429,12 @@ function main(){
   $('kLoad').addEventListener('click',kLoad);
   var lastK=null,TITRES={};SONGS.forEach(function(s){TITRES[s.id]=s.titre;s.plans.forEach(function(p){TITRES[s.id+':'+p.id]=p.nom;});});
   try{$('kPseudo').value=localStorage.getItem('karaoke:pseudo')||'';}catch(e){}
-  var kAv='merle';try{kAv=localStorage.getItem('karaoke:avatar')||'merle';}catch(e){}
+  var kAv='jean';try{kAv=localStorage.getItem('karaoke:avatar')||'jean';}catch(e){}if(!Karaoke.AVATARS.some(function(a){return a.id===kAv;}))kAv='jean';
   function drawPick(){
-    $('kAvatars').innerHTML=Karaoke.AVATARS.map(function(a){return '<button type="button" role="radio" aria-checked="'+(a.id===kAv)+'" data-av="'+a.id+'">'+Karaoke.avatarSVG(a.id,1)+a.nom+'</button>';}).join('');
+    $('kAvatars').innerHTML=Karaoke.AVATARS.map(function(a){return '<button type="button" role="radio" aria-checked="'+(a.id===kAv)+'" data-av="'+a.id+'">'+Karaoke.avatarImg(a.id,Karaoke.progression(Karaoke.progGet(($('kPseudo').value||'').trim()).best,Karaoke.progGet(($('kPseudo').value||'').trim()).defis).n)+a.nom+'</button>';}).join('');
   }
-  if(window.Karaoke){drawPick();$('kAvatars').addEventListener('click',function(e){var b=e.target.closest('[data-av]');if(!b)return;kAv=b.dataset.av;try{localStorage.setItem('karaoke:avatar',kAv);}catch(x){}drawPick();if(K){K.avatar=kAv;K.etapeN=-1;K.showAvatar(0);}});}
-  $('kPseudo').addEventListener('change',function(){try{localStorage.setItem('karaoke:pseudo',this.value.trim());}catch(e){}});
+  if(window.Karaoke){drawPick();$('kAvatars').addEventListener('click',function(e){var b=e.target.closest('[data-av]');if(!b)return;kAv=b.dataset.av;try{localStorage.setItem('karaoke:avatar',kAv);}catch(x){}drawPick();if(K&&kSong){K.avatar=kAv;K.showAvatar();}});}
+  $('kPseudo').addEventListener('change',function(){try{localStorage.setItem('karaoke:pseudo',this.value.trim());}catch(e){}drawPick();if(K&&kSong){K.pseudo=this.value.trim();K.showAvatar();}});
   function showBoard(){var id=$('kSong').value||(SONGS[0]&&SONGS[0].id);Karaoke.Board.lire().then(function(rows){$('kBoard').innerHTML=Karaoke.Board.html(rows,id,TITRES,($('kPseudo').value||'').trim());});}
   if(window.Karaoke)showBoard();
   $('kSong').addEventListener('change',showBoard);
