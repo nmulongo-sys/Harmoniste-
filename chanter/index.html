@@ -10,6 +10,7 @@
   --accent:#1f5fbf; --ref:#2f6fd6; --voice:#d6532f;
   --perfect:#1f9d8f; --imperfect:#7b5cd6; --dissonant:#c98a1e;
   --danger:#c0392b; --grid:#e6e8ee; --gridstrong:#bfc4cf;
+  --gold:#d99a0b; --target:#5d6472; --k-top:#1f9d6a; --k-good:#4c8f2f; --k-mid:#c98a1e; --k-low:#d0632a; --k-bad:#c0392b;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -18,6 +19,7 @@
     --accent:#7fb0ff; --ref:#6ea4ff; --voice:#ff8a66;
     --perfect:#4fd1c0; --imperfect:#a993ff; --dissonant:#f0b454;
     --danger:#ff7b6b; --grid:#2a2e38; --gridstrong:#4a5060;
+    --gold:#f5c044; --target:#a3a9b7; --k-top:#4fd18f; --k-good:#9bd45f; --k-mid:#f0b454; --k-low:#ff9a5c; --k-bad:#ff6b5b;
     color-scheme:dark;
   }
 }
@@ -57,6 +59,98 @@ th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--soft);font-weight:500}
 td.n,th.n{text-align:right}
 .val{font-variant-numeric:tabular-nums;min-width:64px;text-align:right;font-size:14px}
+/* karaoké : la scène est toujours sombre, fond animé, grand texte */
+#stage{position:relative;overflow:hidden;padding:12px;background:#120f24;border-color:#2c2550;color:#f4f1ff;
+  --ink:#f4f1ff;--soft:#b9b2d9;--card:rgba(18,15,36,.55);--line:#3a3366;--grid:rgba(255,255,255,.07);--gridstrong:rgba(255,255,255,.2);--accent:#5ee0ff;--voice:#ff7a59;--target:#cfc8ff;
+  --k-top:#46e39a;--k-good:#a6e05a;--k-mid:#ffc24a;--k-low:#ff9254;--k-bad:#ff5a6e;--gold:#ffd24a;--pulse:0}
+#stage>*{position:relative;z-index:1}
+#stage>.k-fx,#stage>.k-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.k-bg i{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;animation:kken 30s ease-in-out infinite alternate}
+.k-bg i.on{opacity:.55}
+.k-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,36,.35),rgba(18,15,36,.75) 70%)}
+@keyframes kken{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
+.k-fx i{opacity:.35!important}
+.k-vic{height:190px;border-radius:10px;background-size:cover;background-position:center 15%;margin-bottom:6px}
+.k-fx i{position:absolute;width:55%;aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.55;mix-blend-mode:screen}
+.k-fx i:nth-child(1){background:#ff3cac;left:-15%;top:-30%;animation:kb1 11s ease-in-out infinite alternate}
+.k-fx i:nth-child(2){background:#2b86ff;right:-20%;top:10%;animation:kb2 13s ease-in-out infinite alternate}
+.k-fx i:nth-child(3){background:#ffb800;left:20%;bottom:-40%;animation:kb3 9s ease-in-out infinite alternate}
+.k-fx i:nth-child(4){background:#00e0b0;right:10%;bottom:-30%;width:35%;animation:kb1 7s ease-in-out infinite alternate-reverse}
+#stage .k-fx{transform:scale(calc(1 + var(--pulse) * .04))}
+@keyframes kb1{to{transform:translate(40%,30%) rotate(40deg)}}
+@keyframes kb2{to{transform:translate(-45%,25%) scale(1.3)}}
+@keyframes kb3{to{transform:translate(30%,-40%) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.k-fx i,.k-bg i{animation:none}#stage .k-fx{transform:none}.k-msg{animation:none!important}}
+.k-hud{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--soft);min-height:56px}
+.k-sec{flex:1;font-weight:600}
+.k-avbox{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.k-avbox{line-height:1.25}.k-avbox .k-av{width:46px;height:auto;border-radius:6px;box-shadow:0 0 10px rgba(255,255,255,.25)}.k-avbox small{color:var(--gold);font-weight:600}
+.k-stars{color:var(--gold);letter-spacing:2px}.k-stars i,.k-starsbig i{font-style:normal;opacity:.25}
+.k-starsbig{font-size:40px;color:var(--gold);letter-spacing:6px;margin:0;line-height:1}
+@keyframes kevo{0%{transform:scale(1)}30%{transform:scale(1.6) rotate(-12deg)}60%{transform:scale(.9) rotate(8deg)}100%{transform:scale(1)}}
+.k-score{font-size:34px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,210,74,.5)}
+.k-lane{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(10,8,22,.45)}
+.k-pop{position:absolute;left:0;right:0;top:10px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+.k-msg{font-weight:800;font-size:20px;padding:3px 14px;border-radius:14px;background:rgba(10,8,22,.8);border:2px solid currentColor;animation:kpop 1.3s ease-out forwards}
+.k-msg.k-big{font-size:34px;animation-duration:1.9s}
+@keyframes kpop{0%{transform:scale(.6);opacity:0}15%{transform:scale(1.12);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.k-lyr{position:relative;padding:44px 4px 6px;min-height:170px}
+.k-ball{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#ff7a59 45%,#a8321a 100%);box-shadow:0 0 14px rgba(255,122,89,.8);will-change:transform}
+.k-line{font-size:clamp(30px,6.4vw,50px);line-height:1.35;font-weight:800;letter-spacing:.01em}
+.k-next{font-size:clamp(19px,3.6vw,26px);color:var(--soft);margin-top:8px;min-height:30px;font-weight:600}
+.k-s{transition:color .12s}
+.k-line .k-s{color:var(--soft)}
+.k-line .k-s.k-past{color:var(--ink)}
+.k-line .k-s.k-on{color:var(--accent);text-shadow:0 0 16px rgba(94,224,255,.7)}
+.k-line .k-s.k-done.k-top{color:var(--k-top)}.k-line .k-s.k-done.k-good{color:var(--k-good)}.k-line .k-s.k-done.k-mid{color:var(--k-mid)}.k-line .k-s.k-done.k-low{color:var(--k-low)}.k-line .k-s.k-done.k-bad{color:var(--k-bad)}
+.k-s.k-mute{font-style:italic;font-weight:500;opacity:.55}
+.k-s.k-gold::after{content:'★';font-size:.5em;vertical-align:super;color:var(--gold)}
+.k-s.k-nn{font-size:.6em}
+.k-s i{font-style:normal;opacity:.35}
+.k-combo{font-weight:800;color:var(--gold);min-height:24px;font-size:20px}
+.k-pick{display:flex;gap:8px;flex-wrap:wrap}
+.k-pick button{flex-direction:column;min-height:auto;padding:6px 10px;gap:2px;font-size:13px}
+.k-pick button .k-av{width:64px;height:auto;border-radius:6px}
+.k-pick button[aria-checked=true]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.k-res-av{display:flex;align-items:center;gap:14px}.k-res-av .k-av{width:110px;height:auto;border-radius:8px}.k-res-av.k-evo .k-av{animation:kevo 1.2s ease-out}.k-up{color:var(--accent);font-size:20px}
+.k-board .k-av{width:24px;height:auto;border-radius:3px;align-self:center}
+.k-top{color:var(--k-top)}.k-good{color:var(--k-good)}.k-mid{color:var(--k-mid)}.k-low{color:var(--k-low)}.k-bad{color:var(--k-bad)}
+.k-lyr{position:relative;padding:34px 4px 6px;min-height:118px}
+.k-ball{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--voice) 45%,#8a2c12 100%);box-shadow:0 2px 4px rgba(0,0,0,.3);will-change:transform}
+.k-line{font-size:27px;line-height:1.5;font-weight:600}
+.k-next{font-size:17px;color:var(--soft);margin-top:4px;min-height:24px}
+.k-s{transition:color .12s}
+.k-line .k-s{color:var(--soft)}
+.k-line .k-s.k-past{color:var(--ink)}
+.k-line .k-s.k-on{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.k-line .k-s.k-done.k-top{color:var(--k-top)}.k-line .k-s.k-done.k-good{color:var(--k-good)}.k-line .k-s.k-done.k-mid{color:var(--k-mid)}.k-line .k-s.k-done.k-low{color:var(--k-low)}.k-line .k-s.k-done.k-bad{color:var(--k-bad)}
+.k-s.k-mute{font-style:italic;font-weight:400;opacity:.6}
+.k-s.k-gold::after{content:'★';font-size:.55em;vertical-align:super;color:var(--gold)}
+.k-s.k-nn{font-size:.7em}
+.k-s i{font-style:normal;opacity:.4}
+.k-combo{font-weight:700;color:var(--gold);min-height:20px;font-size:15px}
+.k-total{display:flex;align-items:baseline;gap:8px}.k-big-num{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.k-rang{font-size:18px;font-weight:600;margin:0}
+tr.k-miss td{color:var(--soft)}
+.k-recap p{margin:8px 0;line-height:2.1}
+.k-syl{display:inline-block;vertical-align:top;margin:2px 3px;padding:2px 6px;border-radius:6px;border:1px solid currentColor;text-align:center;font-size:15px;line-height:1.25}
+.k-syl small{display:block;font-size:11px;color:var(--soft)}
+.k-tag{font-weight:700;margin-right:6px}
+.k-ecoute{display:flex;flex-direction:column;gap:6px;margin-top:4px}.k-ecoute label{display:flex;gap:8px;align-items:center;font-size:16px;min-height:36px}
+.k-ecoute input{width:20px;height:20px}
+.k-tap{width:100%;min-height:120px;font-size:26px;font-weight:800;border-radius:16px;background:var(--accent);color:var(--card);border:none;margin-top:8px;touch-action:manipulation}
+.k-tap.flash{filter:brightness(1.4)}
+#kBoard{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.k-board{background:#101318;color:#f5e6a8;border-radius:10px;padding:10px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 0 0 2px #2b3040}
+.k-board h3{margin:0 0 6px;font-size:15px;color:#ffcf4a;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.k-board ol{list-style:none;margin:0;padding:0}
+.k-board li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:2px 0;font-size:15px}
+.k-board li.k-me{color:#7ef0b0}
+.k-rk{width:2ch;text-align:right;color:#8a91a6}.k-who{text-transform:uppercase}.k-dots{flex:1;border-bottom:2px dotted #4a5060;min-width:20px}.k-pts{font-variant-numeric:tabular-nums}
+.k-inf{flex-basis:100%;padding-left:3ch;font-size:11px;color:#8a91a6}
+.k-board .hint{color:#8a91a6;font-size:11px;margin-top:6px}
+.k-empty{color:#8a91a6}
+details summary{cursor:pointer;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -65,6 +159,59 @@ td.n,th.n{text-align:right}
     <h1>Chanter par-dessus</h1>
     <p class="lead">Charge un enregistrement, écoute-le au casque et chante. La page superpose les deux pistes, montre les notes de chacune et dit quels intervalles tu fais avec la référence.</p>
   </header>
+
+  <section class="card" id="kCard">
+    <h2>Mode karaoké</h2>
+    <p class="hint">Les paroles défilent avec une boule, les notes à chanter arrivent de droite à gauche, et chaque syllabe est jugée sur la hauteur et la tenue. Score à la fin, avec les bonus du plan choisi.</p>
+    <div class="grid2">
+      <div class="field"><label for="kSong">Chanson</label><select id="kSong"><option value="">Pas de karaoké</option></select></div>
+      <div class="field"><label for="kPlan">Plan</label><select id="kPlan"></select></div>
+      <div class="field"><label for="kPiste">Piste</label><select id="kPiste"><option value="guide">Avec guide (ta ligne en avant)</option><option value="sans">Sans toi (sans filet, ×1,15)</option><option value="lent">Guide lent, 1 couplet</option></select></div>
+      <div class="field"><label for="kNiv">Niveau</label><select id="kNiv"></select></div>
+    </div>
+    <p class="hint" id="kNivDesc"></p>
+    <div class="row"><label for="kPseudo">Ton nom</label>
+      <input type="text" id="kPseudo" maxlength="12" autocomplete="nickname" style="font:inherit;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;width:150px"></div>
+    <div><p class="hint" style="margin-bottom:4px">Ton personnage : il gagne des étoiles à chaque chanson (jusqu'à 3) et aux défis surprise, et évolue en 10 étapes. La couronne se gagne à 15 chansons.</p><div class="k-pick" id="kAvatars" role="radiogroup" aria-label="Personnage"></div></div>
+    <div class="field"><span style="font-size:14px">Comment tu écoutes la piste ?</span>
+      <div class="k-ecoute" role="radiogroup" aria-label="Écoute">
+        <label><input type="radio" name="kEcoute" value="filaire" checked> Casque ou écouteurs à fil</label>
+        <label><input type="radio" name="kEcoute" value="bt"> Casque ou écouteurs Bluetooth</label>
+        <label><input type="radio" name="kEcoute" value="hp"> Sans casque, haut-parleur</label>
+      </div>
+      <p class="hint" id="kEcouteHint"></p>
+      <div id="kLatBox" hidden>
+        <div class="row"><button id="kLatGo">Tester le décalage</button><span class="status" id="kLatRes"></span></div>
+        <div id="kLatTest" hidden>
+          <p class="hint">Tu vas entendre 12 bips réguliers. Tape sur le gros bouton en même temps que chaque bip, comme on tape du pied.</p>
+          <button class="k-tap" id="kTap" type="button">Tape ici</button>
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="primary" id="kLoad">Charger la piste</button></div>
+    <p class="status" id="kStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="stage" hidden></section>
+
+  <section class="card" id="kScore" hidden>
+    <h2>Ton score</h2>
+    <div id="kScoreBody"></div>
+    <div class="row" id="kSaveRow">
+      <button class="primary" id="kSave">Inscrire au classement</button>
+    </div>
+    <p class="status" id="kSaveStatus" aria-live="polite"></p>
+    <div class="row" id="kShareRow" hidden>
+      <button id="kShare">Partager ma prise avec le groupe</button>
+    </div>
+    <p class="hint" id="kShareHint">La prise (piste et ta voix mélangées) est rangée dans les enregistrements du chœur, où le groupe peut l'écouter et la commenter.</p>
+    <p class="status" id="kShareStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="kBoardCard">
+    <h2>Classement</h2>
+    <div id="kBoard"><p class="hint">Chargement…</p></div>
+  </section>
 
   <section class="card">
     <h2>1. La référence</h2>
@@ -87,7 +234,7 @@ td.n,th.n{text-align:right}
 
   <section class="card">
     <h2>3. Ta voix</h2>
-    <p class="hint">Mets un casque, filaire de préférence : sans casque le micro reprend la référence, et un casque sans fil ajoute du retard.</p>
+    <p class="hint">Le plus confortable : un casque à fil. En mode karaoké, tu peux aussi chanter au Bluetooth (fais le test de décalage) ou sans casque, sur le haut-parleur.</p>
     <div class="row">
       <button class="rec" id="recBtn">Enregistrer</button>
       <button id="stopRecBtn" disabled>Arrêter</button>
@@ -136,6 +283,8 @@ td.n,th.n{text-align:right}
   </section>
 </main>
 
+<script src="karaoke.js"></script>
+<script src="../seances/hallelujah-trio/karaoke.js"></script>
 <script>
 var NOTES=['do','do♯','ré','mi♭','mi','fa','fa♯','sol','la♭','la','si♭','si'];
 var INTERVALS=['Unisson ou octave','Seconde mineure','Seconde majeure','Tierce mineure','Tierce majeure','Quarte','Triton','Quinte','Sixte mineure','Sixte majeure','Septième mineure','Septième majeure'];
@@ -255,15 +404,151 @@ function main(){
   $('refFile').addEventListener('change',function(){
     var f=this.files[0];if(!f)return;
     setStatus($('refStatus'),'Lecture du fichier…');
-    decodeFile(f).then(function(buf){
-      refMono=toMono(buf);refPitch=null;
-      setStatus($('refStatus'),f.name+' · '+fmt(buf.duration)+'. Analyse des notes…');
-      return pitchTrack(refMono,ctx.sampleRate,function(p){setStatus($('refStatus'),f.name+' · analyse des notes '+Math.round(p*100)+' %');});
-    }).then(function(p){
-      refPitch=p;setStatus($('refStatus'),f.name+' · '+fmt(refMono.length/ctx.sampleRate)+' · prêt.');
-      if(voiceRaw)showResult();
-    }).catch(function(){setStatus($('refStatus'),'Ce fichier ne se lit pas ici. Essaie un .m4a, .mp3 ou .wav.',true);});
+    kOff();
+    decodeFile(f).then(function(buf){return useRef(buf,f.name);}).catch(function(){setStatus($('refStatus'),'Ce fichier ne se lit pas ici. Essaie un .m4a, .mp3 ou .wav.',true);});
   });
+
+  function useRef(buf,name){
+    refMono=toMono(buf);refPitch=null;
+    setStatus($('refStatus'),name+' · '+fmt(buf.duration)+'. Analyse des notes…');
+    return pitchTrack(refMono,ctx.sampleRate,function(p){setStatus($('refStatus'),name+' · analyse des notes '+Math.round(p*100)+' %');})
+      .then(function(p){refPitch=p;setStatus($('refStatus'),name+' · '+fmt(refMono.length/ctx.sampleRate)+' · prêt.');if(voiceRaw)showResult();});
+  }
+
+  // ---- karaoké ----
+  var K=null,kSong=null,SONGS=window.KARAOKE_CHANSONS||[],NIV=window.Karaoke?Karaoke.NIVEAUX:[];
+  function kOff(){kSong=null;$('stage').hidden=true;$('kScore').hidden=true;setStatus($('kStatus'),'');}
+  SONGS.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.titre;$('kSong').appendChild(o);});
+  NIV.forEach(function(n){var o=document.createElement('option');o.value=n.id;o.textContent=n.nom;$('kNiv').appendChild(o);});
+  function curSong(){var id=$('kSong').value;return SONGS.filter(function(s){return s.id===id;})[0];}
+  function fillPlans(){
+    var s=curSong(),sel=$('kPlan');sel.innerHTML='';
+    ['kPlan','kPiste','kNiv','kLoad'].forEach(function(id){$(id).disabled=!s;});
+    if(!s)return;
+    s.plans.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.nom;sel.appendChild(o);});
+    fixPiste();
+  }
+  function fixPiste(){
+    var s=curSong();if(!s)return;var p=s.plans.filter(function(x){return x.id===$('kPlan').value;})[0];
+    var lo=$('kPiste').querySelector('[value=lent]');lo.disabled=!p.lent;if(!p.lent&&$('kPiste').value==='lent')$('kPiste').value='guide';
+  }
+  function nivDesc(){var n=NIV.filter(function(x){return x.id===$('kNiv').value;})[0];$('kNivDesc').textContent=n?'Niveau : '+n.desc+'.':'';try{localStorage.setItem('karaoke:niveau',$('kNiv').value);}catch(e){}}
+  $('kSong').addEventListener('change',fillPlans);
+  $('kPlan').addEventListener('change',fixPiste);
+  $('kNiv').addEventListener('change',nivDesc);
+  try{var sv=localStorage.getItem('karaoke:niveau');if(sv&&NIV.some(function(n){return n.id===sv;}))$('kNiv').value=sv;else $('kNiv').value='mariage';}catch(e){$('kNiv').value='mariage';}
+  nivDesc();
+  function kLoad(){
+    var s=curSong();if(!s)return;
+    var pv=$('kPiste').value,song=s.build($('kPlan').value,{guide:pv!=='sans',lent:pv==='lent'});
+    var niv=NIV.filter(function(x){return x.id===$('kNiv').value;})[0]||NIV[2];
+    if(!K)K=new Karaoke($('stage'));
+    $('kLoad').disabled=true;setStatus($('kStatus'),'Chargement de la piste…');
+    $('stage').hidden=false;$('kScore').hidden=true;
+    fetch(song.url).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+      .then(function(ab){var c=getCtx();return new Promise(function(res,rej){c.decodeAudioData(ab,res,rej);});})
+      .then(function(buf){
+        var defi=Karaoke.tirerDefi(song);kSong=song;K.load(song,niv,kAv,($('kPseudo').value||'').trim(),defi);
+        $('countIn').value='0';$('clickDuring').checked=false;$('firstBeat').value='0';
+        $('refFile').value='';
+        setStatus($('kStatus'),(defi?defi.txt+' ':'')+song.titre+' · niveau '+niv.nom+'. Mets ton casque et appuie sur Enregistrer, plus bas : la piste démarre avec ses clics.');
+        $('kLoad').disabled=false;
+        return useRef(buf,song.piste);
+      }).catch(function(){$('kLoad').disabled=false;kSong=null;$('stage').hidden=true;setStatus($('kStatus'),'La piste ne se charge pas. Ouvre la page depuis le portail (en https), pas depuis un fichier.',true);});
+  }
+  $('kLoad').addEventListener('click',kLoad);
+  // ---- partage d'une prise karaoké : fichier wav mono 22 kHz, rangé dans les enregistrements du chœur ----
+  var lastShare=null,STO='https://hifqtzxhmboxbruraiab.supabase.co/storage/v1/object/',SEAU='choeur-enregistrements',SBK='sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK';
+  var MEMBRES={florence:'Florence',pierre:'Pierre',biagio:'Biagio',jean:'Jean'};
+  function wavMono(x,sr){
+    var n=x.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),i;
+    function str(o,t){for(var k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k));}
+    str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);
+    for(i=0;i<n;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,x[i]))*32767),true);
+    return new Blob([buf],{type:'audio/wav'});
+  }
+  function priseMix(){
+    var sr=ctx.sampleRate,f=Math.max(1,Math.round(sr/22050)),out=sr/f,v=shiftVoice(voiceRaw,+$('lat').value,sr);
+    var gR=$('gRef').value/100*0.8,gV=$('gVoice').value/100*1.2,n=Math.floor(Math.max(refMono.length,v.length)/f),x=new Float32Array(n),i,k,peak=0;
+    for(i=0;i<n;i++){var s=0;for(k=0;k<f;k++){var j=i*f+k;s+=(j<refMono.length?refMono[j]*gR:0)+(j<v.length?v[j]*gV:0);}x[i]=s/f;if(Math.abs(x[i])>peak)peak=Math.abs(x[i]);}
+    if(peak>0.98)for(i=0;i<n;i++)x[i]*=0.98/peak;
+    return {blob:wavMono(x,Math.round(out)),sr:out};
+  }
+  $('kShare').addEventListener('click',function(){
+    if(!lastShare||!voiceRaw||!refMono)return;
+    var who=MEMBRES[lastShare.av]||'Jean',L=lastShare,c=L.song.cle.split(':'),d=new Date(),jour=d.toISOString().slice(0,10);
+    var nom='hallelujah_karaoke-'+c[1]+'_'+jour+'_'+d.getTime().toString(36)+'.wav';
+    var mix=priseMix();
+    if(mix.blob.size>50*1048576){setStatus($('kShareStatus'),'Prise trop lourde pour être envoyée.',true);return;}
+    $('kShare').disabled=true;setStatus($('kShareStatus'),'Envoi de la prise ('+(mix.blob.size/1048576).toFixed(1).replace('.',',')+' Mo)…');
+    var H={apikey:SBK,Authorization:'Bearer '+SBK};
+    fetch(STO+SEAU+'/'+encodeURIComponent(nom),{method:'POST',headers:Object.assign({'Content-Type':'audio/wav','x-upsert':'false'},H),body:mix.blob})
+      .then(function(r){if(!r.ok)throw new Error(r.status);
+        var note='Karaoké · '+(TITRES[c[0]+':'+c[1]]||c[1])+' · '+L.r.total.toLocaleString('fr-BE')+' points · niveau '+L.niv.nom+(c[2]==='sans'?' · sans filet':'');
+        return fetch('https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/choeur_enregistrements',{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),
+          body:JSON.stringify({chemin:nom,jour:jour,chanson:'Hallelujah',note:note,auteur:who,taille:mix.blob.size,qui:who,genre:'mixte'})});})
+      .then(function(r){if(!r.ok)throw new Error(r.status);setStatus($('kShareStatus'),'Partagée ! Elle est dans les enregistrements du chœur, au nom de '+who+'.');})
+      .catch(function(){$('kShare').disabled=false;setStatus($('kShareStatus'),'L\'envoi a échoué. Vérifie ta connexion et réessaie.',true);});
+  });
+  // ---- écoute : fil, Bluetooth (décalage mesuré), haut-parleur (annulation d'écho du navigateur) ----
+  function ecoute(){var r=document.querySelector('[name=kEcoute]:checked');return r?r.value:'filaire';}
+  function latMes(){try{var v=localStorage.getItem('karaoke:latence-bt');return v===null?null:+v;}catch(e){return null;}}
+  function latSec(c){var base=(c.outputLatency||0)+(c.baseLatency||0);if(ecoute()==='bt'){var m=latMes();if(m!==null)return m/1000;return Math.max(base,0.2);}return base;}
+  var HINTS={filaire:'Le plus simple : presque pas de décalage.',
+    bt:'Le Bluetooth ajoute un retard au son. Fais le test une fois : la page s\'en souviendra pour ce casque.',
+    hp:'Mets le téléphone devant toi, volume moyen, et chante un peu plus fort que la piste. La page retire la piste de ce que capte le micro, mais le score peut être un peu moins précis. Choisis plutôt la piste « avec guide ».'};
+  function majEcoute(){var e=ecoute();$('kEcouteHint').textContent=HINTS[e];$('kLatBox').hidden=e!=='bt';var m=latMes();$('kLatRes').textContent=m!==null?'Décalage mesuré : '+m+' ms.':'Pas encore mesuré.';try{localStorage.setItem('karaoke:ecoute',e);}catch(x){}}
+  try{var ev=localStorage.getItem('karaoke:ecoute');if(ev){var rb=document.querySelector('[name=kEcoute][value='+ev+']');if(rb)rb.checked=true;}}catch(e){}
+  Array.prototype.forEach.call(document.querySelectorAll('[name=kEcoute]'),function(r){r.addEventListener('change',majEcoute);});
+  majEcoute();
+  // test de décalage : 12 bips à 90 par minute, on tape en rythme ; décalage = médiane (tape − bip) sur les 8 derniers
+  var latT=null;
+  $('kLatGo').addEventListener('click',async function(){
+    var c=getCtx();await c.resume();
+    var beat=60/90,t0=c.currentTime+1,N=12,beeps=[];
+    for(var i=0;i<N;i++){var o=c.createOscillator(),g=c.createGain();o.frequency.value=i%4?880:1320;g.gain.setValueAtTime(0,t0+i*beat);g.gain.linearRampToValueAtTime(0.5,t0+i*beat+0.005);g.gain.exponentialRampToValueAtTime(0.001,t0+i*beat+0.12);o.connect(g).connect(c.destination);o.start(t0+i*beat);o.stop(t0+i*beat+0.15);beeps.push(t0+i*beat);}
+    latT={beeps:beeps,taps:[],beat:beat};$('kLatTest').hidden=false;$('kLatGo').disabled=true;$('kLatRes').textContent='Écoute et tape…';$('kTap').focus();
+    setTimeout(function(){
+      var d=[];latT.taps.forEach(function(t){var k=Math.round((t-latT.beeps[0])/beat);if(k>=4&&k<N){var x=t-latT.beeps[k];if(Math.abs(x)<beat*0.45)d.push(x);}});
+      $('kLatTest').hidden=true;$('kLatGo').disabled=false;latT=null;
+      if(d.length<5){$('kLatRes').textContent='Pas assez de tapes en rythme. Recommence.';return;}
+      d.sort(function(a,b){return a-b;});var ms=Math.max(0,Math.round(d[d.length>>1]*1000));
+      try{localStorage.setItem('karaoke:latence-bt',ms);}catch(e){}
+      $('kLatRes').textContent='Décalage mesuré : '+ms+' ms. '+(ms>350?'C\'est beaucoup : le karaoké en tient compte, mais un casque à fil sera plus confortable.':'La page en tiendra compte.');
+    },(1+N*beat+0.8)*1000);
+  });
+  function tap(e){if(!latT)return;e.preventDefault();latT.taps.push(getCtx().currentTime);var b=$('kTap');b.classList.add('flash');setTimeout(function(){b.classList.remove('flash');},90);}
+  $('kTap').addEventListener('pointerdown',tap);
+  $('kTap').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')tap(e);});
+
+  var lastK=null,TITRES={};SONGS.forEach(function(s){TITRES[s.id]=s.titre;s.plans.forEach(function(p){TITRES[s.id+':'+p.id]=p.nom;});});
+  try{$('kPseudo').value=localStorage.getItem('karaoke:pseudo')||'';}catch(e){}
+  var kAv='jean';try{kAv=localStorage.getItem('karaoke:avatar')||'jean';}catch(e){}if(!Karaoke.AVATARS.some(function(a){return a.id===kAv;}))kAv='jean';
+  function drawPick(){
+    $('kAvatars').innerHTML=Karaoke.AVATARS.map(function(a){return '<button type="button" role="radio" aria-checked="'+(a.id===kAv)+'" data-av="'+a.id+'">'+Karaoke.avatarImg(a.id,Karaoke.progression(Karaoke.progGet(($('kPseudo').value||'').trim()).best,Karaoke.progGet(($('kPseudo').value||'').trim()).defis).n)+a.nom+'</button>';}).join('');
+  }
+  if(window.Karaoke){drawPick();$('kAvatars').addEventListener('click',function(e){var b=e.target.closest('[data-av]');if(!b)return;kAv=b.dataset.av;try{localStorage.setItem('karaoke:avatar',kAv);}catch(x){}drawPick();if(K&&kSong){K.avatar=kAv;K.showAvatar();}});}
+  $('kPseudo').addEventListener('change',function(){try{localStorage.setItem('karaoke:pseudo',this.value.trim());}catch(e){}drawPick();if(K&&kSong){K.pseudo=this.value.trim();K.showAvatar();}});
+  function showBoard(){var id=$('kSong').value||(SONGS[0]&&SONGS[0].id);Karaoke.Board.lire().then(function(rows){$('kBoard').innerHTML=Karaoke.Board.html(rows,id,TITRES,($('kPseudo').value||'').trim());});}
+  if(window.Karaoke)showBoard();
+  $('kSong').addEventListener('change',showBoard);
+  $('kSave').addEventListener('click',function(){
+    var p=($('kPseudo').value||'').trim().slice(0,12);if(!p){setStatus($('kSaveStatus'),'Écris ton nom d\'abord.',true);$('kPseudo').focus();return;}
+    if(!lastK)return;try{localStorage.setItem('karaoke:pseudo',p);}catch(e){}
+    var c=lastK.song.cle.split(':');$('kSave').disabled=true;
+    Karaoke.Board.ajouter({pseudo:p,avatar:lastK.r.avatar,chanson:c[0],plan:c[1],piste:c[2],niveau:lastK.niv.id,score:lastK.r.total,ecart_median:lastK.r.medCents}).then(function(){
+      setStatus($('kSaveStatus'),Karaoke.Board.partage?'Inscrit au classement du groupe.':'Inscrit sur cet appareil.');lastK=null;showBoard();});
+  });
+  $('kNiv').addEventListener('change',function(){if(kSong&&K&&!K.running)K.load(kSong,NIV.filter(function(x){return x.id===$('kNiv').value;})[0]);});
+  (function(){
+    var q=new URLSearchParams(location.search),k=q.get('karaoke');
+    if(k&&SONGS.some(function(s){return s.id===k;})){$('kSong').value=k;fillPlans();
+      var pl=q.get('plan');if(pl&&curSong().plans.some(function(p){return p.id===pl;}))$('kPlan').value=pl;fixPiste();
+      var pi=q.get('piste');if(pi&&['guide','sans','lent'].indexOf(pi)>=0&&!$('kPiste').querySelector('[value='+pi+']').disabled)$('kPiste').value=pi;
+      $('kCard').scrollIntoView();
+    }else fillPlans();
+  })();
 
   $('voiceFile').addEventListener('change',function(){
     var f=this.files[0];if(!f)return;
@@ -282,7 +567,8 @@ function main(){
     stopPlay();
     var c=getCtx();await c.resume();
     var stream;
-    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});}
+    var hp=kSong&&ecoute()==='hp';
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:hp,noiseSuppression:hp,autoGainControl:false,channelCount:1}});}
     catch(e){setStatus($('recStatus'),'Micro refusé. Autorise le micro pour cette page, puis réessaie.',true);return;}
     var src=c.createMediaStreamSource(stream),sink=c.createGain();sink.gain.value=0;sink.connect(c.destination);
     rec={stream:stream,src:src,sink:sink,chunks:[],n:0,t0:null,nodes:[],refStart:0,auto:0};
@@ -290,6 +576,7 @@ function main(){
       if(!rec)return;
       if(rec.t0===null)rec.t0=c.currentTime-data.length/c.sampleRate;
       rec.chunks.push(data);rec.n+=data.length;
+      if(K&&K.running)K.feed(data,rec.t0+(rec.n-data.length)/c.sampleRate);
       var s=0;for(var i=0;i<data.length;i+=8)s+=data[i]*data[i];
       $('level').style.width=Math.min(100,Math.sqrt(s/(data.length/8))*400)+'%';
     }
@@ -323,6 +610,7 @@ function main(){
       var rs=c.createBufferSource();rs.buffer=rb;rs.connect(c.destination);rs.start(refStart);rec.nodes.push(rs);
       rec.auto=setTimeout(stopRec,(refStart-c.currentTime+rb.duration+0.4)*1000);
     }
+    if(kSong&&refMono&&K){$('kScore').hidden=true;$('stage').hidden=false;K.start(c,refStart,latSec(c));$('stage').scrollIntoView({block:'start',behavior:'smooth'});}
     $('recBtn').disabled=true;$('stopRecBtn').disabled=false;
     setStatus($('recStatus'),cs.bars>0?'Décompte, puis chante…':'Ça enregistre, chante…');
   }
@@ -330,6 +618,7 @@ function main(){
   function stopRec(){
     if(!rec)return;
     var r=rec;rec=null;clearTimeout(r.auto);
+    if(K&&K.running){var kr=K.stop();lastK=kr&&kr.complete?{r:kr,song:kSong,niv:K.niv}:null;$('kScoreBody').innerHTML=Karaoke.render(kr,kSong,K.niv);$('kSaveRow').hidden=!lastK;$('kShareRow').hidden=!kr;$('kShareHint').hidden=!kr;$('kShare').disabled=false;setStatus($('kShareStatus'),'');lastShare=kr?{r:kr,song:kSong,niv:K.niv,av:K.avatar}:null;$('kSave').disabled=false;setStatus($('kSaveStatus'),kr&&!kr.complete?'Prise incomplète : chante jusqu\'au bout pour entrer au classement.':'');$('kScore').hidden=false;$('kScore').scrollIntoView({block:'start',behavior:'smooth'});}
     r.nodes.forEach(function(n){try{n.stop();}catch(e){}});
     try{r.src.disconnect();r.node.disconnect();r.sink.disconnect();}catch(e){}
     r.stream.getTracks().forEach(function(t){t.stop();});
@@ -340,7 +629,7 @@ function main(){
     var i0=Math.round((r.refStart-r.t0)*ctx.sampleRate);
     if(i0<0)i0=0;if(i0>=full.length){setStatus($('recStatus'),'Prise trop courte : elle s\'est arrêtée avant la fin du décompte.',true);return;}
     voiceRaw=full.subarray(i0);
-    var lat=Math.round(((ctx.outputLatency||0)+(ctx.baseLatency||0))*1000);
+    var lat=Math.round((kSong?latSec(ctx):(ctx.outputLatency||0)+(ctx.baseLatency||0))*1000);
     $('lat').value=Math.min(500,Math.max(-500,lat));
     setStatus($('recStatus'),'Prise de '+fmt(voiceRaw.length/ctx.sampleRate)+' enregistrée.');
     analyseVoice();
