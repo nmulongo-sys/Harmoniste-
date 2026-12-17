@@ -1,4 +1,4 @@
-# Hallelujah à trois : pistes Band-in-a-Box par rôle
+﻿# Hallelujah à trois : pistes Band-in-a-Box par rôle
 
 Tonalité **fa majeur** (accords réels ; à la guitare : capo 5, formes de do). Mesure **12/8**, **♩. = 60** (noire = 90 dans un fichier MIDI).
 Une croche = 1/3 s. Une mesure = 4 s.
@@ -36,6 +36,8 @@ Voix des autres en retrait (instruments : clarinette = Florence, cor = Pierre, b
 ## Pistes produites (17/12/2026)
 
 Style Band-in-a-Box : `_HAUNTS` « Haunts Creeping 12-8 Country » (RealTracks : guitare acoustique 12 cordes, basse électrique, balais), tempo 60, tonalité fa, fin 41 + fin de 2 mesures générée.
+Embellissement (demandé par Jean) : guitare acoustique en arpèges « Fingerpicking Hank Sw 085 » sur Utility#2 (devant la 12 cordes, baissée à 55 %),
+et soliste « Sax alto JazzBalladPhil Sw 085 » sur Utility#3, gardé seulement là où personne ne chante : intro (4,0 → 11,4 s) et fin (165,5 → 176 s), avec fondus.
 La pedal steel du style est rendue mais **exclue des mix** (trop « hantée ») ; batterie (balais) à 30 % après le décompte.
 Morceau : `hallelujah-fa.MGU` (grille + voix : cor = Pierre sur Melody, clarinette = Florence sur Soloist, basson = Jean octave sur Utility#1). `hallelujah-fa.SGU` = grille seule.
 Les voix ont été converties en 4/4 pour BiaB (noire pointée → noire, décompte retiré) : `pour-biab/*-4-4.mid`.
@@ -46,4 +48,4 @@ BiaB rend un décompte de 2 mesures et place les voix MIDI à partir du début d
 Première note : Pierre et Jean 11,67 s, Florence 27,67 s (dans tous les fichiers où ils jouent).
 
 - `seances/hallelujah-trio/biab/biab-*.mp3` : les 7 mix (mp3 192 kb/s, 44,1 kHz). Voix « en retrait » à −6 dB sous l'accompagnement, rôle guidé à +3 dB.
-- `seances/hallelujah-trio/biab/pistes/*.mp3` : chaque piste seule, déjà recalée (wav de 50 Mo convertis en mp3).
+- `seances/hallelujah-trio/biab/pistes/*.mp3` : chaque piste seule, déjà recalée (le sax y est entier, non découpé) (wav de 50 Mo convertis en mp3).
