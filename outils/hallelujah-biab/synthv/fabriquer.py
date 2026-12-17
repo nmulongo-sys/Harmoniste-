@@ -2,7 +2,7 @@
 
 Reprend voix-pierre.mid, voix-florence.mid et voix-octave.mid (même calage :
 une croche = 240 ticks = 1/3 s, premier « I've » croche 35) et accroche une
-syllabe à chaque note. Paroles du 1er couplet et des refrains ; ailleurs « ah ».
+syllabe à chaque note (mot entier puis « + »). Paroles du 1er couplet et des refrains ; ailleurs « ah ».
 Usage : python3 outils/hallelujah-biab/synthv/fabriquer.py
 """
 import os, re, mido
@@ -16,14 +16,35 @@ def bloc(nom):
 
 def propre(s):
     s = s.replace('–', '-').strip(',.?')
-    return '-' if s in ('-', '') else s.rstrip('-').lower()
+    return '-' if s in ('-', '') else s.lower()
+
+def mots(liste):
+    """Synthesizer V lit chaque note comme un mot entier : on met le mot complet
+    sur sa 1re syllabe et « + » sur les suivantes (« - » = même voyelle tenue)."""
+    out, i = {}, 0
+    while i < len(liste):
+        e, s = liste[i]; s = propre(s)
+        if s == '-':
+            out[e] = '-'; i += 1; continue
+        morceaux = [(e, s)]
+        while morceaux[-1][1].endswith('-') and i + 1 < len(liste):
+            i += 1; e2, s2 = liste[i][0], propre(liste[i][1])
+            if s2 == '-':
+                out[e2] = '-'  # vocalise sur la syllabe en cours
+                continue
+            morceaux.append((e2, s2))
+        out[morceaux[0][0]] = ''.join(m.rstrip('-') for _, m in morceaux)
+        for e2, _ in morceaux[1:]:
+            out[e2] = '+'
+        i += 1
+    return out
 
 PAROLES = {}
-for e, s in bloc('COUPLET') + bloc('MONTEE'):
-    PAROLES[e] = propre(s)
+PAROLES.update(mots(bloc('COUPLET')))
+PAROLES.update(mots(bloc('MONTEE')))
 for v in range(3):
-    for e, s in bloc('REFRAIN'):
-        PAROLES[e + 156 * v] = propre(s)
+    for e, s in mots(bloc('REFRAIN')).items():
+        PAROLES[e + 156 * v] = s
 
 for nom in ('pierre', 'florence', 'octave'):
     m = mido.MidiFile(os.path.join(BIAB, 'voix-%s.mid' % nom))
