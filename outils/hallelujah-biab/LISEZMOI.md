@@ -32,3 +32,18 @@ Voix des autres en retrait (instruments : clarinette = Florence, cor = Pierre, b
 - `biab-sans-pierre.mp3` : accompagnement + Florence + Jean octave
 - `biab-sans-jean.mp3` : accompagnement + Florence + Pierre
 - `biab-guide-<rôle>.mp3` : même chose, avec la ligne du rôle bien en avant
+
+## Pistes produites (17/12/2026)
+
+Style Band-in-a-Box : `_HAUNTS` « Haunts Creeping 12-8 Country » (RealTracks : guitare acoustique 12 cordes, basse électrique, balais), tempo 60, tonalité fa, fin 41 + fin de 2 mesures générée.
+La pedal steel du style est rendue mais **exclue des mix** (trop « hantée ») ; batterie (balais) à 30 % après le décompte.
+Morceau : `hallelujah-fa.MGU` (grille + voix : cor = Pierre sur Melody, clarinette = Florence sur Soloist, basson = Jean octave sur Utility#1). `hallelujah-fa.SGU` = grille seule.
+Les voix ont été converties en 4/4 pour BiaB (noire pointée → noire, décompte retiré) : `pour-biab/*-4-4.mid`.
+
+BiaB rend un décompte de 2 mesures et place les voix MIDI à partir du début du fichier : les mix ont été recalés au mixage
+(on retire la 1re mesure de décompte, voix décalées de +4 s). Résultat conforme à la structure ci-dessus :
+1 mesure de décompte (4 clics à 0, 1, 2, 3 s), groupe dès 4,0 s, 176,00 s exactement.
+Première note : Pierre et Jean 11,67 s, Florence 27,67 s (dans tous les fichiers où ils jouent).
+
+- `seances/hallelujah-trio/biab/biab-*.mp3` : les 7 mix (mp3 192 kb/s, 44,1 kHz). Voix « en retrait » à −6 dB sous l'accompagnement, rôle guidé à +3 dB.
+- `seances/hallelujah-trio/biab/pistes/*.mp3` : chaque piste seule, déjà recalée (wav de 50 Mo convertis en mp3).
