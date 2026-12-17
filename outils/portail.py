@@ -85,7 +85,7 @@ h2{font-size:34px;font-weight:600} h3{font-size:23px;font-weight:600}
            ("#d89a46", "#d9a441"), ("#f0c27a", "#f1cf7a"), ("rgba(216,154,70", "rgba(217,164,65"), ("#a497aa", "#b5a58e"), ("#f5e8c7", "#f4ead2")],
     cfg=dict(t="choeur", avis="harmo_avis", seau="choeur-enregistrements", loc="choeur-", heure="19:45", tous="Tous", tousNom="Tous les quatre", grave="Jean", dossier=None,
       membres=[dict(k="Florence", n="Florence", l="F", c="#e2707a", cp="#f3c3c7", fem=True, tess=dict(confort=[58, 70], extremes=[58, 70]), note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
-               dict(k="Pierre", n="Pierre", l="P", c="#5fbf8f", cp="#c4e6d3", tess=dict(confort=[51, 64], extremes=[51, 64]), note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
+               dict(k="Pierre", n="Pierre", l="P", c="#5fbf8f", cp="#c4e6d3", tess=dict(confort=[51, 64], extremes=[51, 64]), tete=62, note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
                dict(k="Biagio", n="Biagio", l="B", c="#6f9fe8", cp="#c9daf6", tess=dict(confort=[43, 66], extremes=[43, 66]), note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
                dict(k="Jean", n="Noël", l="N", c="#e0aa48", cp="#f1d9a8", tess=dict(confort=[38, 57], extremes=[36, 60]), tete=60, note="Paroles de ré2 à la3 (Hallelujah chanté juste jusqu'à la3 le 17/12), passage si3 ; voix de tête articulée do4–mi4 (pointe fa4), do4 très stable.")],
       items=["Échauffement fait", "Paroles sues : La Seine", "Paroles sues : Hallelujah", "Ma ligne chantée avec le métronome", "Accords enchaînés au tempo", "Ce que je veux essayer mardi est noté aux valves"]),
