@@ -925,7 +925,7 @@ function exoEchauf(qui) {
    puis garder la note en tête, tenir sans glisser, demi-tons nets, retrouver sa note de départ. */
 const NOM_PC = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"];
 function planVoix(k, c) {
-  const [a, b] = plage(k), ex = TESS[k].extremes, e0 = Math.min(ex[0], a), e1 = Math.max(ex[1], b), tete = mb(k).tete ?? null;
+  const [a, b] = plage(k), ex = TESS[k].extremes, e0 = Math.min(ex[0], a), e1 = Math.max(ex[1], b), t0 = mb(k).tete ?? null, tete = t0 != null && t0 < e1 ? t0 : null;
   const lim = tete != null ? Math.min(b, tete - 1) : b, pc = m => ((m % 12) + 12) % 12, gam = c.gamme && c.gamme.length ? c.gamme : [0, 2, 4, 5, 7, 9, 11];
   const piv = a + (b - a) * .3, haut = Math.max(a + 2, Math.min(b - 4, lim)), proche = L => L.sort((x, y) => Math.abs(x - piv) - Math.abs(y - piv) || x - y)[0];
   const de = p => { const L = []; for (let m = a + 2; m <= haut; m++) if (pc(m) === p) L.push(m); return L; };

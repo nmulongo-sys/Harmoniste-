@@ -52,7 +52,7 @@ GROUPES = {
     remap=[],
     cfg=dict(t="duo", avis="duo_avis", seau="duo-enregistrements", loc="duo-", heure="18:00", tous="Les deux", tousNom="Noël et Nathalie", grave="Jean", dossier=DRIVE,
       membres=[dict(k="Nathalie", n="Nathalie", l="F", c="#e6a3ae", cp="#f6cdd3", fem=True, tess=dict(confort=[48, 75], extremes=[48, 81]), note="Voix de poitrine ; en voix de tête jusqu'à la5. Do grave à confirmer."),
-               dict(k="Jean", n="Noël", l="N", c="#d89a46", cp="#f1d3a4", tess=dict(confort=[38, 57], extremes=[36, 60]), tete=60, note="Paroles de ré2 à fa3 (sol3–la3 en passant), passage si3–do4 ; voix de tête à partir de do4 (« ooo » très stable), couleur seulement.")],
+               dict(k="Jean", n="Noël", l="N", c="#d89a46", cp="#f1d3a4", tess=dict(confort=[38, 57], extremes=[36, 60]), tete=60, note="Paroles de ré2 à la3 (Hallelujah chanté juste jusqu'à la3 le 17/12), passage si3 ; voix de tête articulée do4–mi4 (pointe fa4), do4 très stable.")],
       items=["Échauffement fait", "Paroles sues : Ain't No Sunshine", "Paroles sues : Wild Roses", "Ma ligne chantée avec le métronome", "Accords enchaînés au tempo", "Ce que je veux essayer mardi est noté aux valves"]),
     chansons="duo_chansons.js"),
   "choeur": dict(
@@ -87,7 +87,7 @@ h2{font-size:34px;font-weight:600} h3{font-size:23px;font-weight:600}
       membres=[dict(k="Florence", n="Florence", l="F", c="#e2707a", cp="#f3c3c7", fem=True, tess=dict(confort=[58, 70], extremes=[58, 70]), note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
                dict(k="Pierre", n="Pierre", l="P", c="#5fbf8f", cp="#c4e6d3", tess=dict(confort=[51, 64], extremes=[51, 64]), tete=62, note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
                dict(k="Biagio", n="Biagio", l="B", c="#6f9fe8", cp="#c9daf6", tess=dict(confort=[43, 66], extremes=[43, 66]), note="Une seule mesure pour l'instant : refais le test pour l'affiner."),
-               dict(k="Jean", n="Noël", l="N", c="#e0aa48", cp="#f1d9a8", tess=dict(confort=[38, 57], extremes=[36, 60]), tete=60, note="Paroles de ré2 à fa3 (sol3–la3 en passant), passage si3–do4 ; voix de tête à partir de do4 (« ooo » très stable), couleur seulement.")],
+               dict(k="Jean", n="Noël", l="N", c="#e0aa48", cp="#f1d9a8", tess=dict(confort=[38, 57], extremes=[36, 60]), tete=60, note="Paroles de ré2 à la3 (Hallelujah chanté juste jusqu'à la3 le 17/12), passage si3 ; voix de tête articulée do4–mi4 (pointe fa4), do4 très stable.")],
       items=["Échauffement fait", "Paroles sues : La Seine", "Paroles sues : Hallelujah", "Ma ligne chantée avec le métronome", "Accords enchaînés au tempo", "Ce que je veux essayer mardi est noté aux valves"]),
     chansons="choeur_chansons.js"),
 }
