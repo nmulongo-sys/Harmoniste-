@@ -135,13 +135,15 @@
     root.innerHTML =
       '<div class="k-bg" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="k-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
-      '<div class="k-hud"><span class="k-avbox"></span><span class="k-sec"></span><span class="k-score">0</span></div>' +
+      '<div class="k-hud"><span class="k-avbox"></span><span class="k-sec"></span><span class="k-mic" title="Ton micro"><b></b></span><span class="k-score">0</span></div>' +
+      '<div class="k-micwarn" hidden>🎤 Je ne t\'entends pas. Vérifie que le micro est autorisé pour cette page (cadenas à gauche de l\'adresse), puis relance.</div>' +
       '<div class="k-lane"><canvas></canvas><div class="k-pop" aria-live="polite"></div></div>' +
       '<div class="k-lyr"><div class="k-ball"></div><div class="k-line"></div><div class="k-next"></div></div>' +
       '<div class="k-combo"></div>';
     this.cv = root.querySelector('canvas'); this.pop = root.querySelector('.k-pop');
     this.lineEl = root.querySelector('.k-line'); this.nextEl = root.querySelector('.k-next'); this.ball = root.querySelector('.k-ball');
     this.secEl = root.querySelector('.k-sec'); this.avEl = root.querySelector('.k-avbox'); this.bgs = root.querySelectorAll('.k-bg i'); this.bgCur = null; this.bgI = 0; this.scoreEl = root.querySelector('.k-score'); this.comboEl = root.querySelector('.k-combo');
+    this.micEl = root.querySelector('.k-mic b'); this.micWarn = root.querySelector('.k-micwarn');
   }
   Karaoke.NIVEAUX = NIVEAUX; Karaoke.AVATARS = AVATARS; Karaoke.avatarImg = avatarImg; Karaoke.progression = progression; Karaoke.progGet = progGet; Karaoke.tirerDefi = tirerDefi; Karaoke.BUT = BUT;
   Karaoke.noteName = noteName;
@@ -172,6 +174,7 @@
 
   Karaoke.prototype.start = function (ctx, refStart, outLat) {
     this.reset(); this.ctx = ctx; this.refStart = refStart; this.outLat = outLat || 0; this.running = true;
+    this.t0 = ctx.currentTime; this.lastHeard = -1; if (this.micWarn) this.micWarn.hidden = true;
     var self = this;
     (function tick() { if (!self.running) return; self.frame(); self.raf = requestAnimationFrame(tick); })();
   };
@@ -179,6 +182,11 @@
   // Morceau de micro : data commence à l'instant tChunk (horloge du contexte audio)
   Karaoke.prototype.feed = function (data, tChunk) {
     if (!this.running) return;
+    // témoin du micro : niveau du morceau, et dernière fois qu'on a entendu quelque chose
+    var e = 0; for (var j = 0; j < data.length; j += 4) e += data[j] * data[j];
+    var rms = Math.sqrt(e / Math.ceil(data.length / 4));
+    if (rms > 0.004) this.lastHeard = this.ctx.currentTime;
+    if (this.micEl) this.micEl.style.height = Math.min(100, Math.sqrt(rms) * 220) + '%';
     var sr = this.ctx.sampleRate, N = Math.round(sr * 0.05), hop = Math.round(sr * 0.02);
     if (!this.buf) { this.buf = new Float32Array(N); this.bufN = 0; }
     for (var i = 0; i < data.length; i++) {
@@ -197,6 +205,8 @@
 
   Karaoke.prototype.frame = function () {
     var t = this.now(), tol = this.niv;
+    // aucun son du micro depuis 5 s : on prévient (autorisation refusée, micro coupé…)
+    if (this.micWarn) this.micWarn.hidden = !(this.lastHeard < 0 && this.ctx.currentTime - this.t0 > 5);
     // juger les syllabes terminées
     while (this.next < this.targets.length && t > this.targets[this.next].t + this.targets[this.next].dur + 0.12) {
       var s = this.targets[this.next++];
